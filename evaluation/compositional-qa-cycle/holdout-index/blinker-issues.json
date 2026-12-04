@@ -1,0 +1,6 @@
+{
+  "issues": [],
+  "snapshot": "4d5f7e07d7cc717adc9f10135d472407738577c2e598b5dca24415b80ef0c2a7",
+  "detector_version": "2026-10-04-conservative-static-v1",
+  "notice": "Static candidates, not execution-confirmed errors. Unresolved calls alone are not defects."
+}

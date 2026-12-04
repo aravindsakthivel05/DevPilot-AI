@@ -4,15 +4,24 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
-from typing import Literal
+from typing import Annotated, Literal
 
+import httpx
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-from . import db
-from .config import ROOT, SNAPSHOTS, agent_enabled, legacy_execution_enabled, provider_settings
+from . import db, ontology
+from .config import (
+    COMPARISON_MODEL,
+    LOCAL_COMPARISON_MODELS,
+    ROOT,
+    SNAPSHOTS,
+    agent_enabled,
+    legacy_execution_enabled,
+    provider_settings,
+)
 from .execution import docker_status
 from .ingestion import ingest
 from .proposals import propose
@@ -86,6 +95,12 @@ class Question(BaseModel):
     hops: int = Field(default=2, ge=0, le=3)
     use_model: bool = True
     deep: bool = False
+    use_ontology: bool = False
+
+
+class ComparisonQuestion(Question):
+    model: Literal["qwen2.5-coder:14b", "qwen3-saluki"]
+    snapshot: str = Field(min_length=1, max_length=128)
 
 
 class ExecutionInput(BaseModel):
@@ -355,6 +370,58 @@ def graph(repo_id: str):
     return {"nodes": nodes, "edges": db.edges(repo_id)}
 
 
+@app.get("/api/repositories/{repo_id}/ontology")
+def repository_ontology(
+    repo_id: str,
+    group: str | None = None,
+    focus: str | None = None,
+    edges: Annotated[str, Query(max_length=1500)] = "",
+    query: Annotated[str, Query(max_length=120)] = "",
+):
+    require_repo(repo_id)
+    graph = ontology.load(repo_id)
+    if graph is None:
+        return {"available": False}
+    return {
+        "available": True,
+        **ontology.project(graph, group, focus, edges.split(",")[:40], query.strip()),
+    }
+
+
+@app.post("/api/repositories/{repo_id}/ontology")
+def build_repository_ontology(repo_id: str):
+    repo = require_repo(repo_id)
+    if ontology.load(repo_id) is None:
+        with db.connection() as c:
+            c.execute("BEGIN")
+            files = {
+                row["path"]: row["content"]
+                for row in c.execute("SELECT path,content FROM files WHERE repo_id=?", (repo_id,))
+            }
+            symbols = [
+                dict(row) for row in c.execute("SELECT * FROM symbols WHERE repo_id=?", (repo_id,))
+            ]
+            edges = [
+                dict(row) for row in c.execute("SELECT * FROM edges WHERE repo_id=?", (repo_id,))
+            ]
+        graph = ontology.build(files, symbols, edges)
+        with db.connection() as c:
+            c.execute("BEGIN IMMEDIATE")
+            current = c.execute(
+                "SELECT fingerprint,status FROM repositories WHERE id=?", (repo_id,)
+            ).fetchone()
+            if (
+                not current
+                or current["status"] != "ready"
+                or current["fingerprint"] != repo["fingerprint"]
+            ):
+                raise HTTPException(
+                    409, "Snapshot changed while mapping. Try again when it is ready."
+                )
+            ontology.save(c, repo_id, repo["fingerprint"], graph)
+    return repository_ontology(repo_id)
+
+
 @app.post("/api/repositories/{repo_id}/ask")
 def ask(repo_id: str, body: Question):
     require_repo(repo_id)
@@ -386,6 +453,42 @@ def ask(repo_id: str, body: Question):
                 (iid, repo_id, now(), result["snapshot"], json.dumps(result["retrieval_trace"])),
             )
     return result
+
+
+@app.post("/api/repositories/{repo_id}/compare-model")
+def compare_model(repo_id: str, body: ComparisonQuestion):
+    repo = require_repo(repo_id)
+    if repo["fingerprint"] != body.snapshot:
+        raise HTTPException(409, "The repository snapshot changed. Start a new comparison.")
+    if body.deep:
+        raise HTTPException(422, "Model comparison uses Quick investigation.")
+    origin = LOCAL_COMPARISON_MODELS[body.model]
+    with httpx.Client(timeout=4, trust_env=False) as local:
+        try:
+            local.post(origin + "/api/show", json={"model": body.model}).raise_for_status()
+        except httpx.HTTPError as exc:
+            raise HTTPException(
+                503,
+                f"{body.model} is unavailable. Start its local Ollama server and check that the model is installed.",
+            ) from exc
+        token = COMPARISON_MODEL.set(body.model)
+        try:
+            result = ask(
+                repo_id,
+                Question(
+                    **body.model_dump(exclude={"model", "snapshot", "use_model"}), use_model=True
+                ),
+            )
+            if result["snapshot"] != body.snapshot:
+                raise HTTPException(409, "The repository snapshot changed. Start a new comparison.")
+            return result
+        finally:
+            COMPARISON_MODEL.reset(token)
+            # The two local runtimes share GPU memory. Release this model before starting the next.
+            try:
+                local.post(origin + "/api/generate", json={"model": body.model, "keep_alive": 0})
+            except httpx.RequestError:
+                pass
 
 
 @app.get("/api/repositories/{repo_id}/history")

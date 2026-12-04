@@ -1,0 +1,41 @@
+{
+  "baseline": {
+    "directory_prefix": "paired-baseline",
+    "DEVPILOT_QA_CROSSFILE_READS": "0",
+    "DEVPILOT_MODEL_SOURCE_SELECTION": "1",
+    "DEVPILOT_QA_DETAIL_PLAN": "0",
+    "DEVPILOT_QA_PREDICATE_REVIEW": "0"
+  },
+  "single_change_candidates": {
+    "detail-plan": {
+      "directory_prefix": "detail-plan",
+      "DEVPILOT_QA_CROSSFILE_READS": "0",
+      "DEVPILOT_MODEL_SOURCE_SELECTION": "1",
+      "DEVPILOT_QA_DETAIL_PLAN": "1",
+      "DEVPILOT_QA_PREDICATE_REVIEW": "0"
+    },
+    "predicate-review": {
+      "directory_prefix": "predicate-review",
+      "DEVPILOT_QA_CROSSFILE_READS": "0",
+      "DEVPILOT_MODEL_SOURCE_SELECTION": "1",
+      "DEVPILOT_QA_DETAIL_PLAN": "0",
+      "DEVPILOT_QA_PREDICATE_REVIEW": "1"
+    }
+  },
+  "interaction_candidate": {
+    "directory_prefix": "combined",
+    "DEVPILOT_QA_CROSSFILE_READS": "0",
+    "DEVPILOT_MODEL_SOURCE_SELECTION": "1",
+    "DEVPILOT_QA_DETAIL_PLAN": "1",
+    "DEVPILOT_QA_PREDICATE_REVIEW": "1"
+  },
+  "common": {
+    "case_file": "development-cases.json",
+    "frozen_manifest": "comparison-manifest.json",
+    "repeats": 1,
+    "source_token_budget": 4096,
+    "generator_temperature": 0,
+    "generation_attempt_limit": 2,
+    "note": "The interaction candidate runs only if single-change results justify testing both interventions together."
+  }
+}

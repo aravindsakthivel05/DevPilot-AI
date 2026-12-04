@@ -146,6 +146,21 @@ def test_missing_test_framework_import_is_rejected(client, repo):
         )
 
 
+def test_python_source_edit_checks_indentation_in_the_complete_file(client, repo):
+    path = "parcel/pricing.py"
+    old = 'return 12.0 if parcel.destination == "international" else 5.0'
+    edit = {
+        "path": path,
+        "old": old,
+        "new": 'if parcel.destination == "international":\n            return 12.0\n        return 5.0',
+    }
+    draft = {"summary": "Preserve the domestic and international rates", "edits": [edit]}
+    with pytest.raises(ValueError, match=r"invalid Python in parcel/pricing.py:\d+:"):
+        validate_proposal(draft, repo["id"])
+    edit["new"] = 'if parcel.destination == "international":\n        return 12.0\n    return 5.0'
+    assert "+++ b/parcel/pricing.py" in validate_proposal(draft, repo["id"])["patch"]
+
+
 def test_index_rebuild_api_preserves_fingerprint(client, repo):
     response = client.post(
         f"/api/repositories/{repo['id']}/rebuild-index", json={"embeddings": False}

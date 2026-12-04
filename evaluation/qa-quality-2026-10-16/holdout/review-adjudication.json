@@ -1,0 +1,26 @@
+{
+  "case_hash_reviewed": "8730167b315b3d55cf06b6ceed33589c5c49b25b57f1d0e570ab791a0da4d06b",
+  "independent_review": "independent-review.json",
+  "adjudicator": "Codex direct source reading",
+  "independent_human_review": false,
+  "disagreements": [
+    {
+      "case_id": "attrs-default-setattr-hooks",
+      "detail_id": "ordinary",
+      "model_decision": false,
+      "adjudicated_supported": true,
+      "source": "src/attr/setters.py:71-74",
+      "reason": "The `if not isinstance(c, Converter)` branch returns `c(new_value)`; the three-argument call belongs to the separate Converter branch."
+    },
+    {
+      "case_id": "attrs-evolve",
+      "detail_id": "override",
+      "model_decision": false,
+      "adjudicated_supported": true,
+      "source": "src/attr/_make.py:640-642",
+      "reason": "The old value is added only if `init_name not in changes`, so an explicit change with that alias remains in the constructor arguments."
+    }
+  ],
+  "remaining_unresolved_disagreements": [],
+  "limits": "A separate local model checked source excerpts, but no independent human graded these labels. One repository and two answerable questions are too small for a generalization claim."
+}

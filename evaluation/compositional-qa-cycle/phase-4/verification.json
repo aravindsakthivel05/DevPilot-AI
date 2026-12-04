@@ -1,0 +1,55 @@
+{
+  "pytest": {
+    "passed": 378,
+    "skipped": 1,
+    "failed": 0,
+    "command": ".venv/bin/python -m pytest -q"
+  },
+  "lint": {
+    "status": "passed",
+    "command": ".venv/bin/ruff check backend scripts tests"
+  },
+  "formatting": {
+    "status": "passed",
+    "phase_4_files_checked": 10
+  },
+  "openspec": {
+    "status": "passed",
+    "command": "openspec validate improve-compositional-qa-coverage --strict"
+  },
+  "benchmark": {
+    "status": "passed",
+    "command": ".venv/bin/python -m scripts.validate_compositional_benchmark"
+  },
+  "examples": {
+    "status": "passed",
+    "count": 3,
+    "synthetic_only": true,
+    "provider_calls": 0,
+    "command": ".venv/bin/python -m scripts.check_omission_review_examples"
+  },
+  "phase_3_examples": {
+    "status": "passed",
+    "command": ".venv/bin/python -m scripts.check_source_checklist_examples"
+  },
+  "integration": {
+    "new_parameterized_cases": 31,
+    "review_only_generator_payload_identical": true,
+    "independent_and_combined_switches_verified": true,
+    "retained_claim_preservation_verified": true,
+    "invalid_metadata_cannot_authorize_omission": true,
+    "total_request_cancellation_verified": true,
+    "max_generations": 2,
+    "max_provider_calls": 5,
+    "question_deadline_seconds": 600,
+    "max_request_seconds": 180,
+    "source_tokens": 4096,
+    "context_tokens": 8192,
+    "fixture_max_calls": 5,
+    "model_quality_measured": false
+  },
+  "prior_outputs_unchanged": true,
+  "historical_inputs_unchanged": true,
+  "qa_answer_trials_run": 0,
+  "holdout_answers_generated": 0
+}

@@ -1,0 +1,497 @@
+{
+  "summary": {
+    "scheduled": 3,
+    "completed": 3,
+    "failed_or_missing": [],
+    "unavailable": [],
+    "missing_reviews": [],
+    "answerable_denominator": 2,
+    "reviewed_answerable": 2,
+    "unanswerable_denominator": 1,
+    "required_evidence": {
+      "indexed": {
+        "hits": 7,
+        "denominator": 7,
+        "recall": 1.0,
+        "all_required_cases": 2,
+        "case_denominator": 2
+      },
+      "retrieved": {
+        "hits": 4,
+        "denominator": 7,
+        "recall": 0.5714,
+        "all_required_cases": 1,
+        "case_denominator": 2
+      },
+      "selected": {
+        "hits": 4,
+        "denominator": 7,
+        "recall": 0.5714,
+        "all_required_cases": 1,
+        "case_denominator": 2
+      },
+      "read": {
+        "hits": 4,
+        "denominator": 7,
+        "recall": 0.5714,
+        "all_required_cases": 1,
+        "case_denominator": 2
+      },
+      "context": {
+        "hits": 3,
+        "denominator": 7,
+        "recall": 0.4286,
+        "all_required_cases": 1,
+        "case_denominator": 2
+      },
+      "cited": {
+        "hits": 1,
+        "denominator": 7,
+        "recall": 0.1429,
+        "all_required_cases": 0,
+        "case_denominator": 2
+      }
+    },
+    "covered_details": {
+      "count": 4,
+      "denominator": 14,
+      "rate": 0.2857
+    },
+    "fully_adequate": {
+      "count": 0,
+      "denominator": 2,
+      "rate": 0.0
+    },
+    "unsupported_claims": {
+      "count": 0,
+      "reviewed_claim_denominator": 8,
+      "rate": 0.0,
+      "answers_with_any": 0,
+      "answer_denominator": 2
+    },
+    "abstention": {
+      "correct": 1,
+      "unanswerable_denominator": 1,
+      "correct_rate": 1.0,
+      "false": 0,
+      "answerable_denominator": 2,
+      "false_rate": 0.0
+    },
+    "latency": {
+      "answerable_end_to_end_ms": {
+        "count": 2,
+        "p50": 194745.5,
+        "p95": 205048.25
+      },
+      "end_to_end_ms": {
+        "count": 3,
+        "p50": 183298,
+        "p95": 203903.5
+      },
+      "generation_ms": {
+        "count": 2,
+        "p50": 109203.5,
+        "p95": 117497.45
+      },
+      "initial_retrieval_ms": {
+        "count": 2,
+        "p50": 437.0,
+        "p95": 477.5
+      },
+      "review_ms": {
+        "count": 2,
+        "p50": 82758.5,
+        "p95": 84885.65
+      },
+      "source_reading_ms": {
+        "count": 2,
+        "p50": 1609.0,
+        "p95": 1838.5
+      },
+      "validation_ms": {
+        "count": 2,
+        "p50": 15.5,
+        "p95": 15.95
+      }
+    },
+    "cases": [
+      {
+        "case_id": "attrs-default-setattr-hooks",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 1,
+        "required_details": 8,
+        "unsupported_claims": 0,
+        "fully_adequate": false,
+        "correct": true
+      },
+      {
+        "case_id": "attrs-evolve",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 3,
+        "required_details": 6,
+        "unsupported_claims": 0,
+        "fully_adequate": false,
+        "correct": true
+      },
+      {
+        "case_id": "attrs-live-state-guard",
+        "status": "completed",
+        "answerable": false,
+        "abstained": true,
+        "abstention_correct": true
+      }
+    ]
+  },
+  "scored_rows": [
+    {
+      "case_id": "attrs-default-setattr-hooks",
+      "status": "completed",
+      "abstained": false,
+      "elapsed_ms": 183298,
+      "stage_timings_ms": {
+        "initial_retrieval_ms": 392,
+        "source_reading_ms": 1864,
+        "generation_ms": 99988,
+        "review_ms": 80395,
+        "validation_ms": 16
+      },
+      "reviewed_claim_count": 4,
+      "evidence_trace": {
+        "case_id": "attrs-default-setattr-hooks",
+        "snapshot": "c4740f85104523b6a0acf907cfa32d2f2018a243eb2751635b8537b7bc16798b",
+        "evidence": [
+          {
+            "evidence_id": "default",
+            "path": "src/attr/_make.py",
+            "start_line": 57,
+            "end_line": 57,
+            "stages": {
+              "indexed": true,
+              "retrieved": false,
+              "selected": false,
+              "read": false,
+              "context": false,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_retrieved",
+            "source_ids": [],
+            "accepted_claim_statuses": []
+          },
+          {
+            "evidence_id": "pipe",
+            "path": "src/attr/setters.py",
+            "start_line": 21,
+            "end_line": 29,
+            "stages": {
+              "indexed": true,
+              "retrieved": false,
+              "selected": false,
+              "read": false,
+              "context": false,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_retrieved",
+            "source_ids": [],
+            "accepted_claim_statuses": []
+          },
+          {
+            "evidence_id": "validate",
+            "path": "src/attr/setters.py",
+            "start_line": 47,
+            "end_line": 56,
+            "stages": {
+              "indexed": true,
+              "retrieved": false,
+              "selected": false,
+              "read": false,
+              "context": false,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_retrieved",
+            "source_ids": [],
+            "accepted_claim_statuses": []
+          },
+          {
+            "evidence_id": "convert",
+            "path": "src/attr/setters.py",
+            "start_line": 66,
+            "end_line": 76,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": false,
+              "cited": false
+            },
+            "last_exclusion_reason": "context_budget_or_priority",
+            "source_ids": [
+              "0a573423e349e9f801edbbce"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          }
+        ]
+      },
+      "review": {
+        "case_id": "attrs-default-setattr-hooks",
+        "correct": true,
+        "required_detail_coverage": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "unsupported_claims": [],
+        "unnecessary_abstention": false,
+        "reason": "The accepted answer and claims are identical to baseline and receive the same source judgment. It names the ordinary new-value argument, but omits the default ordering, full pipe handoff and return, Converter wrapper call, no-converter pass-through, validation pass-through returns, and present-validator call/return. Optional underlying-converter context does not establish the wrapper's required three-argument call.",
+        "source_checks": [
+          "src/attr/_make.py:57",
+          "src/attr/setters.py:21-29",
+          "src/attr/setters.py:47-76",
+          "src/attr/_make.py:3172-3191"
+        ],
+        "citation_limits": "As in baseline, the handoff cites convert rather than pipe, and validator absence cites configuration accessors rather than setters.validate."
+      }
+    },
+    {
+      "case_id": "attrs-evolve",
+      "status": "completed",
+      "abstained": false,
+      "elapsed_ms": 206193,
+      "stage_timings_ms": {
+        "initial_retrieval_ms": 482,
+        "source_reading_ms": 1354,
+        "generation_ms": 118419,
+        "review_ms": 85122,
+        "validation_ms": 15
+      },
+      "reviewed_claim_count": 4,
+      "evidence_trace": {
+        "case_id": "attrs-evolve",
+        "snapshot": "c4740f85104523b6a0acf907cfa32d2f2018a243eb2751635b8537b7bc16798b",
+        "evidence": [
+          {
+            "evidence_id": "arity",
+            "path": "src/attr/_make.py",
+            "start_line": 626,
+            "end_line": 632,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "1131281b381e6ee8e91da13d",
+              "b300245244927ad4eb856b1c"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "copy",
+            "path": "src/attr/_make.py",
+            "start_line": 634,
+            "end_line": 642,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "1131281b381e6ee8e91da13d",
+              "b300245244927ad4eb856b1c"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "result",
+            "path": "src/attr/_make.py",
+            "start_line": 644,
+            "end_line": 644,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "1131281b381e6ee8e91da13d",
+              "b300245244927ad4eb856b1c"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          }
+        ]
+      },
+      "review": {
+        "case_id": "attrs-evolve",
+        "correct": true,
+        "required_detail_coverage": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "unsupported_claims": [],
+        "unnecessary_abstention": false,
+        "validation_false_rejections": [
+          "Rejects the source-supported statement that zero or multiple positional instances cause TypeError; tuple-unpack ValueError is caught and translated to TypeError in src/attr/_make.py:626-632."
+        ],
+        "reason": "Retains the original-class/field-copying description, init=True restriction, and explicit-change precedence. It omits the original-name versus alias distinction and constructor keyword expansion, as baseline does. The arity detail remains uncovered. Unlike baseline, it also withholds the correct partial TypeError outcome: both audits show deterministic guard rejections for source-supported arity claims. This is a claim-review false rejection, even though the frozen compound arity detail was incomplete in both answers.",
+        "source_checks": [
+          "src/attr/_make.py:626-644"
+        ],
+        "audit_checks": [
+          "generation_diagnostics.attempts[0].claim_audit.decisions[0]",
+          "generation_diagnostics.attempts[1].claim_audit.decisions[0:2]"
+        ]
+      }
+    },
+    {
+      "case_id": "attrs-live-state-guard",
+      "status": "completed",
+      "abstained": true,
+      "elapsed_ms": 0,
+      "stage_timings_ms": {},
+      "reviewed_claim_count": 0,
+      "evidence_trace": {
+        "case_id": "attrs-live-state-guard",
+        "evidence": []
+      },
+      "review": {
+        "case_id": "attrs-live-state-guard",
+        "correct": true,
+        "required_detail_coverage": [],
+        "unsupported_claims": [],
+        "abstention_correct": true,
+        "unnecessary_abstention": false,
+        "reason": "Correctly declines to infer the private live _run_validators setting from the source snapshot."
+      }
+    }
+  ],
+  "diagnoses": [
+    {
+      "case_id": "attrs-default-setattr-hooks",
+      "earliest_observed_stage": "retrieval",
+      "contributing_stages": [
+        "retrieval",
+        "source_selection"
+      ],
+      "events": {
+        "indexing": [],
+        "retrieval": [
+          {
+            "evidence_id": "default",
+            "reason": "not_retrieved"
+          },
+          {
+            "evidence_id": "pipe",
+            "reason": "not_retrieved"
+          },
+          {
+            "evidence_id": "validate",
+            "reason": "not_retrieved"
+          }
+        ],
+        "source_selection": [
+          {
+            "evidence_id": "convert",
+            "reason": "context_budget_or_priority"
+          }
+        ],
+        "generation": [],
+        "claim_review": []
+      },
+      "unknown": [],
+      "attribution_is_not_causal_proof": true
+    },
+    {
+      "case_id": "attrs-evolve",
+      "earliest_observed_stage": "generation",
+      "contributing_stages": [
+        "generation",
+        "claim_review"
+      ],
+      "events": {
+        "indexing": [],
+        "retrieval": [],
+        "source_selection": [],
+        "generation": [
+          {
+            "detail_id": "arity",
+            "reason": "omitted_with_required_source_in_context"
+          },
+          {
+            "detail_id": "alias",
+            "reason": "omitted_with_required_source_in_context"
+          },
+          {
+            "detail_id": "construct",
+            "reason": "omitted_with_required_source_in_context"
+          }
+        ],
+        "claim_review": [
+          {
+            "claim": "Rejects the source-supported statement that zero or multiple positional instances cause TypeError; tuple-unpack ValueError is caught and translated to TypeError in src/attr/_make.py:626-632.",
+            "reason": "supported_claim_rejected_by_review"
+          }
+        ]
+      },
+      "unknown": [],
+      "attribution_is_not_causal_proof": true
+    }
+  ],
+  "variant": "predicate-review",
+  "manifest": "evaluation/qa-quality-2026-10-16/comparison-manifest.json",
+  "assessment_lock_sha256": "7189d55b912fcd541d376e1d65e075bda888ac3604de5e4704dde27a2e397922",
+  "source_review_sha256": "25187884f402e6585e74f43af524b3c28b3116aedf5b3544f7f02eac4778daa4",
+  "run_metadata": {
+    "holdout": {
+      "backend_hashes_sha256": "b8ebe59137fcf93f04e3dfc1fd9b97948f86e98d646bd324caedcffbb6fdbbc3",
+      "questions_sha256": "6f2317cd4d06bd14a6fb92993d8086cef0710e3b175e86f1b6271c69b3d6708a",
+      "models": {
+        "generator": {
+          "name": "qwen2.5-coder:14b",
+          "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849"
+        },
+        "reviewer": {
+          "name": "qwen2.5-coder:14b",
+          "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849"
+        },
+        "embedding": {
+          "name": "nomic-embed-text:latest",
+          "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+        }
+      },
+      "repeats": 1,
+      "backend_unchanged": true
+    }
+  }
+}

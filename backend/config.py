@@ -1,6 +1,7 @@
 """Local-first configuration. Credentials stay on the backend."""
 
 import os
+from contextvars import ContextVar
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -77,8 +78,15 @@ SUFFIXES = {
 TEXT_FILENAMES = {"Dockerfile", "Makefile", "MANIFEST.in", "gradlew", "mvnw"}
 
 
+LOCAL_COMPARISON_MODELS = {
+    "qwen2.5-coder:14b": "http://127.0.0.1:11434",
+    "qwen3-saluki": "http://127.0.0.1:11435",
+}
+COMPARISON_MODEL = ContextVar("comparison_model", default=None)
+
+
 def provider_settings():
-    return {
+    config = {
         "base_url": os.environ.get("DEVPILOT_LLM_BASE_URL", "").rstrip("/"),
         "model": os.environ.get("DEVPILOT_LLM_MODEL", ""),
         "proposal_model": os.environ.get("DEVPILOT_PROPOSAL_MODEL", ""),
@@ -87,6 +95,18 @@ def provider_settings():
         "embedding_base_url": os.environ.get("DEVPILOT_EMBEDDING_BASE_URL", "").rstrip("/"),
         "embedding_revision": os.environ.get("DEVPILOT_EMBEDDING_REVISION", ""),
     }
+    model = COMPARISON_MODEL.get()
+    if model:
+        embedding_url = config["embedding_base_url"] or config["base_url"]
+        if embedding_url not in {"http://127.0.0.1:11434/v1", "http://localhost:11434/v1"}:
+            config["embedding_model"] = ""
+        config.update(
+            model=model,
+            base_url=LOCAL_COMPARISON_MODELS[model] + "/v1",
+            api_key="",
+            embedding_base_url=embedding_url,
+        )
+    return config
 
 
 def agent_enabled():

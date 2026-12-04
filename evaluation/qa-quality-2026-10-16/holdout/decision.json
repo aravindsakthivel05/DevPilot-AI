@@ -1,0 +1,45 @@
+{
+  "assessment_type": "user_approved_diagnostic_holdout",
+  "development_gate_passed": false,
+  "holdout_gate": {
+    "accepted": false,
+    "checks": {
+      "complete_schedule": true,
+      "adequacy_gain": false,
+      "detail_gain": false,
+      "unsupported_nonincrease": true,
+      "false_abstention_nonincrease": true,
+      "correct_abstention_nondecrease": true,
+      "median_latency_limit": true,
+      "frozen_manifest": true,
+      "paired_backend": true
+    },
+    "latency_ratio": 0.8327,
+    "counts": {
+      "adequate": [
+        0,
+        0
+      ],
+      "covered_details": [
+        4,
+        4
+      ],
+      "unsupported_claims": [
+        0,
+        0
+      ],
+      "false_abstentions": [
+        0,
+        0
+      ],
+      "correct_abstentions": [
+        1,
+        1
+      ]
+    }
+  },
+  "promote": false,
+  "default": "baseline",
+  "same_initial_retrieved_pools": true,
+  "assessment_lock_sha256": "7189d55b912fcd541d376e1d65e075bda888ac3604de5e4704dde27a2e397922"
+}

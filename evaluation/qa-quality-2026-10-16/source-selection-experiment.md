@@ -1,0 +1,7 @@
+# Source selection on/off, frozen development cases
+
+The `crossfile-*` runs enable source selection; the `selection-off-*` runs set `DEVPILOT_MODEL_SOURCE_SELECTION=0`. Both use the same backend file hash, Qwen/Nomic digests, pinned snapshots, ten questions, one repeat, 8-source initial retrieval pool, cross-file read flag, 4,096 source-context token budget, and two generation attempts. `selection-comparison.json` verifies the same initial retrieved source IDs for each case and lists retained or dropped reviewed source ranges per case.
+
+The selector retains **49/51** reviewed ranges across these cases, the same as leaving selection off. The two absent ranges in `boltons-cache` were already absent from initial retrieval. Both variants serialize **42/51** reviewed ranges into generation context, cover **27/43** required answer details, and give **1/7** fully adequate answers. Selection-on has four unsupported claims; selection-off has five, including two wrong outcomes in the Tenacity cause-chain case. All three live-state guard questions abstain in both runs. Median answerable end-to-end latency is **129.276 s** with selection and **144.404 s** without it. These paired runs do not support disabling source selection.
+
+Source selection may change ordering and total source use even when its required-range count is unchanged. The reviewer remains fallible, and one run per case cannot separate small changes from generation variability. No holdout result informed this experiment.

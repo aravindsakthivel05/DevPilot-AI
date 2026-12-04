@@ -12,6 +12,7 @@ import LegacyVerificationPage from './components/LegacyVerificationPage';
 import CoveragePage from './components/CoveragePage';
 import ExplorerPage from './components/ExplorerPage';
 import InvestigatePage from './components/InvestigatePage';
+import OntologyPage from './components/OntologyPage';
 import { useEffect, useState } from 'react';
 
 import {
@@ -42,11 +43,14 @@ const tabs = [
   ['Code explorer', Files],
   ['Coverage', Layers],
   ['Dependencies', GitFork],
+  ['Ontology', GitFork],
   ['Error analysis', AlertCircle],
   ['Suggestions', Braces],
+  ['Verification', ShieldCheck],
+];
+const researchTabs = [
   ['Retrieval diagnostics', Search],
   ['Research experiments', Beaker],
-  ['Verification', ShieldCheck],
   ['Evaluation', Beaker],
 ];
 const suggestions = [
@@ -72,6 +76,9 @@ export default function App() {
     [mode, setMode] = useState('hybrid'),
     [useModel, setUseModel] = useState(true),
     [deep, setDeep] = useState(false);
+  const [useOntology, setUseOntology] = useState(false);
+  const [showResearch, setShowResearch] = useState(false);
+  const [ontologyEvidence, setOntologyEvidence] = useState(null);
   const [files, setFiles] = useState([]),
     [file, setFile] = useState(null),
     [relatedTests, setRelatedTests] = useState(null),
@@ -123,6 +130,7 @@ export default function App() {
     [learningAbstention, setLearningAbstention] = useState(null);
   const repo = repos.find((r) => r.id === selected),
     ready = repo?.status === 'ready';
+  const researchOpen = showResearch || researchTabs.some(([name]) => name === tab);
   async function refresh() {
     try {
       const r = await api('/repositories');
@@ -328,6 +336,7 @@ export default function App() {
         question: q,
         mode,
         use_model: useModel,
+        use_ontology: useOntology,
         deep,
       });
       setResult(r);
@@ -546,6 +555,34 @@ export default function App() {
                 {tab === name && <span className="nav-active-dot" />}
               </button>
             ))}
+          <button
+            type="button"
+            className="nav-item"
+            aria-expanded={researchOpen}
+            onClick={() => {
+              if (researchTabs.some(([name]) => name === tab)) setTab('Investigate');
+              setShowResearch(!researchOpen);
+            }}
+          >
+            <Beaker size={17} />
+            Research
+            <ChevronRight
+              size={14}
+              className={researchOpen ? 'research-chevron is-open' : 'research-chevron'}
+            />
+          </button>
+          {researchOpen &&
+            researchTabs.map(([name, Icon]) => (
+              <button
+                key={name}
+                onClick={() => setTab(name)}
+                className={'nav-item research-nav-item ' + (tab === name ? 'active' : '')}
+              >
+                <Icon size={17} />
+                {name}
+                {tab === name && <span className="nav-active-dot" />}
+              </button>
+            ))}
         </nav>
         <div className="nav-label repos-label">
           REPOSITORIES
@@ -751,6 +788,7 @@ export default function App() {
           )}
           {ready && tab === 'Investigate' && (
             <InvestigatePage
+              key={selected}
               {...{
                 ask,
                 busy,
@@ -761,6 +799,14 @@ export default function App() {
                 learningQueuedRun,
                 mode,
                 openFile,
+                openOntologyEvidence: () => {
+                  setOntologyEvidence({
+                    repoId: selected,
+                    resultId: result.id,
+                    evidence: result.ontology,
+                  });
+                  setTab('Ontology');
+                },
                 question,
                 queueAnswerForReview,
                 repo,
@@ -770,8 +816,10 @@ export default function App() {
                 setQuestion,
                 setResult,
                 setUseModel,
+                setUseOntology,
                 suggestions,
                 useModel,
+                useOntology,
               }}
             />
           )}
@@ -791,6 +839,14 @@ export default function App() {
           )}
           {ready && tab === 'Dependencies' && (
             <GraphPage key={selected} repoId={selected} openFile={openFile} />
+          )}
+          {ready && tab === 'Ontology' && (
+            <OntologyPage
+              key={`${selected}:${ontologyEvidence?.resultId || ''}`}
+              repoId={selected}
+              openFile={openFile}
+              evidenceMap={ontologyEvidence?.repoId === selected ? ontologyEvidence.evidence : null}
+            />
           )}
           {ready && tab === 'Verification' && health?.legacy_execution_enabled && (
             <LegacyVerificationPage
@@ -821,7 +877,23 @@ export default function App() {
             <ErrorsPage key={selected} repoId={selected} openFile={openFile} />
           )}
           {ready && tab === 'Suggestions' && (
-            <SuggestionsPage key={selected} repoId={selected} openFile={openFile} />
+            <SuggestionsPage
+              key={selected}
+              repoId={selected}
+              openFile={openFile}
+              reviewInVerification={
+                health?.legacy_execution_enabled
+                  ? (draft) => {
+                      setProposal(draft);
+                      setPatch(draft.patch || '');
+                      setGeneratedTests(draft.extra_tests || {});
+                      setRun(null);
+                      setGuidedRun(null);
+                      setTab('Verification');
+                    }
+                  : undefined
+              }
+            />
           )}
           {ready && tab === 'Retrieval diagnostics' && (
             <RetrievalPage key={selected} repoId={selected} openFile={openFile} />

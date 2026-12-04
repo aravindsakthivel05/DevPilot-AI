@@ -1,0 +1,206 @@
+{
+  "development": {
+    "baseline": {
+      "scheduled_cases": 15,
+      "answerable_cases": 12,
+      "failed_or_unavailable": 0,
+      "guards_checked_without_answer": 3,
+      "required_evidence": 30,
+      "required_detail_links": 92,
+      "stages": {
+        "retrieved": {
+          "executable_witness_complete": 23,
+          "exact_range_complete": 23,
+          "declaration": 0,
+          "definition": 23
+        },
+        "selected": {
+          "executable_witness_complete": 23,
+          "exact_range_complete": 23,
+          "declaration": 0,
+          "definition": 23
+        },
+        "gathered": {
+          "executable_witness_complete": 24,
+          "exact_range_complete": 24,
+          "declaration": 0,
+          "definition": 24
+        },
+        "supplied": {
+          "executable_witness_complete": 24,
+          "exact_range_complete": 8,
+          "declaration": 0,
+          "definition": 24
+        }
+      },
+      "details_with_all_linked_witnesses_supplied": 85,
+      "gathered_but_incomplete_in_context": 0,
+      "source_read_ms": [
+        94.069,
+        145.397,
+        121.942,
+        108.651,
+        131.874,
+        110.313,
+        110.647,
+        139.387,
+        45.395,
+        15.971,
+        52.936,
+        41.224
+      ],
+      "gathered_source_tokens": 22588,
+      "added_declarations": 0,
+      "added_definitions": 0,
+      "wall_budget_exceeded_cases": 0,
+      "qa_answers_generated": 0
+    },
+    "composition": {
+      "scheduled_cases": 15,
+      "answerable_cases": 12,
+      "failed_or_unavailable": 0,
+      "guards_checked_without_answer": 3,
+      "required_evidence": 30,
+      "required_detail_links": 92,
+      "stages": {
+        "retrieved": {
+          "executable_witness_complete": 23,
+          "exact_range_complete": 23,
+          "declaration": 0,
+          "definition": 23
+        },
+        "selected": {
+          "executable_witness_complete": 23,
+          "exact_range_complete": 23,
+          "declaration": 0,
+          "definition": 23
+        },
+        "gathered": {
+          "executable_witness_complete": 26,
+          "exact_range_complete": 26,
+          "declaration": 1,
+          "definition": 25
+        },
+        "supplied": {
+          "executable_witness_complete": 25,
+          "exact_range_complete": 9,
+          "declaration": 1,
+          "definition": 24
+        }
+      },
+      "details_with_all_linked_witnesses_supplied": 85,
+      "gathered_but_incomplete_in_context": 1,
+      "source_read_ms": [
+        30.152,
+        90.915,
+        129.058,
+        150.536,
+        67.302,
+        59.298,
+        92.739,
+        58.289,
+        53.836,
+        72.283,
+        39.157,
+        13.363
+      ],
+      "gathered_source_tokens": 37801,
+      "added_declarations": 12,
+      "added_definitions": 23,
+      "wall_budget_exceeded_cases": 0,
+      "qa_answers_generated": 0
+    }
+  },
+  "regression": {
+    "baseline": {
+      "scheduled_cases": 3,
+      "answerable_cases": 2,
+      "failed_or_unavailable": 0,
+      "guards_checked_without_answer": 1,
+      "required_evidence": 7,
+      "required_detail_links": 21,
+      "stages": {
+        "retrieved": {
+          "executable_witness_complete": 4,
+          "exact_range_complete": 4,
+          "declaration": 0,
+          "definition": 4
+        },
+        "selected": {
+          "executable_witness_complete": 4,
+          "exact_range_complete": 4,
+          "declaration": 0,
+          "definition": 4
+        },
+        "gathered": {
+          "executable_witness_complete": 3,
+          "exact_range_complete": 3,
+          "declaration": 0,
+          "definition": 3
+        },
+        "supplied": {
+          "executable_witness_complete": 3,
+          "exact_range_complete": 3,
+          "declaration": 0,
+          "definition": 3
+        }
+      },
+      "details_with_all_linked_witnesses_supplied": 10,
+      "gathered_but_incomplete_in_context": 0,
+      "source_read_ms": [
+        102.392,
+        88.552
+      ],
+      "gathered_source_tokens": 9187,
+      "added_declarations": 0,
+      "added_definitions": 0,
+      "wall_budget_exceeded_cases": 0,
+      "qa_answers_generated": 0
+    },
+    "composition": {
+      "scheduled_cases": 3,
+      "answerable_cases": 2,
+      "failed_or_unavailable": 0,
+      "guards_checked_without_answer": 1,
+      "required_evidence": 7,
+      "required_detail_links": 21,
+      "stages": {
+        "retrieved": {
+          "executable_witness_complete": 4,
+          "exact_range_complete": 4,
+          "declaration": 0,
+          "definition": 4
+        },
+        "selected": {
+          "executable_witness_complete": 4,
+          "exact_range_complete": 4,
+          "declaration": 0,
+          "definition": 4
+        },
+        "gathered": {
+          "executable_witness_complete": 4,
+          "exact_range_complete": 4,
+          "declaration": 0,
+          "definition": 4
+        },
+        "supplied": {
+          "executable_witness_complete": 4,
+          "exact_range_complete": 3,
+          "declaration": 0,
+          "definition": 4
+        }
+      },
+      "details_with_all_linked_witnesses_supplied": 13,
+      "gathered_but_incomplete_in_context": 0,
+      "source_read_ms": [
+        80.356,
+        104.269
+      ],
+      "gathered_source_tokens": 11949,
+      "added_declarations": 2,
+      "added_definitions": 3,
+      "wall_budget_exceeded_cases": 0,
+      "qa_answers_generated": 0
+    }
+  }
+}

@@ -42,17 +42,40 @@ export function Status({ busy, error }) {
   );
 }
 
-export function DraftView({ draft, openFile }) {
+export function DraftView({ draft, openFile, reviewInVerification }) {
   return (
     <article className="research-card">
       <h3>Unverified draft</h3>
       <p>{draft.summary}</p>
-      <p>No code or tests were executed.</p>
+      <p>Execution status: not run.</p>
       {draft.patch && (
-        <>
-          <h4>Suggested patch</h4>
-          <pre className="research-json">{draft.patch}</pre>
-        </>
+        <details className="proposal-preview">
+          <summary>Preview diff</summary>
+          <pre className="research-json">
+            {draft.patch.split('\n').map((line, index) => (
+              <span
+                key={index}
+                className={
+                  line.startsWith('@@')
+                    ? 'diff-range'
+                    : line.startsWith('+') && !line.startsWith('+++')
+                      ? 'diff-add'
+                      : line.startsWith('-') && !line.startsWith('---')
+                        ? 'diff-remove'
+                        : undefined
+                }
+              >
+                {line}
+                {'\n'}
+              </span>
+            ))}
+          </pre>
+        </details>
+      )}
+      {reviewInVerification && (draft.patch || Object.keys(draft.extra_tests || {}).length > 0) && (
+        <button type="button" className="button" onClick={() => reviewInVerification(draft)}>
+          Review in Verification
+        </button>
       )}
       {Object.entries(draft.extra_tests || {}).map(([path, source]) => (
         <div key={path}>

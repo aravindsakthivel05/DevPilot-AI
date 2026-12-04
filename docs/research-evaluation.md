@@ -17,3 +17,13 @@ For defensible research, freeze commits and source-backed questions across langu
 ## Timing
 
 Ingestion records read/snapshot, analysis+graph, chunk/storage, embedding and total time. Retrieval records lexical, semantic, fusion/seed reranking, graph, reranking, context-record and total timings. Answer diagnostics record provider request/generation/audit durations and usage where returned, plus total response time. Token planning estimates are distinct from provider-reported usage. Small fixture gains and warm model timings should not be extrapolated to huge repositories.
+
+## Answer evidence diagnostics
+
+The answer's `evidence_ledger` follows each stored source ID and pinned snapshot through `indexed`, `retrieved`, `selected`, `read`, `context`, and cited claim status. `context_line_numbers` matters: a source can be present while the required line is truncated. `excluded_reason` names an observed loss such as `not_cited_in_accepted_claim`; an absent reason does not prove semantic support. The evaluation case trace maps reviewed source *ranges* onto those stages and reports the last known exclusion. Stage recall is a count of labelled ranges, not an accuracy score.
+
+`DEVPILOT_QA_CROSSFILE_READS=1` enables the experimental `obligation_crossfile_v1` read path. Its limits are 12 total sources, two relationship hops, 6,000 estimated source tokens, two extra search calls and a cooperative 1,000 ms planning limit. It records `source_reads` with reasons, `ambiguous_identifiers` with possible source IDs, and `omissions` with budget reasons. A stored `calls` edge supports *why a file was read*; it does not establish which implementation runs at runtime. Ambiguous lexical matches stay candidate IDs rather than being promoted as proven dispatch. This flag is for controlled evaluation and is off in the default answer path.
+
+For example, the pinned NetworkX `connected_components` candidate in `evaluation/qa-quality-2026-10-16/crossfile-networkx/results.json` records `_plain_bfs` under `ambiguous_identifiers` with two candidate IDs and a separate `source_token_budget` omission. Its ledger shows the connected-components source in context with original line numbers, while an unrelated weakly-connected source has `excluded_reason: not_cited_in_accepted_claim`. These fields are observational diagnostics; neither the model's `supported` status nor the static call relation certifies the answer.
+
+The opt-in answer detail and conditional claim diagnostics are described in [Experimental answer quality diagnostics](qa-quality-diagnostics.md), with a source-derived response example and its verification test.

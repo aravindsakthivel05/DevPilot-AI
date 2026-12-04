@@ -42,6 +42,11 @@ def init():
             reason TEXT, size INTEGER, extension TEXT,
             PRIMARY KEY(repo_id,path)
         );
+        CREATE TABLE IF NOT EXISTS ontology_versions (
+            repo_id TEXT NOT NULL REFERENCES repositories(id) ON DELETE CASCADE,
+            fingerprint TEXT NOT NULL, schema_version INTEGER NOT NULL, digest TEXT NOT NULL,
+            graph TEXT NOT NULL, UNIQUE(repo_id, fingerprint, schema_version, digest)
+        );
         CREATE INDEX IF NOT EXISTS coverage_repo_status ON coverage(repo_id,status);
         CREATE TABLE IF NOT EXISTS unresolved_references (
             repo_id TEXT NOT NULL REFERENCES repositories(id) ON DELETE CASCADE,

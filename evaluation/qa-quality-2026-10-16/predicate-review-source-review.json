@@ -1,0 +1,93 @@
+{
+  "reviewer": "Codex direct source review against frozen development details",
+  "independent_human_review": false,
+  "cases": [
+    {
+      "case_id": "networkx-easy",
+      "correct": true,
+      "required_detail_coverage": [true, true, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "As in baseline, the yielded set and skip check are present, but helper stopping behavior and global seen update before yield are absent."
+    },
+    {
+      "case_id": "networkx-medium",
+      "correct": false,
+      "required_detail_coverage": [true, false, true, false, true],
+      "unsupported_claims": [
+        "Says any KeyError during iteration raises RuntimeError; the cited branch catches KeyError on the child in-degree update."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "The guard rejects two broad draft conditions and retains useful partial claims, but the displayed KeyError condition remains too broad and chaining is omitted."
+    },
+    {
+      "case_id": "networkx-hard",
+      "correct": true,
+      "required_detail_coverage": [true, true, false, true, true, true, true, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Retains valid method and weight handling plus algorithm calls, while still omitting copy=False and source-keyed mapping."
+    },
+    {
+      "case_id": "networkx-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    },
+    {
+      "case_id": "tenacity-result",
+      "correct": true,
+      "required_detail_coverage": [true, true, true, true, true],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Covers all five branches, including the direct false return without predicate evaluation."
+    },
+    {
+      "case_id": "tenacity-cause",
+      "correct": true,
+      "required_detail_coverage": [true, true, true, false, true, true, true],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Accurately explains cause traversal and returns but omits that a repeated seen ID terminates iteration."
+    },
+    {
+      "case_id": "boltons-path",
+      "correct": false,
+      "required_detail_coverage": [true, false, false, false, true, true, false],
+      "unsupported_claims": [
+        "Says any error with an omitted default is re-raised; only PathAccessError is caught and re-raised on that branch."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "The guard withholds broad fallback claims and keeps default behavior, but the final answer omits fallback details and overgeneralizes the re-raise condition."
+    },
+    {
+      "case_id": "boltons-cache",
+      "correct": true,
+      "required_detail_coverage": [false, false, true, true, true, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Retains hit/miss and callback outcomes, but still omits lock, recency, and negative hit/insertion details."
+    },
+    {
+      "case_id": "tenacity-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    },
+    {
+      "case_id": "boltons-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    }
+  ]
+}

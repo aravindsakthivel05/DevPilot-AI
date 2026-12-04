@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "case_files": {
+    "development": "0c094a873b793df03efcca528cf102493d6c72d7e3ee80714514c0dced6444e2",
+    "holdout": "ebb056774011b7c76d489b5424e75f7446072f1e3f203fec2992a1d98e820890"
+  },
+  "review_files": {
+    "holdout_independent": "d5f89c3c59ce7eba9dafff92bdbfda6cfd854c185c6b64c03f8402363a34ea04",
+    "holdout_adjudication": "ec26463fffa19e39312a54c5d12a0f8012bacd031ef1dbbac4b07fa46aa55c95"
+  },
+  "repositories": {
+    "attrs": {
+      "commit": "ee66e7274852438cc23d4240a1a9cd632fda8b52",
+      "fingerprint": "c4740f85104523b6a0acf907cfa32d2f2018a243eb2751635b8537b7bc16798b"
+    },
+    "boltons": {
+      "commit": "4e5faa3d7e4008d89e0d8bf1ea87b6d9a061a16d",
+      "fingerprint": "9cf35d7c61e69b03029f60722bc99a83a6e3c59d0cbf11007a5a6f0b216bd027"
+    },
+    "networkx": {
+      "commit": "31b74e96903d7f873b30c8ff36d71a4c9252b107",
+      "fingerprint": "38f39a9da91fb93ba04df0d6ea7047c1bf25fec5a81743cb6ee723101d3c6746"
+    },
+    "tenacity": {
+      "commit": "8be01b1daf2010566fd936a5c2214efefa43edff",
+      "fingerprint": "fb8b55a8cf8a9db86425517cab5736e131e24f2623b320875024250c6fb28e97"
+    }
+  },
+  "models": {
+    "generator": {
+      "name": "qwen2.5-coder:14b",
+      "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849"
+    },
+    "reviewer": {
+      "name": "qwen2.5-coder:14b",
+      "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849"
+    },
+    "embedding": {
+      "name": "nomic-embed-text:latest",
+      "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+    }
+  },
+  "settings": {
+    "retrieval_mode": "hybrid",
+    "retrieval_limit": 8,
+    "graph_hops": 2,
+    "temperature": 0,
+    "max_generation_attempts": 2,
+    "source_selection": true,
+    "claim_review": true,
+    "langgraph": false,
+    "repeats": 1,
+    "provider_timeout_seconds": 180
+  },
+  "gate": {
+    "development": {
+      "fully_adequate_delta": "positive",
+      "detail_coverage_delta": "positive",
+      "unsupported_claim_count_delta": "nonpositive",
+      "false_abstention_count_delta": "nonpositive",
+      "correct_abstention_count_delta": "nonnegative",
+      "median_latency_ratio_max": 1.2
+    },
+    "holdout": {
+      "fully_adequate_delta": "positive",
+      "detail_coverage_delta": "positive",
+      "unsupported_claim_count_delta": "nonpositive",
+      "false_abstention_count_delta": "nonpositive",
+      "correct_abstention_count_delta": "nonnegative",
+      "median_latency_ratio_max": 1.2
+    }
+  }
+}

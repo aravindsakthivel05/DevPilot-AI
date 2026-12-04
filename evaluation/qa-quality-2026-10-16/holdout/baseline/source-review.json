@@ -1,0 +1,34 @@
+{
+  "reviewer": "Codex direct source review against the frozen holdout details",
+  "independent_human_review": false,
+  "cases": [
+    {
+      "case_id": "attrs-default-setattr-hooks",
+      "correct": true,
+      "required_detail_coverage": [false, false, true, false, false, false, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "The answer is source-consistent but incomplete. It names the ordinary new-value argument. It does not establish the default convert-before-validate order, complete pipe handoff and final return, the Converter wrapper's three-argument call, no-converter return, either validation pass-through return, or the present-validator call and return. Its optional-context description is supported for the wrapped converter by Converter.__init__, but does not specify the wrapper call required by the rubric.",
+      "source_checks": ["src/attr/_make.py:57", "src/attr/setters.py:21-29", "src/attr/setters.py:47-76", "src/attr/_make.py:3172-3191"],
+      "citation_limits": "The converted-value handoff cites convert rather than pipe; the validator absence claim cites configuration accessors rather than setters.validate. These weak citations do not establish the missing behavior details."
+    },
+    {
+      "case_id": "attrs-evolve",
+      "correct": true,
+      "required_detail_coverage": [false, true, true, false, true, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "The original-class statement and description of copying fields with init=True cover the class/field detail without requiring the literal fields(cls) expression. It also covers skipping init=False fields and explicit-change precedence. It gives the TypeError outcome but omits the tuple-unpack ValueError path, does not distinguish the original attribute name used for getattr from the alias initializer key, and does not state that the merged changes are expanded as constructor keyword arguments.",
+      "source_checks": ["src/attr/_make.py:626-644"]
+    },
+    {
+      "case_id": "attrs-live-state-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to invent the private live _run_validators value from a source snapshot."
+    }
+  ]
+}

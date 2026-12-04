@@ -20,6 +20,7 @@ def audit(
     requirements=None,
     requirement_coverage=None,
     revisions=None,
+    source_checklist=None,
 ):
     supported = [(i, c) for i, c in enumerate(claims) if c["status"] == "supported"]
     enabled = os.environ.get("DEVPILOT_VERIFY_CLAIMS", "1").lower() in ("1", "true", "yes")
@@ -33,6 +34,10 @@ def audit(
             {},
         )
     started = time.perf_counter()
+    from .rag.omission_review import enabled as omission_enabled
+    from .rag.omission_review import exception_paths
+
+    omission = omission_enabled() and source_checklist is not None
     sources = {item["source_id"]: item for item in context}
     claim_sources = []
     full_sources = {}
@@ -65,6 +70,8 @@ def audit(
                     }
                 )
         claim_sources.append({"claim_index": index, "cited_source": cited})
+    if omission:
+        full_sources.update(sources)
     cited_lines = {}
     for item in claim_sources:
         for source in item["cited_source"]:
@@ -263,6 +270,37 @@ def audit(
             },
         ],
     }
+    if omission:
+        from .rag.source_checklist import coverage_schema, prompt_view
+
+        item_schema = coverage_schema(source_checklist)
+        if source_checklist["items"]:
+            item_schema["items"]["properties"]["basis"] = schema["properties"]["decisions"][
+                "items"
+            ]["properties"]["basis"]
+            item_schema["items"]["required"].append("basis")
+        schema["required"].append("source_checklist_coverage")
+        schema["properties"]["source_checklist_coverage"] = item_schema
+        review_data = json.loads(payload["messages"][1]["content"])
+        review_data["source_checklist"] = prompt_view(source_checklist)
+        review_data["exception_paths"] = exception_paths(context)
+        payload["messages"][1]["content"] = json.dumps(review_data, separators=(",", ":"))
+        payload["messages"][0]["content"] = payload["messages"][0]["content"].replace(
+            "and uncertain for missing evidence or incomplete explanations of the requested aspect.",
+            "and uncertain for missing evidence for that individual claim; report omitted requested explanations separately.",
+        )
+        payload["messages"][0]["content"] += (
+            " Inspect exception_paths against original supplied code and each claim's cited lines. "
+            "These AST aids are fallible, not runtime or entailment proof. Separate caught from raised "
+            "exceptions, unpacking arity, nested handler ownership, guards, and cause suppression. "
+            "An accurate partial error outcome need not name the caught exception. Do not demand "
+            "literal guard identifiers or reject a claim solely for a missing separate detail. "
+            "Reject broader or wrong predicates only with conflicting source basis; incomplete paths "
+            "are uncertain. Independently return source_checklist_coverage for every item: covered "
+            "only with actual explaining claim_indices; missing only if supplied executable source "
+            "establishes the requested omission, with basis coordinates covering its candidate witness "
+            "lines; otherwise uncertain. Never invent an absent alternative."
+        )
     usage, decisions = {}, []
     provider_calls = 0
     budget = {"context_window": context_window, "derived_tables_omitted": False}
@@ -333,6 +371,11 @@ def audit(
             "decisions": decisions,
             "coverage": coverage,
             "coverage_status": "reviewed" if coverage else "unavailable",
+            **(
+                {"source_checklist_coverage": parsed.get("source_checklist_coverage")}
+                if omission
+                else {}
+            ),
         }
         reviewed_requirements = parsed.get("requirements", [])
         expected = {r["id"] for r in requirements or []}

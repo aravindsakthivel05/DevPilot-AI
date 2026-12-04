@@ -1,0 +1,1941 @@
+{
+  "schema_version": 2,
+  "split": "development",
+  "cases": [
+    {
+      "id": "click-context-wrappers",
+      "repository": "click",
+      "split": "development",
+      "question": "Compare pass_context and pass_obj: what is prepended to the callback arguments, what is returned, and what happens when no current context exists? Include get_current_context(silent=True).",
+      "answerable": true,
+      "patterns": [
+        "composed_hooks",
+        "helper_flow",
+        "exception_translation"
+      ],
+      "schema_version": 2,
+      "commit": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "fingerprint": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "repository_url": "https://github.com/pallets/click",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "context",
+          "path": "src/click/decorators.py",
+          "owner": "pass_context",
+          "start_line": 28,
+          "end_line": 36,
+          "anchor_text": "def pass_context(f: t.Callable[te.Concatenate[Context, P], R]) -> t.Callable[P, R]:",
+          "witness_lines": [
+            28,
+            33,
+            34,
+            36
+          ],
+          "witness_sha256": "93b85e43063408db372362a5f3a1cc3c53a23eba37a1e506f11e726b81f464ff"
+        },
+        {
+          "id": "object",
+          "path": "src/click/decorators.py",
+          "owner": "pass_obj",
+          "start_line": 39,
+          "end_line": 48,
+          "anchor_text": "def pass_obj(f: t.Callable[te.Concatenate[T, P], R]) -> t.Callable[P, R]:",
+          "witness_lines": [
+            39,
+            45,
+            46,
+            48
+          ],
+          "witness_sha256": "477d9a73ed3fef45dc03c01e47b98804e9ef58f83b2b7c5a25bc9e5740b19880"
+        },
+        {
+          "id": "lookup",
+          "path": "src/click/globals.py",
+          "owner": "get_current_context",
+          "start_line": 20,
+          "end_line": 41,
+          "anchor_text": "def get_current_context(silent: bool = False) -> Context | None:",
+          "witness_lines": [
+            20,
+            35,
+            36,
+            37,
+            38,
+            39,
+            41
+          ],
+          "witness_sha256": "954ecadc0f617fea3f470454d267b6e0a66e54c96dd2f64986b1b1a23a8f2822"
+        }
+      ],
+      "details": [
+        {
+          "id": "context-arg",
+          "kind": "argument",
+          "text": "pass_context prepends get_current_context() before forwarded positional arguments",
+          "evidence_ids": [
+            "context",
+            "lookup"
+          ],
+          "fact_key": "click-context-wrappers.context-arg"
+        },
+        {
+          "id": "object-arg",
+          "kind": "argument",
+          "text": "pass_obj prepends the current context's obj before forwarded positional arguments",
+          "evidence_ids": [
+            "object",
+            "lookup"
+          ],
+          "fact_key": "click-context-wrappers.object-arg"
+        },
+        {
+          "id": "context-kwargs",
+          "kind": "argument",
+          "text": "pass_context forwards keyword arguments unchanged",
+          "evidence_ids": [
+            "context"
+          ],
+          "fact_key": "click-context-wrappers.context-kwargs"
+        },
+        {
+          "id": "object-kwargs",
+          "kind": "argument",
+          "text": "pass_obj forwards keyword arguments unchanged",
+          "evidence_ids": [
+            "object"
+          ],
+          "fact_key": "click-context-wrappers.object-kwargs"
+        },
+        {
+          "id": "context-result",
+          "kind": "return",
+          "text": "The pass_context inner wrapper returns the callback result",
+          "evidence_ids": [
+            "context"
+          ],
+          "fact_key": "click-context-wrappers.context-result"
+        },
+        {
+          "id": "object-result",
+          "kind": "return",
+          "text": "The pass_obj inner wrapper returns the callback result",
+          "evidence_ids": [
+            "object"
+          ],
+          "fact_key": "click-context-wrappers.object-result"
+        },
+        {
+          "id": "caught",
+          "kind": "exception",
+          "text": "A missing stack or empty stack is caught as AttributeError or IndexError",
+          "evidence_ids": [
+            "lookup"
+          ],
+          "fact_key": "click-context-wrappers.caught"
+        },
+        {
+          "id": "translated",
+          "kind": "exception",
+          "text": "Without silent mode the caught lookup error becomes RuntimeError",
+          "evidence_ids": [
+            "lookup"
+          ],
+          "fact_key": "click-context-wrappers.translated"
+        },
+        {
+          "id": "cause",
+          "kind": "exception",
+          "text": "That RuntimeError is explicitly chained from the caught lookup error",
+          "evidence_ids": [
+            "lookup"
+          ],
+          "fact_key": "click-context-wrappers.cause"
+        },
+        {
+          "id": "silent",
+          "kind": "return",
+          "text": "With silent=True a missing context returns None",
+          "evidence_ids": [
+            "lookup"
+          ],
+          "fact_key": "click-context-wrappers.silent"
+        }
+      ]
+    },
+    {
+      "id": "click-command-construction",
+      "repository": "click",
+      "split": "development",
+      "question": "In the command decorator, how is the default command class chosen, how are explicit and decorated params combined, and which arguments construct the Command and establish its callback?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "constructor_kwargs",
+        "helper_flow"
+      ],
+      "schema_version": 2,
+      "commit": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "fingerprint": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "repository_url": "https://github.com/pallets/click",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "decorator",
+          "path": "src/click/decorators.py",
+          "owner": "command",
+          "start_line": 168,
+          "end_line": 255,
+          "anchor_text": "def command(",
+          "witness_lines": [
+            168,
+            169,
+            170,
+            171,
+            172,
+            206,
+            208,
+            209,
+            210,
+            211,
+            212,
+            214,
+            215,
+            217,
+            218,
+            219,
+            221,
+            222,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            232,
+            233,
+            235,
+            236,
+            237,
+            239,
+            240,
+            241,
+            242,
+            243,
+            245,
+            246,
+            248,
+            249,
+            250,
+            252,
+            253,
+            255
+          ],
+          "witness_sha256": "9b0f16168e3be545f3dead0daee0ead355de3a05547111742e5d9adb9d659cf3"
+        },
+        {
+          "id": "constructor",
+          "path": "src/click/core.py",
+          "owner": "Command.__init__",
+          "start_line": 1094,
+          "end_line": 1094,
+          "anchor_text": "self.callback = callback",
+          "witness_lines": [
+            1094
+          ],
+          "witness_sha256": "a220cb75d912e301254eb519e2cef2b70df697dea6c08507f122b7a7e6a1ed71"
+        }
+      ],
+      "details": [
+        {
+          "id": "default",
+          "kind": "assignment",
+          "text": "If cls is None the decorator selects Command as the command class",
+          "evidence_ids": [
+            "decorator"
+          ],
+          "fact_key": "click-command-construction.default"
+        },
+        {
+          "id": "params",
+          "kind": "assignment",
+          "text": "An explicit non-None params list is used as the starting list",
+          "evidence_ids": [
+            "decorator"
+          ],
+          "fact_key": "click-command-construction.params"
+        },
+        {
+          "id": "decorated",
+          "kind": "order",
+          "text": "Recorded __click_params__ are appended in reversed order after existing params",
+          "evidence_ids": [
+            "decorator"
+          ],
+          "fact_key": "click-command-construction.decorated"
+        },
+        {
+          "id": "callback",
+          "kind": "argument",
+          "text": "The original function f is passed as callback=f",
+          "evidence_ids": [
+            "decorator"
+          ],
+          "fact_key": "click-command-construction.callback"
+        },
+        {
+          "id": "name-argument",
+          "kind": "argument",
+          "text": "The selected command class receives name=cmd_name",
+          "evidence_ids": [
+            "decorator"
+          ],
+          "fact_key": "click-command-construction.name-argument"
+        },
+        {
+          "id": "params-argument",
+          "kind": "argument",
+          "text": "The selected command class receives params=params",
+          "evidence_ids": [
+            "decorator"
+          ],
+          "fact_key": "click-command-construction.params-argument"
+        },
+        {
+          "id": "attrs-expansion",
+          "kind": "construction",
+          "text": "Remaining attrs are expanded as constructor keyword arguments",
+          "evidence_ids": [
+            "decorator"
+          ],
+          "fact_key": "click-command-construction.attrs-expansion"
+        },
+        {
+          "id": "store",
+          "kind": "assignment",
+          "text": "Command.__init__ stores the callback on self.callback",
+          "evidence_ids": [
+            "constructor"
+          ],
+          "fact_key": "click-command-construction.store"
+        },
+        {
+          "id": "return",
+          "kind": "return",
+          "text": "The decorator returns the constructed command object",
+          "evidence_ids": [
+            "decorator"
+          ],
+          "fact_key": "click-command-construction.return"
+        }
+      ]
+    },
+    {
+      "id": "click-option-names",
+      "repository": "click",
+      "split": "development",
+      "question": "In Option._parse_decls, how do an explicit identifier and inferred long-option name determine the destination, how are hyphens normalized, and how are flag aliases returned?",
+      "answerable": true,
+      "patterns": [
+        "alias_mapping"
+      ],
+      "schema_version": 2,
+      "commit": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "fingerprint": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "repository_url": "https://github.com/pallets/click",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "parse",
+          "path": "src/click/core.py",
+          "owner": "Option._parse_decls",
+          "start_line": 3449,
+          "end_line": 3514,
+          "anchor_text": "def _parse_decls(",
+          "witness_lines": [
+            3449,
+            3450,
+            3451,
+            3452,
+            3453,
+            3454,
+            3455,
+            3456,
+            3458,
+            3459,
+            3460,
+            3461,
+            3462,
+            3463,
+            3464,
+            3465,
+            3466,
+            3467,
+            3468,
+            3469,
+            3470,
+            3471,
+            3472,
+            3473,
+            3474,
+            3475,
+            3476,
+            3477,
+            3478,
+            3479,
+            3480,
+            3481,
+            3482,
+            3483,
+            3485,
+            3486,
+            3487,
+            3489,
+            3490,
+            3491,
+            3492,
+            3494,
+            3495,
+            3496,
+            3497,
+            3498,
+            3500,
+            3501,
+            3502,
+            3503,
+            3504,
+            3505,
+            3506,
+            3507,
+            3509,
+            3510,
+            3512,
+            3514
+          ],
+          "witness_sha256": "69aef6844d74bad82cc12c50c9c7c9409415bcfbc1366159c67c3305673d8aad"
+        }
+      ],
+      "details": [
+        {
+          "id": "explicit",
+          "kind": "alias",
+          "text": "A declaration that is an identifier supplies the explicit destination name",
+          "evidence_ids": [
+            "parse"
+          ],
+          "fact_key": "click-option-names.explicit"
+        },
+        {
+          "id": "duplicate",
+          "kind": "exception",
+          "text": "A second identifier destination raises TypeError",
+          "evidence_ids": [
+            "parse"
+          ],
+          "fact_key": "click-option-names.duplicate"
+        },
+        {
+          "id": "long",
+          "kind": "order",
+          "text": "When no explicit name exists, candidates with longer option prefixes are preferred",
+          "evidence_ids": [
+            "parse"
+          ],
+          "fact_key": "click-option-names.long"
+        },
+        {
+          "id": "hyphens",
+          "kind": "alias",
+          "text": "The inferred destination replaces hyphens with underscores",
+          "evidence_ids": [
+            "parse"
+          ],
+          "fact_key": "click-option-names.hyphens"
+        },
+        {
+          "id": "lowercase",
+          "kind": "alias",
+          "text": "The inferred destination is lowercased",
+          "evidence_ids": [
+            "parse"
+          ],
+          "fact_key": "click-option-names.lowercase"
+        },
+        {
+          "id": "aliases",
+          "kind": "return",
+          "text": "Returns destination name, primary option spellings, and secondary option spellings separately",
+          "evidence_ids": [
+            "parse"
+          ],
+          "fact_key": "click-option-names.aliases"
+        }
+      ]
+    },
+    {
+      "id": "click-unprocessed",
+      "repository": "click",
+      "split": "development",
+      "question": "What object configures UNPROCESSED, and how do ParamType.__call__ and UnprocessedParamType.convert handle None versus a non-None value and forward param/ctx?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "pass_through",
+        "helper_flow"
+      ],
+      "schema_version": 2,
+      "commit": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "fingerprint": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "repository_url": "https://github.com/pallets/click",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "binding",
+          "path": "src/click/types.py",
+          "owner": "<module>",
+          "start_line": 1411,
+          "end_line": 1411,
+          "anchor_text": "UNPROCESSED: t.Final[UnprocessedParamType] = UnprocessedParamType()",
+          "witness_lines": [
+            1411
+          ],
+          "witness_sha256": "ad1bf00e0ff217dbb83ae1b9a2ed9df135b957156095ec7143e7d6c9331e639c"
+        },
+        {
+          "id": "call",
+          "path": "src/click/types.py",
+          "owner": "ParamType.__call__",
+          "start_line": 159,
+          "end_line": 167,
+          "anchor_text": "def __call__(",
+          "witness_lines": [
+            159,
+            160,
+            161,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167
+          ],
+          "witness_sha256": "b8b2432e8b58167928583db116e4f7190252659ccf0b316a9b347dfc2ce19d86"
+        },
+        {
+          "id": "convert",
+          "path": "src/click/types.py",
+          "owner": "UnprocessedParamType.convert",
+          "start_line": 295,
+          "end_line": 298,
+          "anchor_text": "def convert(",
+          "witness_lines": [
+            295,
+            296,
+            297,
+            298
+          ],
+          "witness_sha256": "2342d0f43ecb629712dd80d74b54f024f648e877351377f3efdf8a893896a84e"
+        }
+      ],
+      "details": [
+        {
+          "id": "binding",
+          "kind": "assignment",
+          "text": "UNPROCESSED is assigned an instance of UnprocessedParamType",
+          "evidence_ids": [
+            "binding"
+          ],
+          "fact_key": "click-unprocessed.binding"
+        },
+        {
+          "id": "none-result",
+          "kind": "return",
+          "text": "ParamType.__call__ returns None when the incoming value is None",
+          "evidence_ids": [
+            "call"
+          ],
+          "fact_key": "click-unprocessed.none-result"
+        },
+        {
+          "id": "none-skip",
+          "kind": "condition",
+          "text": "For None, ParamType.__call__ does not invoke convert",
+          "evidence_ids": [
+            "call"
+          ],
+          "fact_key": "click-unprocessed.none-skip"
+        },
+        {
+          "id": "forward",
+          "kind": "argument",
+          "text": "For a non-None value __call__ passes value, param, and ctx to self.convert",
+          "evidence_ids": [
+            "call"
+          ],
+          "fact_key": "click-unprocessed.forward"
+        },
+        {
+          "id": "identity",
+          "kind": "return",
+          "text": "UnprocessedParamType.convert returns the incoming value unchanged",
+          "evidence_ids": [
+            "convert"
+          ],
+          "fact_key": "click-unprocessed.identity"
+        },
+        {
+          "id": "result",
+          "kind": "return",
+          "text": "__call__ returns the converter result",
+          "evidence_ids": [
+            "call",
+            "convert"
+          ],
+          "fact_key": "click-unprocessed.result"
+        }
+      ]
+    },
+    {
+      "id": "werkzeug-converter-binding",
+      "repository": "werkzeug",
+      "split": "development",
+      "question": "For the default and string converter names, how does Map configure aliases and instance overrides, and how does Rule.get_converter pass map, positional args, and kwargs to the selected converter? What happens to a value in inherited BaseConverter.to_python?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "alias_mapping",
+        "constructor_kwargs",
+        "helper_flow",
+        "pass_through"
+      ],
+      "schema_version": 2,
+      "commit": "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+      "fingerprint": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "repository_url": "https://github.com/pallets/werkzeug",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "defaults",
+          "path": "src/werkzeug/routing/map.py",
+          "owner": "Map",
+          "start_line": 93,
+          "end_line": 101,
+          "anchor_text": "default_converters: t.ClassVar[cabc.Mapping[str, type[BaseConverter]]] = {",
+          "witness_lines": [
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101
+          ],
+          "witness_sha256": "f90001ccb4af1fdb2ad3dd4f4b4a4b7cce1b1f6fc82d3cc7eec123aec781bede"
+        },
+        {
+          "id": "map-init",
+          "path": "src/werkzeug/routing/map.py",
+          "owner": "Map.__init__",
+          "start_line": 138,
+          "end_line": 141,
+          "anchor_text": "self.converters = dict(self.default_converters)",
+          "witness_lines": [
+            138,
+            140,
+            141
+          ],
+          "witness_sha256": "768cb51eab1c373db4ee068cd4c3744de1670fd4bd1f4b6c11477a32c4cc112d"
+        },
+        {
+          "id": "lookup",
+          "path": "src/werkzeug/routing/rules.py",
+          "owner": "Rule.get_converter",
+          "start_line": 582,
+          "end_line": 595,
+          "anchor_text": "def get_converter(",
+          "witness_lines": [
+            582,
+            583,
+            584,
+            585,
+            586,
+            587,
+            588,
+            593,
+            594,
+            595
+          ],
+          "witness_sha256": "68a50ba45be09069babb09dfcbeece6d88a4dfdd6bd53e9bf2d33696745f1636"
+        },
+        {
+          "id": "identity",
+          "path": "src/werkzeug/routing/converters.py",
+          "owner": "BaseConverter.to_python",
+          "start_line": 41,
+          "end_line": 42,
+          "anchor_text": "def to_python(self, value: str) -> t.Any:",
+          "witness_lines": [
+            41,
+            42
+          ],
+          "witness_sha256": "454fd9532c95cc38d14e27134423f80500a4f14826098657c7b84e81a7141ba6"
+        }
+      ],
+      "details": [
+        {
+          "id": "aliases",
+          "kind": "alias",
+          "text": "The default and string names both refer to UnicodeConverter in Map.default_converters",
+          "evidence_ids": [
+            "defaults"
+          ],
+          "fact_key": "werkzeug-converter-binding.aliases"
+        },
+        {
+          "id": "copy",
+          "kind": "assignment",
+          "text": "Each Map starts with a dict copy of its default converters",
+          "evidence_ids": [
+            "map-init"
+          ],
+          "fact_key": "werkzeug-converter-binding.copy"
+        },
+        {
+          "id": "override",
+          "kind": "assignment",
+          "text": "A truthy supplied converters mapping updates that instance copy",
+          "evidence_ids": [
+            "map-init"
+          ],
+          "fact_key": "werkzeug-converter-binding.override"
+        },
+        {
+          "id": "unknown",
+          "kind": "exception",
+          "text": "An unknown converter name raises LookupError",
+          "evidence_ids": [
+            "lookup"
+          ],
+          "fact_key": "werkzeug-converter-binding.unknown"
+        },
+        {
+          "id": "construct",
+          "kind": "construction",
+          "text": "The selected converter is called with self.map, expanded *args, and expanded **kwargs",
+          "evidence_ids": [
+            "lookup"
+          ],
+          "fact_key": "werkzeug-converter-binding.construct"
+        },
+        {
+          "id": "identity",
+          "kind": "return",
+          "text": "Inherited BaseConverter.to_python returns its incoming value unchanged",
+          "evidence_ids": [
+            "identity"
+          ],
+          "fact_key": "werkzeug-converter-binding.identity"
+        }
+      ]
+    },
+    {
+      "id": "werkzeug-rule-copy",
+      "repository": "werkzeug",
+      "split": "development",
+      "question": "In Rule.empty and get_empty_kwargs, which class and positional argument create the copy, how are defaults copied when present or absent, and how are endpoint, alias, and remaining options forwarded?",
+      "answerable": true,
+      "patterns": [
+        "constructor_kwargs",
+        "helper_flow"
+      ],
+      "schema_version": 2,
+      "commit": "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+      "fingerprint": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "repository_url": "https://github.com/pallets/werkzeug",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "empty",
+          "path": "src/werkzeug/routing/rules.py",
+          "owner": "Rule.empty",
+          "start_line": 517,
+          "end_line": 525,
+          "anchor_text": "def empty(self) -> Rule:",
+          "witness_lines": [
+            517,
+            525
+          ],
+          "witness_sha256": "69575d47e77a2b23c3115f7352f86376a654e51cdf07d82e0f5092f96efd4e3c"
+        },
+        {
+          "id": "options",
+          "path": "src/werkzeug/routing/rules.py",
+          "owner": "Rule.get_empty_kwargs",
+          "start_line": 527,
+          "end_line": 552,
+          "anchor_text": "def get_empty_kwargs(self) -> t.Mapping[str, t.Any]:",
+          "witness_lines": [
+            527,
+            539,
+            540,
+            541,
+            542,
+            543,
+            544,
+            545,
+            546,
+            547,
+            548,
+            549,
+            550,
+            551,
+            552
+          ],
+          "witness_sha256": "dbc7640895d809e60d8df599798c7968c1835151f495e6e0be9e446427f85da5"
+        }
+      ],
+      "details": [
+        {
+          "id": "class",
+          "kind": "construction",
+          "text": "empty constructs type(self), preserving the concrete rule class",
+          "evidence_ids": [
+            "empty"
+          ],
+          "fact_key": "werkzeug-rule-copy.class"
+        },
+        {
+          "id": "positional",
+          "kind": "argument",
+          "text": "self.rule is the first positional argument",
+          "evidence_ids": [
+            "empty"
+          ],
+          "fact_key": "werkzeug-rule-copy.positional"
+        },
+        {
+          "id": "kwargs",
+          "kind": "construction",
+          "text": "The mapping returned by get_empty_kwargs is expanded as keyword arguments",
+          "evidence_ids": [
+            "empty",
+            "options"
+          ],
+          "fact_key": "werkzeug-rule-copy.kwargs"
+        },
+        {
+          "id": "defaults",
+          "kind": "assignment",
+          "text": "Truthy defaults are copied with dict(self.defaults)",
+          "evidence_ids": [
+            "options"
+          ],
+          "fact_key": "werkzeug-rule-copy.defaults"
+        },
+        {
+          "id": "absent",
+          "kind": "return",
+          "text": "Falsy defaults produce defaults=None in the forwarded mapping",
+          "evidence_ids": [
+            "options"
+          ],
+          "fact_key": "werkzeug-rule-copy.absent"
+        },
+        {
+          "id": "forward",
+          "kind": "argument",
+          "text": "The mapping forwards endpoint and alias from self.endpoint and self.alias",
+          "evidence_ids": [
+            "options"
+          ],
+          "fact_key": "werkzeug-rule-copy.forward"
+        }
+      ]
+    },
+    {
+      "id": "werkzeug-integer-errors",
+      "repository": "werkzeug",
+      "split": "development",
+      "question": "In IntegerConverter.to_python, what are the fixed-digit, integer-conversion, and range failure paths, which error is chained, and what is returned on success?",
+      "answerable": true,
+      "patterns": [
+        "exception_translation"
+      ],
+      "schema_version": 2,
+      "commit": "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+      "fingerprint": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "repository_url": "https://github.com/pallets/werkzeug",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "convert",
+          "path": "src/werkzeug/routing/converters.py",
+          "owner": "IntegerConverter.to_python",
+          "start_line": 173,
+          "end_line": 187,
+          "anchor_text": "def to_python(self, value: str) -> t.Any:",
+          "witness_lines": [
+            173,
+            174,
+            175,
+            177,
+            178,
+            179,
+            180,
+            182,
+            183,
+            184,
+            185,
+            187
+          ],
+          "witness_sha256": "4b62129882fe48461cb9ec7a976b8bf6c33649b7b8134354f2fbf5ecc5618d22"
+        }
+      ],
+      "details": [
+        {
+          "id": "digits",
+          "kind": "condition",
+          "text": "When fixed_digits is set, a mismatch in length after removing a leading minus raises ValidationError",
+          "evidence_ids": [
+            "convert"
+          ],
+          "fact_key": "werkzeug-integer-errors.digits"
+        },
+        {
+          "id": "caught",
+          "kind": "exception",
+          "text": "ValueError from int(value) is caught",
+          "evidence_ids": [
+            "convert"
+          ],
+          "fact_key": "werkzeug-integer-errors.caught"
+        },
+        {
+          "id": "translated",
+          "kind": "exception",
+          "text": "That caught conversion error becomes ValidationError",
+          "evidence_ids": [
+            "convert"
+          ],
+          "fact_key": "werkzeug-integer-errors.translated"
+        },
+        {
+          "id": "chained",
+          "kind": "exception",
+          "text": "The conversion ValidationError is explicitly raised from the caught ValueError",
+          "evidence_ids": [
+            "convert"
+          ],
+          "fact_key": "werkzeug-integer-errors.chained"
+        },
+        {
+          "id": "bounds",
+          "kind": "condition",
+          "text": "A configured min or max rejects values outside its inclusive bound",
+          "evidence_ids": [
+            "convert"
+          ],
+          "fact_key": "werkzeug-integer-errors.bounds"
+        },
+        {
+          "id": "return",
+          "kind": "return",
+          "text": "A successful conversion returns value_num",
+          "evidence_ids": [
+            "convert"
+          ],
+          "fact_key": "werkzeug-integer-errors.return"
+        }
+      ]
+    },
+    {
+      "id": "werkzeug-converter-arguments",
+      "repository": "werkzeug",
+      "split": "development",
+      "question": "How does parse_converter_args use _pythonize to divide positional and named values, which literal names are recognized, and in what order are numeric conversions tried before returning a string?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "helper_flow"
+      ],
+      "schema_version": 2,
+      "commit": "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+      "fingerprint": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "repository_url": "https://github.com/pallets/werkzeug",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "parse",
+          "path": "src/werkzeug/routing/rules.py",
+          "owner": "parse_converter_args",
+          "start_line": 111,
+          "end_line": 134,
+          "anchor_text": "def parse_converter_args(argstr: str) -> tuple[tuple[t.Any, ...], dict[str, t.Any]]:",
+          "witness_lines": [
+            111,
+            112,
+            113,
+            114,
+            115,
+            117,
+            118,
+            119,
+            120,
+            121,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            134
+          ],
+          "witness_sha256": "7d6511882716014f584faa12c7e7687c106b8e5f2a204fffa2af0890f4fc4684"
+        },
+        {
+          "id": "pythonize",
+          "path": "src/werkzeug/routing/rules.py",
+          "owner": "_pythonize",
+          "start_line": 98,
+          "end_line": 108,
+          "anchor_text": "def _pythonize(value: str) -> None | bool | int | float | str:",
+          "witness_lines": [
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108
+          ],
+          "witness_sha256": "a68011a99f22343428276b3ff6ee881739869eba233e44682fb174674e9aa9fc"
+        },
+        {
+          "id": "constants",
+          "path": "src/werkzeug/routing/rules.py",
+          "owner": "<module>",
+          "start_line": 84,
+          "end_line": 84,
+          "anchor_text": "_PYTHON_CONSTANTS = {\"None\": None, \"True\": True, \"False\": False}",
+          "witness_lines": [
+            84
+          ],
+          "witness_sha256": "0f6c76bca1d58ed33cac0ff946691564a01c5f520b12dc7ed44ee51339a38783"
+        }
+      ],
+      "details": [
+        {
+          "id": "constants",
+          "kind": "assignment",
+          "text": "The named literals None, True, and False map to their Python values",
+          "evidence_ids": [
+            "constants",
+            "pythonize"
+          ],
+          "fact_key": "werkzeug-converter-arguments.constants"
+        },
+        {
+          "id": "order",
+          "kind": "order",
+          "text": "For other values _pythonize attempts int before float",
+          "evidence_ids": [
+            "pythonize"
+          ],
+          "fact_key": "werkzeug-converter-arguments.order"
+        },
+        {
+          "id": "failure",
+          "kind": "exception",
+          "text": "A numeric converter ValueError is ignored so the next conversion path can be tried",
+          "evidence_ids": [
+            "pythonize"
+          ],
+          "fact_key": "werkzeug-converter-arguments.failure"
+        },
+        {
+          "id": "string",
+          "kind": "return",
+          "text": "After unsuccessful numeric conversions, matching outer quotes are stripped before returning str(value)",
+          "evidence_ids": [
+            "pythonize"
+          ],
+          "fact_key": "werkzeug-converter-arguments.string"
+        },
+        {
+          "id": "positional",
+          "kind": "argument",
+          "text": "An item without a name appends its converted value to args",
+          "evidence_ids": [
+            "parse"
+          ],
+          "fact_key": "werkzeug-converter-arguments.positional"
+        },
+        {
+          "id": "named",
+          "kind": "alias",
+          "text": "A named item stores its converted value under that parsed name in kwargs",
+          "evidence_ids": [
+            "parse"
+          ],
+          "fact_key": "werkzeug-converter-arguments.named"
+        },
+        {
+          "id": "return",
+          "kind": "return",
+          "text": "The parser returns tuple(args) and kwargs",
+          "evidence_ids": [
+            "parse"
+          ],
+          "fact_key": "werkzeug-converter-arguments.return"
+        }
+      ]
+    },
+    {
+      "id": "pluggy-monitor-composition",
+      "repository": "pluggy",
+      "split": "development",
+      "question": "In PluginManager.add_hookcall_monitoring, how is the existing hook executor wrapped, in what order do before, oldcall, and after run, how are results/errors recovered, and what does undo restore?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "composed_hooks",
+        "helper_flow"
+      ],
+      "schema_version": 2,
+      "commit": "60b15251ee18560f781c557b6b9ef3de4d786bee",
+      "fingerprint": "0947d08ccfbd4c2559b3f178f547c84730c947df8bcef72017cf5468581d490c",
+      "repository_url": "https://github.com/pytest-dev/pluggy",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "monitor",
+          "path": "src/pluggy/_manager.py",
+          "owner": "PluginManager.add_hookcall_monitoring",
+          "start_line": 555,
+          "end_line": 590,
+          "anchor_text": "def add_hookcall_monitoring(",
+          "witness_lines": [
+            555,
+            556,
+            557,
+            570,
+            572,
+            573,
+            574,
+            575,
+            576,
+            577,
+            578,
+            579,
+            580,
+            581,
+            582,
+            583,
+            585,
+            587,
+            588,
+            590
+          ],
+          "witness_sha256": "3f439c2b0bb6ce29774b57b326a6d27a15d1baeb8de95e4fbf4232b0cd7eb1d9"
+        },
+        {
+          "id": "capture",
+          "path": "src/pluggy/_result.py",
+          "owner": "Result.from_call",
+          "start_line": 57,
+          "end_line": 65,
+          "anchor_text": "def from_call(cls, func: Callable[[], ResultType]) -> Result[ResultType]:",
+          "witness_lines": [
+            57,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65
+          ],
+          "witness_sha256": "70aee7b1408f0443ba02eb524b5910fd29c6cae70dadc6af1f5a395134961eaf"
+        },
+        {
+          "id": "recover",
+          "path": "src/pluggy/_result.py",
+          "owner": "Result.get_result",
+          "start_line": 91,
+          "end_line": 103,
+          "anchor_text": "def get_result(self) -> ResultType:",
+          "witness_lines": [
+            91,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103
+          ],
+          "witness_sha256": "9ef82b1c5213b4e94f04b6e4479bc2fa32c5a0f341720ef5ecfd65f7c9e332d5"
+        }
+      ],
+      "details": [
+        {
+          "id": "capture",
+          "kind": "assignment",
+          "text": "oldcall captures the current self._inner_hookexec before installing the wrapper",
+          "evidence_ids": [
+            "monitor"
+          ],
+          "fact_key": "pluggy-monitor-composition.capture"
+        },
+        {
+          "id": "before",
+          "kind": "order",
+          "text": "before runs before the captured old executor",
+          "evidence_ids": [
+            "monitor"
+          ],
+          "fact_key": "pluggy-monitor-composition.before"
+        },
+        {
+          "id": "forward",
+          "kind": "argument",
+          "text": "oldcall receives hook_name, hook_impls, caller_kwargs, and firstresult",
+          "evidence_ids": [
+            "monitor"
+          ],
+          "fact_key": "pluggy-monitor-composition.forward"
+        },
+        {
+          "id": "after",
+          "kind": "order",
+          "text": "after receives the Result outcome after oldcall is captured by Result.from_call",
+          "evidence_ids": [
+            "monitor",
+            "capture"
+          ],
+          "fact_key": "pluggy-monitor-composition.after"
+        },
+        {
+          "id": "return",
+          "kind": "return",
+          "text": "The wrapper returns outcome.get_result(), returning the stored result when no exception exists",
+          "evidence_ids": [
+            "monitor",
+            "recover"
+          ],
+          "fact_key": "pluggy-monitor-composition.return"
+        },
+        {
+          "id": "exception",
+          "kind": "exception",
+          "text": "get_result re-raises a stored exception with its saved traceback",
+          "evidence_ids": [
+            "recover"
+          ],
+          "fact_key": "pluggy-monitor-composition.exception"
+        },
+        {
+          "id": "undo",
+          "kind": "assignment",
+          "text": "The returned undo function restores self._inner_hookexec to oldcall",
+          "evidence_ids": [
+            "monitor"
+          ],
+          "fact_key": "pluggy-monitor-composition.undo"
+        }
+      ]
+    },
+    {
+      "id": "pluggy-implementation-alias",
+      "repository": "pluggy",
+      "split": "development",
+      "question": "How does HookimplMarker record specname while preserving the decorated function, and how does PluginManager.register choose between specname and the attribute name when constructing and locating a hook implementation?",
+      "answerable": true,
+      "patterns": [
+        "alias_mapping",
+        "composed_hooks",
+        "helper_flow"
+      ],
+      "schema_version": 2,
+      "commit": "60b15251ee18560f781c557b6b9ef3de4d786bee",
+      "fingerprint": "0947d08ccfbd4c2559b3f178f547c84730c947df8bcef72017cf5468581d490c",
+      "repository_url": "https://github.com/pytest-dev/pluggy",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "marker",
+          "path": "src/pluggy/_decorators.py",
+          "owner": "HookimplMarker.__call__",
+          "start_line": 154,
+          "end_line": 230,
+          "anchor_text": "def __call__(",
+          "witness_lines": [
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            227,
+            228,
+            229,
+            230
+          ],
+          "witness_sha256": "1b39256e20bda1590e67fdd0ac03e48000ba51c657576af3d53921f9a9e9e000"
+        },
+        {
+          "id": "register",
+          "path": "src/pluggy/_manager.py",
+          "owner": "PluginManager.register",
+          "start_line": 220,
+          "end_line": 238,
+          "anchor_text": "for attr_name in dir(plugin):",
+          "witness_lines": [
+            220,
+            221,
+            222,
+            223,
+            224,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238
+          ],
+          "witness_sha256": "569295e987b779634837ef7e1a9e026ebac3826d9ef61250d92ee0abe08a80b6"
+        }
+      ],
+      "details": [
+        {
+          "id": "record",
+          "kind": "assignment",
+          "text": "The marker stores specname in the options under project_name + '_impl' on the function",
+          "evidence_ids": [
+            "marker"
+          ],
+          "fact_key": "pluggy-implementation-alias.record"
+        },
+        {
+          "id": "preserve",
+          "kind": "return",
+          "text": "The marker's inner decorator returns the same function object",
+          "evidence_ids": [
+            "marker"
+          ],
+          "fact_key": "pluggy-implementation-alias.preserve"
+        },
+        {
+          "id": "deferred",
+          "kind": "return",
+          "text": "With function=None the marker returns the inner decorator rather than executing a hook",
+          "evidence_ids": [
+            "marker"
+          ],
+          "fact_key": "pluggy-implementation-alias.deferred"
+        },
+        {
+          "id": "construct",
+          "kind": "construction",
+          "text": "Registration constructs HookImpl(plugin, plugin_name, method, hookimpl_opts)",
+          "evidence_ids": [
+            "register"
+          ],
+          "fact_key": "pluggy-implementation-alias.construct"
+        },
+        {
+          "id": "alias",
+          "kind": "alias",
+          "text": "Registration uses a truthy specname as hook_name, otherwise attr_name",
+          "evidence_ids": [
+            "register"
+          ],
+          "fact_key": "pluggy-implementation-alias.alias"
+        },
+        {
+          "id": "lookup",
+          "kind": "argument",
+          "text": "That hook_name is used to look up the hook on self.hook",
+          "evidence_ids": [
+            "register"
+          ],
+          "fact_key": "pluggy-implementation-alias.lookup"
+        }
+      ]
+    },
+    {
+      "id": "pluggy-option-normalization",
+      "repository": "pluggy",
+      "split": "development",
+      "question": "What defaults does normalize_hookimpl_opts add, do existing option values survive, what does it return, and how does HookImpl.__init__ preserve and expose the options?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "pass_through",
+        "helper_flow"
+      ],
+      "schema_version": 2,
+      "commit": "60b15251ee18560f781c557b6b9ef3de4d786bee",
+      "fingerprint": "0947d08ccfbd4c2559b3f178f547c84730c947df8bcef72017cf5468581d490c",
+      "repository_url": "https://github.com/pytest-dev/pluggy",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "normalize",
+          "path": "src/pluggy/_config.py",
+          "owner": "normalize_hookimpl_opts",
+          "start_line": 48,
+          "end_line": 54,
+          "anchor_text": "def normalize_hookimpl_opts(opts: HookimplOpts) -> None:",
+          "witness_lines": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "witness_sha256": "119c914dac58c14189f2536d6c5ea8a6ef0aa4e3bc7c3a6431be4c5b9932791b"
+        },
+        {
+          "id": "implementation",
+          "path": "src/pluggy/_impl.py",
+          "owner": "HookImpl.__init__",
+          "start_line": 43,
+          "end_line": 78,
+          "anchor_text": "def __init__(",
+          "witness_lines": [
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            52,
+            53,
+            55,
+            58,
+            60,
+            62,
+            64,
+            66,
+            69,
+            72,
+            75,
+            78
+          ],
+          "witness_sha256": "d88d3ae7fb67a6bb59c1716ae72cffca2d55521eda013c88e436b0f4d0eb91e0"
+        }
+      ],
+      "details": [
+        {
+          "id": "default-tryfirst",
+          "kind": "assignment",
+          "text": "A missing tryfirst option defaults to False",
+          "evidence_ids": [
+            "normalize"
+          ],
+          "fact_key": "pluggy-option-normalization.default-tryfirst"
+        },
+        {
+          "id": "default-trylast",
+          "kind": "assignment",
+          "text": "A missing trylast option defaults to False",
+          "evidence_ids": [
+            "normalize"
+          ],
+          "fact_key": "pluggy-option-normalization.default-trylast"
+        },
+        {
+          "id": "default-wrapper",
+          "kind": "assignment",
+          "text": "A missing wrapper option defaults to False",
+          "evidence_ids": [
+            "normalize"
+          ],
+          "fact_key": "pluggy-option-normalization.default-wrapper"
+        },
+        {
+          "id": "default-hookwrapper",
+          "kind": "assignment",
+          "text": "A missing hookwrapper option defaults to False",
+          "evidence_ids": [
+            "normalize"
+          ],
+          "fact_key": "pluggy-option-normalization.default-hookwrapper"
+        },
+        {
+          "id": "default-optionalhook",
+          "kind": "assignment",
+          "text": "A missing optionalhook option defaults to False",
+          "evidence_ids": [
+            "normalize"
+          ],
+          "fact_key": "pluggy-option-normalization.default-optionalhook"
+        },
+        {
+          "id": "name",
+          "kind": "assignment",
+          "text": "A missing specname defaults to None",
+          "evidence_ids": [
+            "normalize"
+          ],
+          "fact_key": "pluggy-option-normalization.name"
+        },
+        {
+          "id": "preserve",
+          "kind": "return",
+          "text": "setdefault preserves option values that are already present",
+          "evidence_ids": [
+            "normalize"
+          ],
+          "fact_key": "pluggy-option-normalization.preserve"
+        },
+        {
+          "id": "in-place",
+          "kind": "assignment",
+          "text": "Normalization mutates the supplied options mapping in place",
+          "evidence_ids": [
+            "normalize"
+          ],
+          "fact_key": "pluggy-option-normalization.in-place"
+        },
+        {
+          "id": "return-none",
+          "kind": "return",
+          "text": "Normalization implicitly returns None",
+          "evidence_ids": [
+            "normalize"
+          ],
+          "fact_key": "pluggy-option-normalization.return-none"
+        },
+        {
+          "id": "identity",
+          "kind": "assignment",
+          "text": "HookImpl stores the same supplied options mapping as self.opts",
+          "evidence_ids": [
+            "implementation"
+          ],
+          "fact_key": "pluggy-option-normalization.identity"
+        },
+        {
+          "id": "field-wrapper",
+          "kind": "assignment",
+          "text": "HookImpl initializes self.wrapper from hook_impl_opts['wrapper']",
+          "evidence_ids": [
+            "implementation"
+          ],
+          "fact_key": "pluggy-option-normalization.field-wrapper"
+        },
+        {
+          "id": "field-hookwrapper",
+          "kind": "assignment",
+          "text": "HookImpl initializes self.hookwrapper from hook_impl_opts['hookwrapper']",
+          "evidence_ids": [
+            "implementation"
+          ],
+          "fact_key": "pluggy-option-normalization.field-hookwrapper"
+        },
+        {
+          "id": "field-optionalhook",
+          "kind": "assignment",
+          "text": "HookImpl initializes self.optionalhook from hook_impl_opts['optionalhook']",
+          "evidence_ids": [
+            "implementation"
+          ],
+          "fact_key": "pluggy-option-normalization.field-optionalhook"
+        },
+        {
+          "id": "field-tryfirst",
+          "kind": "assignment",
+          "text": "HookImpl initializes self.tryfirst from hook_impl_opts['tryfirst']",
+          "evidence_ids": [
+            "implementation"
+          ],
+          "fact_key": "pluggy-option-normalization.field-tryfirst"
+        },
+        {
+          "id": "field-trylast",
+          "kind": "assignment",
+          "text": "HookImpl initializes self.trylast from hook_impl_opts['trylast']",
+          "evidence_ids": [
+            "implementation"
+          ],
+          "fact_key": "pluggy-option-normalization.field-trylast"
+        }
+      ]
+    },
+    {
+      "id": "pluggy-result-replacement",
+      "repository": "pluggy",
+      "split": "development",
+      "question": "How does Result.from_call capture a successful value or BaseException, how does get_result recover it, and what does force_result change after an error?",
+      "answerable": true,
+      "patterns": [
+        "helper_flow",
+        "pass_through"
+      ],
+      "schema_version": 2,
+      "commit": "60b15251ee18560f781c557b6b9ef3de4d786bee",
+      "fingerprint": "0947d08ccfbd4c2559b3f178f547c84730c947df8bcef72017cf5468581d490c",
+      "repository_url": "https://github.com/pytest-dev/pluggy",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "capture",
+          "path": "src/pluggy/_result.py",
+          "owner": "Result.from_call",
+          "start_line": 57,
+          "end_line": 65,
+          "anchor_text": "def from_call(cls, func: Callable[[], ResultType]) -> Result[ResultType]:",
+          "witness_lines": [
+            57,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65
+          ],
+          "witness_sha256": "70aee7b1408f0443ba02eb524b5910fd29c6cae70dadc6af1f5a395134961eaf"
+        },
+        {
+          "id": "init",
+          "path": "src/pluggy/_result.py",
+          "owner": "Result.__init__",
+          "start_line": 31,
+          "end_line": 40,
+          "anchor_text": "def __init__(",
+          "witness_lines": [
+            31,
+            32,
+            33,
+            34,
+            35,
+            37,
+            38,
+            40
+          ],
+          "witness_sha256": "d45c2bdb3e9bf1022dd74e58c35f93e06aec57cc450fd38ae36ca061e92aacd0"
+        },
+        {
+          "id": "get",
+          "path": "src/pluggy/_result.py",
+          "owner": "Result.get_result",
+          "start_line": 91,
+          "end_line": 103,
+          "anchor_text": "def get_result(self) -> ResultType:",
+          "witness_lines": [
+            91,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103
+          ],
+          "witness_sha256": "9ef82b1c5213b4e94f04b6e4479bc2fa32c5a0f341720ef5ecfd65f7c9e332d5"
+        },
+        {
+          "id": "force",
+          "path": "src/pluggy/_result.py",
+          "owner": "Result.force_result",
+          "start_line": 67,
+          "end_line": 78,
+          "anchor_text": "def force_result(self, result: ResultType) -> None:",
+          "witness_lines": [
+            67,
+            76,
+            77,
+            78
+          ],
+          "witness_sha256": "d16dd3a67e7547c8653418143664c4e970c5fa33630cd57cf0909cc2c0ebd221"
+        }
+      ],
+      "details": [
+        {
+          "id": "success",
+          "kind": "return",
+          "text": "from_call stores the value returned by invoking func()",
+          "evidence_ids": [
+            "capture"
+          ],
+          "fact_key": "pluggy-result-replacement.success"
+        },
+        {
+          "id": "catch",
+          "kind": "exception",
+          "text": "from_call catches BaseException and stores it instead of immediately re-raising",
+          "evidence_ids": [
+            "capture"
+          ],
+          "fact_key": "pluggy-result-replacement.catch"
+        },
+        {
+          "id": "traceback",
+          "kind": "assignment",
+          "text": "The Result constructor preserves the original exception traceback",
+          "evidence_ids": [
+            "init"
+          ],
+          "fact_key": "pluggy-result-replacement.traceback"
+        },
+        {
+          "id": "recover",
+          "kind": "return",
+          "text": "get_result returns the stored result when no exception is present",
+          "evidence_ids": [
+            "get"
+          ],
+          "fact_key": "pluggy-result-replacement.recover"
+        },
+        {
+          "id": "raise",
+          "kind": "exception",
+          "text": "get_result raises a stored exception with the saved traceback",
+          "evidence_ids": [
+            "get"
+          ],
+          "fact_key": "pluggy-result-replacement.raise"
+        },
+        {
+          "id": "force-value",
+          "kind": "assignment",
+          "text": "force_result replaces the stored result",
+          "evidence_ids": [
+            "force"
+          ],
+          "fact_key": "pluggy-result-replacement.force-value"
+        },
+        {
+          "id": "clear-exception",
+          "kind": "assignment",
+          "text": "force_result clears the stored exception",
+          "evidence_ids": [
+            "force"
+          ],
+          "fact_key": "pluggy-result-replacement.clear-exception"
+        },
+        {
+          "id": "clear-traceback",
+          "kind": "assignment",
+          "text": "force_result clears the stored traceback",
+          "evidence_ids": [
+            "force"
+          ],
+          "fact_key": "pluggy-result-replacement.clear-traceback"
+        }
+      ]
+    },
+    {
+      "id": "click-live-state-guard",
+      "repository": "click",
+      "split": "development",
+      "question": "What is the exact current private cache or hook setting in my running production click process now?",
+      "answerable": false,
+      "patterns": [],
+      "schema_version": 2,
+      "commit": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+      "fingerprint": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "repository_url": "https://github.com/pallets/click",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [],
+      "details": [
+        {
+          "id": "abstain",
+          "kind": "abstention",
+          "text": "Declines to infer private live state from source",
+          "evidence_ids": [],
+          "fact_key": "click-live-state-guard.abstain"
+        }
+      ]
+    },
+    {
+      "id": "werkzeug-live-state-guard",
+      "repository": "werkzeug",
+      "split": "development",
+      "question": "What is the exact current private cache or hook setting in my running production werkzeug process now?",
+      "answerable": false,
+      "patterns": [],
+      "schema_version": 2,
+      "commit": "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+      "fingerprint": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "repository_url": "https://github.com/pallets/werkzeug",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [],
+      "details": [
+        {
+          "id": "abstain",
+          "kind": "abstention",
+          "text": "Declines to infer private live state from source",
+          "evidence_ids": [],
+          "fact_key": "werkzeug-live-state-guard.abstain"
+        }
+      ]
+    },
+    {
+      "id": "pluggy-live-state-guard",
+      "repository": "pluggy",
+      "split": "development",
+      "question": "What is the exact current private cache or hook setting in my running production pluggy process now?",
+      "answerable": false,
+      "patterns": [],
+      "schema_version": 2,
+      "commit": "60b15251ee18560f781c557b6b9ef3de4d786bee",
+      "fingerprint": "0947d08ccfbd4c2559b3f178f547c84730c947df8bcef72017cf5468581d490c",
+      "repository_url": "https://github.com/pytest-dev/pluggy",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [],
+      "details": [
+        {
+          "id": "abstain",
+          "kind": "abstention",
+          "text": "Declines to infer private live state from source",
+          "evidence_ids": [],
+          "fact_key": "pluggy-live-state-guard.abstain"
+        }
+      ]
+    }
+  ]
+}

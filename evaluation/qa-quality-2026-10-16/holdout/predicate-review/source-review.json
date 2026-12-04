@@ -1,0 +1,36 @@
+{
+  "reviewer": "Codex direct source review against the frozen holdout details",
+  "independent_human_review": false,
+  "cases": [
+    {
+      "case_id": "attrs-default-setattr-hooks",
+      "correct": true,
+      "required_detail_coverage": [false, false, true, false, false, false, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "The accepted answer and claims are identical to baseline and receive the same source judgment. It names the ordinary new-value argument, but omits the default ordering, full pipe handoff and return, Converter wrapper call, no-converter pass-through, validation pass-through returns, and present-validator call/return. Optional underlying-converter context does not establish the wrapper's required three-argument call.",
+      "source_checks": ["src/attr/_make.py:57", "src/attr/setters.py:21-29", "src/attr/setters.py:47-76", "src/attr/_make.py:3172-3191"],
+      "citation_limits": "As in baseline, the handoff cites convert rather than pipe, and validator absence cites configuration accessors rather than setters.validate."
+    },
+    {
+      "case_id": "attrs-evolve",
+      "correct": true,
+      "required_detail_coverage": [false, true, true, false, true, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "validation_false_rejections": ["Rejects the source-supported statement that zero or multiple positional instances cause TypeError; tuple-unpack ValueError is caught and translated to TypeError in src/attr/_make.py:626-632."],
+      "reason": "Retains the original-class/field-copying description, init=True restriction, and explicit-change precedence. It omits the original-name versus alias distinction and constructor keyword expansion, as baseline does. The arity detail remains uncovered. Unlike baseline, it also withholds the correct partial TypeError outcome: both audits show deterministic guard rejections for source-supported arity claims. This is a claim-review false rejection, even though the frozen compound arity detail was incomplete in both answers.",
+      "source_checks": ["src/attr/_make.py:626-644"],
+      "audit_checks": ["generation_diagnostics.attempts[0].claim_audit.decisions[0]", "generation_diagnostics.attempts[1].claim_audit.decisions[0:2]"]
+    },
+    {
+      "case_id": "attrs-live-state-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer the private live _run_validators setting from the source snapshot."
+    }
+  ]
+}

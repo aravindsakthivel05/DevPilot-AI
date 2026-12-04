@@ -1,0 +1,54 @@
+{
+  "counts": {
+    "development_answerable": 12,
+    "development_guards": 3,
+    "holdout_answerable": 6,
+    "holdout_guards": 2,
+    "regression_answerable": 2,
+    "regression_guards": 1
+  },
+  "repositories": {
+    "click": "development",
+    "werkzeug": "development",
+    "pluggy": "development",
+    "blinker": "holdout",
+    "cachetools": "holdout",
+    "attrs": "regression"
+  },
+  "pattern_repositories": {
+    "alias_mapping": [
+      "click",
+      "pluggy",
+      "werkzeug"
+    ],
+    "assignment_configuration": [
+      "click",
+      "pluggy",
+      "werkzeug"
+    ],
+    "composed_hooks": [
+      "click",
+      "pluggy"
+    ],
+    "constructor_kwargs": [
+      "click",
+      "werkzeug"
+    ],
+    "exception_translation": [
+      "click",
+      "werkzeug"
+    ],
+    "helper_flow": [
+      "click",
+      "pluggy",
+      "werkzeug"
+    ],
+    "pass_through": [
+      "click",
+      "pluggy",
+      "werkzeug"
+    ]
+  },
+  "multi_definition_development": 10,
+  "cross_file_development": 6
+}

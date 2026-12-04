@@ -1,0 +1,95 @@
+{
+  "reviewer": "Codex direct source review of oracle answers against frozen development details",
+  "independent_human_review": false,
+  "cases": [
+    {
+      "case_id": "networkx-easy",
+      "correct": true,
+      "required_detail_coverage": [true, true, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Names the yielded component and skip check, but omits helper traversal termination and the caller's seen update before yield."
+    },
+    {
+      "case_id": "networkx-medium",
+      "correct": false,
+      "required_detail_coverage": [true, false, false, false, false],
+      "unsupported_claims": [
+        "Generalizes all graph mutation to RuntimeError without the missing-node or child-map KeyError triggers.",
+        "Generalizes cycle or mutation to NetworkXUnfeasible without the remaining nonempty in-degree map predicate."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "The reviewed source is present, but the answer still omits exception predicates and the exact multigraph decrement."
+    },
+    {
+      "case_id": "networkx-hard",
+      "correct": true,
+      "required_detail_coverage": [false, true, false, true, true, true, true, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Covers weight mode and algorithm calls, but omits validation order, copy=False reversal, and mapping keys."
+    },
+    {
+      "case_id": "networkx-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    },
+    {
+      "case_id": "tenacity-result",
+      "correct": true,
+      "required_detail_coverage": [true, true, true, true, true],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Covers missing, failed, and successful outcomes for both predicates, including the direct false path."
+    },
+    {
+      "case_id": "tenacity-cause",
+      "correct": true,
+      "required_detail_coverage": [true, true, true, true, true, true, true],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Explains explicit-cause traversal, cycle identity guard, and all requested returns."
+    },
+    {
+      "case_id": "boltons-path",
+      "correct": false,
+      "required_detail_coverage": [true, false, false, true, true, true, false],
+      "unsupported_claims": [
+        "States that a numeric segment triggers conversion, whereas conversion is tried only after a TypeError from direct lookup.",
+        "Treats TypeError as always wrapped, omitting the successful integer-index fallback."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "Supplied source still yields overbroad fallback claims and omits the successful final cur return."
+    },
+    {
+      "case_id": "boltons-cache",
+      "correct": true,
+      "required_detail_coverage": [false, true, true, true, true, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Adds the recency move, but omits the lock and the absence of a hit increment or insertion on callback paths."
+    },
+    {
+      "case_id": "tenacity-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    },
+    {
+      "case_id": "boltons-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    }
+  ]
+}

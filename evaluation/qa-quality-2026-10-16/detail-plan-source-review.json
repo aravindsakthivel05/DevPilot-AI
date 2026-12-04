@@ -1,0 +1,95 @@
+{
+  "reviewer": "Codex direct source review against frozen development details",
+  "independent_human_review": false,
+  "cases": [
+    {
+      "case_id": "networkx-easy",
+      "correct": true,
+      "required_detail_coverage": [true, true, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Names yield, skip check, and helper call, but not helper stopping behavior or seen update before yield; model-reported plan coverage overstates completeness."
+    },
+    {
+      "case_id": "networkx-medium",
+      "correct": false,
+      "required_detail_coverage": [true, false, true, false, true],
+      "unsupported_claims": [
+        "Still presents graph change in general as the RuntimeError trigger; the named node and KeyError cases are the actual executable branches."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "Improves the two exception conditions but omits KeyError chaining and the non-multigraph decrement; the broad RuntimeError framing remains unsupported."
+    },
+    {
+      "case_id": "networkx-hard",
+      "correct": true,
+      "required_detail_coverage": [false, false, false, true, true, true, true, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Names target-only algorithms and path-list reversal, but omits validation order, explicit weight=None mode change, copy=False reversal, and mapping keys."
+    },
+    {
+      "case_id": "networkx-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    },
+    {
+      "case_id": "tenacity-result",
+      "correct": true,
+      "required_detail_coverage": [true, true, false, true, true],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Describes false and successful outcomes but omits that failure bypasses the predicate call."
+    },
+    {
+      "case_id": "tenacity-cause",
+      "correct": false,
+      "required_detail_coverage": [true, true, true, false, true, true, false],
+      "unsupported_claims": [
+        "Calls the deeper-cause check recursive, whereas the executable implementation iterates over __cause__."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "Tracks seen IDs but omits the repeated-ID stop and no-match false return, and misstates iteration as recursion."
+    },
+    {
+      "case_id": "boltons-path",
+      "correct": false,
+      "required_detail_coverage": [true, false, true, false, true, true, false],
+      "unsupported_claims": [
+        "Says numeric conversion follows a missing dictionary key; the fallback occurs only after TypeError, while KeyError is wrapped directly."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "Distinguishes direct KeyError/IndexError wrapping but states the fallback trigger incorrectly and omits conversion failure and successful cur return."
+    },
+    {
+      "case_id": "boltons-cache",
+      "correct": true,
+      "required_detail_coverage": [false, false, true, true, true, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Hit/miss counters and callback outcomes remain, but lock, recency, and negative hit/insertion facts remain absent."
+    },
+    {
+      "case_id": "tenacity-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    },
+    {
+      "case_id": "boltons-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    }
+  ]
+}

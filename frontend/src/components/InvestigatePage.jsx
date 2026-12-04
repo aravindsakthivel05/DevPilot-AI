@@ -1,8 +1,18 @@
+import { useEffect, useRef, useState } from 'react';
+import { api } from '../api';
 import AnswerCoverage from './AnswerCoverage';
+import {
+  answerStatus,
+  comparisonModels,
+  EvidenceInspector,
+  ModelComparison,
+} from './InvestigationTools';
+import './investigation-tools.css';
 import {
   ArrowUpRight,
   ArrowUp,
   GitFork,
+  GitCompareArrows,
   Search,
   Layers,
   Plus,
@@ -23,6 +33,7 @@ export default function InvestigatePage({
   learningQueuedRun,
   mode,
   openFile,
+  openOntologyEvidence,
   question,
   queueAnswerForReview,
   repo,
@@ -32,11 +43,54 @@ export default function InvestigatePage({
   setQuestion,
   setResult,
   setUseModel,
+  setUseOntology,
   suggestions,
   useModel,
+  useOntology,
 }) {
+  const [selection, setSelection] = useState(null);
+  const [comparison, setComparison] = useState(null);
+  const [preferred, setPreferred] = useState(null);
+  const live = useRef(true);
+  useEffect(() => {
+    live.current = true;
+    return () => {
+      live.current = false;
+    };
+  }, []);
+  const activeEvidence = Boolean(result && selection?.result === result);
+  const selectEvidence = (number) => setSelection({ result, number });
+  const comparing = Boolean(comparison?.running);
+
+  async function compare() {
+    const text = question.trim();
+    if (text.length < 2 || busy || comparing || deep) return;
+    const input = { question: text, mode, use_ontology: useOntology, snapshot: repo.fingerprint };
+    const run = { question: text, entries: {}, running: comparisonModels[0].id };
+    setPreferred(null);
+    setComparison(run);
+    for (const model of comparisonModels) {
+      if (!live.current) return;
+      setComparison((state) => ({ ...state, running: model.id }));
+      let entry;
+      try {
+        entry = {
+          result: await api(`/repositories/${repo.id}/compare-model`, {
+            ...input,
+            model: model.id,
+          }),
+        };
+      } catch (reason) {
+        entry = { error: reason.message };
+      }
+      if (!live.current) return;
+      setComparison((state) => ({ ...state, entries: { ...state.entries, [model.id]: entry } }));
+    }
+    setComparison((state) => ({ ...state, running: null }));
+  }
+
   return (
-    <div className="investigate-layout">
+    <div className={`investigate-layout${activeEvidence ? ' has-evidence-inspector' : ''}`}>
       <section>
         <div className="question-card">
           <div className="card-label">
@@ -45,7 +99,7 @@ export default function InvestigatePage({
               Ask your codebase
             </span>
             <span className="tiny-tag">
-              {health?.model_configured ? 'MODEL CONFIGURED' : 'RETRIEVAL MODE'}
+              {health?.model_configured ? health.model || 'Model configured' : 'Evidence only'}
             </span>
           </div>
           <textarea
@@ -54,7 +108,7 @@ export default function InvestigatePage({
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) ask();
+              if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !comparing) ask();
             }}
           />
           <div className="question-toolbar">
@@ -99,12 +153,34 @@ export default function InvestigatePage({
                   </select>
                 </div>
               )}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={useOntology}
+                className="ontology-toggle"
+                onClick={() => setUseOntology(!useOntology)}
+              >
+                <span className="ontology-toggle-track" aria-hidden="true" />
+                <span>Use ontology</span>
+              </button>
             </div>
             <div className="ask-actions">
-              <span>⌘ Enter</span>
+              <button
+                type="button"
+                className="button compare-model-button"
+                onClick={compare}
+                disabled={busy || comparing || deep || question.trim().length < 2}
+                title={
+                  deep
+                    ? 'Model comparison uses Quick answer'
+                    : 'Compare both local models using this question and retrieval settings'
+                }
+              >
+                <GitCompareArrows size={15} aria-hidden="true" /> Compare models
+              </button>
               <button
                 className="ask-button"
-                disabled={busy || !question.trim()}
+                disabled={busy || comparing || !question.trim()}
                 onClick={() => ask()}
                 aria-label="Ask question"
               >
@@ -113,7 +189,18 @@ export default function InvestigatePage({
             </div>
           </div>
         </div>
-        {!result && (
+        {comparison && (
+          <ModelComparison
+            run={comparison}
+            preferred={preferred}
+            onPrefer={setPreferred}
+            onUseAnswer={(answer) => {
+              setQuestion(comparison.question);
+              setResult(answer);
+            }}
+          />
+        )}
+        {!result && !comparison && (
           <>
             <div className="section-title">
               START AN INVESTIGATION<span>Suggested questions</span>
@@ -160,14 +247,10 @@ export default function InvestigatePage({
               <span className="result-icon">
                 <Command size={16} />
               </span>
-              <b>
-                {result.abstained
-                  ? 'Cannot determine from snapshot'
-                  : result.generated
-                    ? result.partial
-                      ? 'Partial repository answer'
-                      : 'Repository answer'
-                    : 'Evidence report'}
+              <b
+                className={result.partial || result.abstained ? 'answer-status-partial' : undefined}
+              >
+                {answerStatus(result)}
               </b>
               <span className="time">
                 <Clock size={13} />
@@ -175,20 +258,34 @@ export default function InvestigatePage({
               </span>
             </div>
             {result.warning && <div className="warning">{result.warning}</div>}
+            <div className="investigation-actions">
+              {result.evidence.length > 0 && (
+                <button
+                  className="button"
+                  onClick={() => selectEvidence(result.generation_context?.[0]?.source_id || 1)}
+                >
+                  Open evidence
+                </button>
+              )}
+              {result.ontology?.paths.length > 0 && (
+                <button className="button" onClick={openOntologyEvidence}>
+                  Show evidence on map
+                </button>
+              )}
+            </div>
             <div className="answer-text">
               {result.answer.split(/(\[\d+\])/g).map((part, index) => {
                 const match = part.match(/^\[(\d+)\]$/);
                 if (!match) return part;
                 const number = Number(match[1]);
                 const source = result.evidence[number - 1];
-                const citation = (result.claims || [])
-                  .flatMap((claim) => claim.citations || [])
-                  .find((c) => c.source_id === number);
                 return source ? (
                   <button
                     className="inline-citation"
                     key={index}
-                    onClick={() => openFile(source.path, citation?.start_line || source.start_line)}
+                    aria-label={`Open citation ${number}`}
+                    aria-pressed={activeEvidence && selection.number === number}
+                    onClick={() => selectEvidence(number)}
                   >
                     {part}
                   </button>
@@ -291,66 +388,77 @@ export default function InvestigatePage({
           </div>
         )}
       </section>
-      <aside className="context-panel">
-        <div className="section-title">
-          SNAPSHOT CONTEXT
-          <Layers size={15} />
-        </div>
-        <div className="context-row">
-          <span>Analysis</span>
-          <b>
-            {Object.keys(repo.stats.languages || {})
-              .filter((language) => language !== 'text')
-              .join(', ') || 'Legacy source index'}
-          </b>
-        </div>
-        <div className="context-row">
-          <span>Search</span>
-          <b>{repo.stats.embedding_status === 'ready' ? 'Embeddings + text' : 'Text + graph'}</b>
-        </div>
-        <div className="context-row">
-          <span>Snapshot</span>
-          <code>{repo.fingerprint?.slice(0, 10)}</code>
-        </div>
-        <div className="context-row">
-          <span>Unresolved references</span>
-          <b>{repo.stats.unresolved_count || 0}</b>
-        </div>
-        <p className="muted-note">
-          Static relationships are evidence, not a complete model of runtime behaviour.
-        </p>
-        <div className="panel-divider" />
-        <div className="section-title">
-          RECENT INVESTIGATIONS
-          <Clock size={14} />
-        </div>
-        {history.length ? (
-          history.slice(0, 6).map((h) => (
-            <button
-              className="history-item"
-              key={h.id}
-              onClick={() => {
-                setQuestion(h.question);
-                setResult(h.result);
-              }}
-            >
-              <Search size={13} />
-              <span>{h.question}</span>
-              <ChevronRight size={13} />
-            </button>
-          ))
-        ) : (
-          <p className="muted-note">Your investigations will appear here.</p>
-        )}
-        <div className="panel-tip">
-          <span>BUILT ON EVIDENCE</span>
-          <p>
-            Source citations show what the answer used. Suggested fixes and tests need manual
-            review.
+      {activeEvidence ? (
+        <EvidenceInspector
+          result={result}
+          number={selection.number}
+          onSelect={selectEvidence}
+          onClose={() => setSelection(null)}
+          openFile={openFile}
+          openMap={openOntologyEvidence}
+        />
+      ) : (
+        <aside className="context-panel">
+          <div className="section-title">
+            SNAPSHOT CONTEXT
+            <Layers size={15} />
+          </div>
+          <div className="context-row">
+            <span>Analysis</span>
+            <b>
+              {Object.keys(repo.stats.languages || {})
+                .filter((language) => language !== 'text')
+                .join(', ') || 'Legacy source index'}
+            </b>
+          </div>
+          <div className="context-row">
+            <span>Search</span>
+            <b>{repo.stats.embedding_status === 'ready' ? 'Embeddings + text' : 'Text + graph'}</b>
+          </div>
+          <div className="context-row">
+            <span>Snapshot</span>
+            <code>{repo.fingerprint?.slice(0, 10)}</code>
+          </div>
+          <div className="context-row">
+            <span>Unresolved references</span>
+            <b>{repo.stats.unresolved_count || 0}</b>
+          </div>
+          <p className="muted-note">
+            Static relationships are evidence, not a complete model of runtime behaviour.
           </p>
-          <ShieldCheck size={24} />
-        </div>
-      </aside>
+          <div className="panel-divider" />
+          <div className="section-title">
+            RECENT INVESTIGATIONS
+            <Clock size={14} />
+          </div>
+          {history.length ? (
+            history.slice(0, 6).map((h) => (
+              <button
+                className="history-item"
+                key={h.id}
+                onClick={() => {
+                  setQuestion(h.question);
+                  setResult(h.result);
+                }}
+              >
+                <Search size={13} />
+                <span>{h.question}</span>
+                <ChevronRight size={13} />
+              </button>
+            ))
+          ) : (
+            <p className="muted-note">Your investigations will appear here.</p>
+          )}
+          <div className="panel-tip">
+            <span>BUILT ON EVIDENCE</span>
+            <p>
+              Source citations show what the answer used. Suggested fixes and tests need manual
+              review.
+            </p>
+            <ShieldCheck size={24} />
+          </div>
+        </aside>
+      )}
     </div>
   );
 }

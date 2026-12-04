@@ -1,0 +1,160 @@
+{
+  "purpose": "Seen regression mapping, not a replacement score for old outputs",
+  "historical_inputs": "historical-input-lock.json",
+  "original_detail_count": 14,
+  "original_covered": 4,
+  "original_missing": 10,
+  "case_count": 3,
+  "atomic_case_file_sha256": "3c8d3daf0a7346bf8999e7cb6a9ca2c7f3831ca8764e5b94ef39cb740644f65c",
+  "mappings": [
+    {
+      "original_case_id": "attrs-default-setattr-hooks",
+      "original_detail_id": "order",
+      "original_detail": "Default pipe runs convert before validate",
+      "previously_covered": false,
+      "atomic_case_id": "attrs-default-setattr-hooks",
+      "atomic_detail_ids": [
+        "order"
+      ]
+    },
+    {
+      "original_case_id": "attrs-default-setattr-hooks",
+      "original_detail_id": "handoff",
+      "original_detail": "Each setter receives the prior setter's return value and the pipe returns the last value",
+      "previously_covered": false,
+      "atomic_case_id": "attrs-default-setattr-hooks",
+      "atomic_detail_ids": [
+        "handoff",
+        "pipe-return"
+      ]
+    },
+    {
+      "original_case_id": "attrs-default-setattr-hooks",
+      "original_detail_id": "ordinary",
+      "original_detail": "An ordinary converter receives only the new value",
+      "previously_covered": true,
+      "atomic_case_id": "attrs-default-setattr-hooks",
+      "atomic_detail_ids": [
+        "ordinary"
+      ]
+    },
+    {
+      "original_case_id": "attrs-default-setattr-hooks",
+      "original_detail_id": "contextual",
+      "original_detail": "An attrs.Converter receives new value, instance, and attribute",
+      "previously_covered": false,
+      "atomic_case_id": "attrs-default-setattr-hooks",
+      "atomic_detail_ids": [
+        "contextual"
+      ]
+    },
+    {
+      "original_case_id": "attrs-default-setattr-hooks",
+      "original_detail_id": "no-converter",
+      "original_detail": "Without a converter, convert returns the input value",
+      "previously_covered": false,
+      "atomic_case_id": "attrs-default-setattr-hooks",
+      "atomic_detail_ids": [
+        "no-converter"
+      ]
+    },
+    {
+      "original_case_id": "attrs-default-setattr-hooks",
+      "original_detail_id": "disabled",
+      "original_detail": "When validators are globally disabled, validate returns the incoming value without calling a validator",
+      "previously_covered": false,
+      "atomic_case_id": "attrs-default-setattr-hooks",
+      "atomic_detail_ids": [
+        "disabled-call",
+        "disabled-return"
+      ]
+    },
+    {
+      "original_case_id": "attrs-default-setattr-hooks",
+      "original_detail_id": "absent",
+      "original_detail": "Without an attribute validator, validate returns the incoming value",
+      "previously_covered": false,
+      "atomic_case_id": "attrs-default-setattr-hooks",
+      "atomic_detail_ids": [
+        "absent"
+      ]
+    },
+    {
+      "original_case_id": "attrs-default-setattr-hooks",
+      "original_detail_id": "present",
+      "original_detail": "Otherwise validate calls the attribute validator with instance, attribute, and converted value, then returns that value",
+      "previously_covered": false,
+      "atomic_case_id": "attrs-default-setattr-hooks",
+      "atomic_detail_ids": [
+        "validator-call",
+        "validator-return"
+      ]
+    },
+    {
+      "original_case_id": "attrs-evolve",
+      "original_detail_id": "arity",
+      "original_detail": "Zero or multiple positional arguments raise TypeError from the tuple-unpack ValueError path",
+      "previously_covered": false,
+      "atomic_case_id": "attrs-evolve",
+      "atomic_detail_ids": [
+        "unpack",
+        "typeerror",
+        "cause"
+      ]
+    },
+    {
+      "original_case_id": "attrs-evolve",
+      "original_detail_id": "class",
+      "original_detail": "The new object's class is taken from the given instance and its attrs fields are read",
+      "previously_covered": true,
+      "atomic_case_id": "attrs-evolve",
+      "atomic_detail_ids": [
+        "class",
+        "fields"
+      ]
+    },
+    {
+      "original_case_id": "attrs-evolve",
+      "original_detail_id": "init",
+      "original_detail": "Fields with init false are skipped",
+      "previously_covered": true,
+      "atomic_case_id": "attrs-evolve",
+      "atomic_detail_ids": [
+        "init"
+      ]
+    },
+    {
+      "original_case_id": "attrs-evolve",
+      "original_detail_id": "alias",
+      "original_detail": "The field's alias is the initializer keyword while the original name is used to read the old value",
+      "previously_covered": false,
+      "atomic_case_id": "attrs-evolve",
+      "atomic_detail_ids": [
+        "alias",
+        "read-name"
+      ]
+    },
+    {
+      "original_case_id": "attrs-evolve",
+      "original_detail_id": "override",
+      "original_detail": "An explicitly supplied alias in changes is not overwritten by the old value",
+      "previously_covered": true,
+      "atomic_case_id": "attrs-evolve",
+      "atomic_detail_ids": [
+        "override"
+      ]
+    },
+    {
+      "original_case_id": "attrs-evolve",
+      "original_detail_id": "construct",
+      "original_detail": "The result is constructed with cls(**changes)",
+      "previously_covered": false,
+      "atomic_case_id": "attrs-evolve",
+      "atomic_detail_ids": [
+        "construct"
+      ]
+    }
+  ],
+  "false_rejection_case": "attrs-evolve",
+  "original_rubric_score_required": true
+}

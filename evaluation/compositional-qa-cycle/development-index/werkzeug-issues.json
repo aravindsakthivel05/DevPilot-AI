@@ -1,0 +1,712 @@
+{
+  "issues": [
+    {
+      "id": "c08bc3b99f6e00b23dd19b683fb4e6c4",
+      "repository_id": "59b87535832d428ab75e07ba35b9fe70",
+      "snapshot": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/werkzeug/_internal.py",
+      "line": 102,
+      "end_line": 102,
+      "symbol": "werkzeug._internal._dt_as_utc.value",
+      "message": "Top-level definition _dt_as_utc replaces an earlier definition at line 100.",
+      "evidence": [
+        {
+          "file": "src/werkzeug/_internal.py",
+          "start_line": 102,
+          "end_line": 102
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "ad677704b4e75bacaaaf597b",
+          "symbol": "werkzeug._internal._dt_as_utc",
+          "file": "src/werkzeug/_internal.py",
+          "line": 101,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "7ab9bc462c7c76949b7131eb9f31a5a6",
+      "repository_id": "59b87535832d428ab75e07ba35b9fe70",
+      "snapshot": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/werkzeug/_internal.py",
+      "line": 103,
+      "end_line": 112,
+      "symbol": "werkzeug._internal._dt_as_utc.value",
+      "message": "Top-level definition _dt_as_utc replaces an earlier definition at line 102.",
+      "evidence": [
+        {
+          "file": "src/werkzeug/_internal.py",
+          "start_line": 103,
+          "end_line": 112
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "9b1f3d5414e34dabce09b0d4",
+          "symbol": "werkzeug._internal._dt_as_utc",
+          "file": "src/werkzeug/_internal.py",
+          "line": 103,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "c335956b97f115d24e2a7d42597c59cb",
+      "repository_id": "59b87535832d428ab75e07ba35b9fe70",
+      "snapshot": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/werkzeug/http.py",
+      "line": 729,
+      "end_line": 729,
+      "symbol": "werkzeug.http._parse_accept_header.value",
+      "message": "Top-level definition _parse_accept_header replaces an earlier definition at line 725.",
+      "evidence": [
+        {
+          "file": "src/werkzeug/http.py",
+          "start_line": 729,
+          "end_line": 729
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "c325aad88b5dae850e8c6639",
+          "symbol": "werkzeug.http._parse_accept_header",
+          "file": "src/werkzeug/http.py",
+          "line": 728,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "86e73ede3da9598087a31a820aa0bb8e",
+      "repository_id": "59b87535832d428ab75e07ba35b9fe70",
+      "snapshot": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/werkzeug/http.py",
+      "line": 732,
+      "end_line": 756,
+      "symbol": "werkzeug.http._parse_accept_header",
+      "message": "Top-level definition _parse_accept_header replaces an earlier definition at line 729.",
+      "evidence": [
+        {
+          "file": "src/werkzeug/http.py",
+          "start_line": 732,
+          "end_line": 756
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "fd5a516fc0d8dcac891a7a80",
+          "symbol": "werkzeug.http",
+          "file": "src/werkzeug/http.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "2367e9f2e7b78f8faa7dd2d8",
+          "symbol": "werkzeug.http._parse_accept_header.value",
+          "file": "src/werkzeug/http.py",
+          "line": 733,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "ee90590153a22cb078fa3f54",
+          "symbol": "werkzeug.http._parse_accept_header.cls",
+          "file": "src/werkzeug/http.py",
+          "line": 733,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "90481538fa3866a8d740437f11b29fe2",
+      "repository_id": "59b87535832d428ab75e07ba35b9fe70",
+      "snapshot": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/werkzeug/http.py",
+      "line": 770,
+      "end_line": 774,
+      "symbol": "werkzeug.http._parse_cache_control_header",
+      "message": "Top-level definition _parse_cache_control_header replaces an earlier definition at line 763.",
+      "evidence": [
+        {
+          "file": "src/werkzeug/http.py",
+          "start_line": 770,
+          "end_line": 774
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "fd5a516fc0d8dcac891a7a80",
+          "symbol": "werkzeug.http",
+          "file": "src/werkzeug/http.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "8b9d6df981477badbb59a6c4",
+          "symbol": "werkzeug.http._parse_cache_control_header.value",
+          "file": "src/werkzeug/http.py",
+          "line": 771,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "4089409ef72fcdc98ee5d1c7",
+          "symbol": "werkzeug.http._parse_cache_control_header.on_update",
+          "file": "src/werkzeug/http.py",
+          "line": 772,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "122f99184030bb7bbb078443",
+          "symbol": "werkzeug.http._parse_cache_control_header.cls",
+          "file": "src/werkzeug/http.py",
+          "line": 773,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "00c96be78d2218c9434174da23c2aeab",
+      "repository_id": "59b87535832d428ab75e07ba35b9fe70",
+      "snapshot": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/werkzeug/http.py",
+      "line": 777,
+      "end_line": 810,
+      "symbol": "werkzeug.http._parse_cache_control_header",
+      "message": "Top-level definition _parse_cache_control_header replaces an earlier definition at line 770.",
+      "evidence": [
+        {
+          "file": "src/werkzeug/http.py",
+          "start_line": 777,
+          "end_line": 810
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "fd5a516fc0d8dcac891a7a80",
+          "symbol": "werkzeug.http",
+          "file": "src/werkzeug/http.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "9ce174bcdf4d34201a61839a",
+          "symbol": "werkzeug.http._parse_cache_control_header.value",
+          "file": "src/werkzeug/http.py",
+          "line": 778,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "fdd0e5b51eebc5bd457a9e54",
+          "symbol": "werkzeug.http._parse_cache_control_header.on_update",
+          "file": "src/werkzeug/http.py",
+          "line": 779,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "379ba18b1f7f4bd40bf125b8",
+          "symbol": "werkzeug.http._parse_cache_control_header.cls",
+          "file": "src/werkzeug/http.py",
+          "line": 780,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "bbdf96a5d5ff7d365ba9643986b9e54f",
+      "repository_id": "59b87535832d428ab75e07ba35b9fe70",
+      "snapshot": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/werkzeug/http.py",
+      "line": 824,
+      "end_line": 828,
+      "symbol": "werkzeug.http._parse_csp_header",
+      "message": "Top-level definition _parse_csp_header replaces an earlier definition at line 817.",
+      "evidence": [
+        {
+          "file": "src/werkzeug/http.py",
+          "start_line": 824,
+          "end_line": 828
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "fd5a516fc0d8dcac891a7a80",
+          "symbol": "werkzeug.http",
+          "file": "src/werkzeug/http.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "a429336f4ba4b4f76131d9f8",
+          "symbol": "werkzeug.http._parse_csp_header.value",
+          "file": "src/werkzeug/http.py",
+          "line": 825,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "9fb9d3e9b97e55c832dfda27",
+          "symbol": "werkzeug.http._parse_csp_header.on_update",
+          "file": "src/werkzeug/http.py",
+          "line": 826,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "82de094ac5129259d45b8f41",
+          "symbol": "werkzeug.http._parse_csp_header.cls",
+          "file": "src/werkzeug/http.py",
+          "line": 827,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "5f7fccc4de75faf6f194f101afe5ef27",
+      "repository_id": "59b87535832d428ab75e07ba35b9fe70",
+      "snapshot": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/werkzeug/http.py",
+      "line": 831,
+      "end_line": 857,
+      "symbol": "werkzeug.http._parse_csp_header",
+      "message": "Top-level definition _parse_csp_header replaces an earlier definition at line 824.",
+      "evidence": [
+        {
+          "file": "src/werkzeug/http.py",
+          "start_line": 831,
+          "end_line": 857
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "fd5a516fc0d8dcac891a7a80",
+          "symbol": "werkzeug.http",
+          "file": "src/werkzeug/http.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "99444d4125f68486d7c774fb",
+          "symbol": "werkzeug.http._parse_csp_header.value",
+          "file": "src/werkzeug/http.py",
+          "line": 832,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "6525870183166414252ade47",
+          "symbol": "werkzeug.http._parse_csp_header.on_update",
+          "file": "src/werkzeug/http.py",
+          "line": 833,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "4bf435b7c86cd0b0a265203a",
+          "symbol": "werkzeug.http._parse_csp_header.cls",
+          "file": "src/werkzeug/http.py",
+          "line": 834,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "15e6ec819c2a0f7a6b3f7255a08aa16d",
+      "repository_id": "59b87535832d428ab75e07ba35b9fe70",
+      "snapshot": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "type": "circular_dependency",
+      "severity": "info",
+      "confidence": "medium",
+      "file": "src/werkzeug/debug/console.py",
+      "line": 11,
+      "end_line": 11,
+      "symbol": "werkzeug.debug.console",
+      "message": "Indexed imports form a cycle: src/werkzeug/debug/console.py → src/werkzeug/debug/tbtools.py",
+      "evidence": [
+        {
+          "file": "src/werkzeug/debug/console.py",
+          "start_line": 11,
+          "end_line": 11
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "e40cb83aa98bec9453111f98",
+          "symbol": "werkzeug.debug.console.HTMLStringO",
+          "file": "src/werkzeug/debug/console.py",
+          "line": 19,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "e48258f39316e096731c8067",
+          "symbol": "werkzeug.debug.console.ThreadedStream",
+          "file": "src/werkzeug/debug/console.py",
+          "line": 59,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "ee4ab58c250ef36c154eed6c",
+          "symbol": "werkzeug.debug.console._ConsoleLoader",
+          "file": "src/werkzeug/debug/console.py",
+          "line": 115,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "dbf9539bdfe853e9de875035",
+          "symbol": "werkzeug.debug.console._InteractiveConsole",
+          "file": "src/werkzeug/debug/console.py",
+          "line": 133,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "1ec0ab40a821d5f8538347fe",
+          "symbol": "werkzeug.debug.console.Console",
+          "file": "src/werkzeug/debug/console.py",
+          "line": 200,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "35c0582ed51516c309cde78d",
+          "symbol": "werkzeug.debug.repr.debug_repr",
+          "file": "src/werkzeug/debug/repr.py",
+          "line": 38,
+          "relationship": "imports",
+          "confidence": "static"
+        },
+        {
+          "id": "a5d5ae5ce31b7c3b02e7cba1",
+          "symbol": "werkzeug.debug.repr.dump",
+          "file": "src/werkzeug/debug/repr.py",
+          "line": 43,
+          "relationship": "imports",
+          "confidence": "static"
+        },
+        {
+          "id": "b4c02fe8dcccfc8a8be8897a",
+          "symbol": "werkzeug.debug.repr",
+          "file": "src/werkzeug/debug/repr.py",
+          "line": 1,
+          "relationship": "imports",
+          "confidence": "static"
+        },
+        {
+          "id": "49bd1520fbb24d7e8e649035",
+          "symbol": "tests.test_debug",
+          "file": "tests/test_debug.py",
+          "line": 1,
+          "relationship": "imports",
+          "confidence": "static"
+        },
+        {
+          "id": "49bd1520fbb24d7e8e649035",
+          "symbol": "tests.test_debug",
+          "file": "tests/test_debug.py",
+          "line": 1,
+          "relationship": "tests",
+          "confidence": "static"
+        }
+      ],
+      "root_cause": "Established file-import edges form a strongly connected component. Such cycles can be intentional and are not proof of runtime failure.",
+      "suggested_fix": "Review initialization order and consider moving shared contracts into an independent module if the cycle causes a problem.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "88a6200d3f80b92c61ccdde8d8a683db",
+      "repository_id": "59b87535832d428ab75e07ba35b9fe70",
+      "snapshot": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "type": "circular_dependency",
+      "severity": "info",
+      "confidence": "medium",
+      "file": "src/werkzeug/routing/converters.py",
+      "line": 10,
+      "end_line": 10,
+      "symbol": "werkzeug.routing.converters",
+      "message": "Indexed imports form a cycle: src/werkzeug/routing/converters.py → src/werkzeug/routing/exceptions.py → src/werkzeug/routing/map.py → src/werkzeug/routing/matcher.py → src/werkzeug/routing/rules.py",
+      "evidence": [
+        {
+          "file": "src/werkzeug/routing/converters.py",
+          "start_line": 10,
+          "end_line": 10
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "457258d673cb29c5680bcee5",
+          "symbol": "werkzeug.routing.converters.ValidationError",
+          "file": "src/werkzeug/routing/converters.py",
+          "line": 13,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "5c6fd0986fabcc4717f43641",
+          "symbol": "werkzeug.routing.converters.BaseConverter",
+          "file": "src/werkzeug/routing/converters.py",
+          "line": 19,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "c14233166a3df2f904fd5a1a",
+          "symbol": "werkzeug.routing.converters.UnicodeConverter",
+          "file": "src/werkzeug/routing/converters.py",
+          "line": 49,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "a9547389c59fc0a75bcf67cc",
+          "symbol": "werkzeug.routing.converters.AnyConverter",
+          "file": "src/werkzeug/routing/converters.py",
+          "line": 86,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "269e57bd08bbb8c49c8dea9a",
+          "symbol": "werkzeug.routing.converters.PathConverter",
+          "file": "src/werkzeug/routing/converters.py",
+          "line": 113,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "b4a1c38f40ff36d6392ed644",
+          "symbol": "werkzeug.routing.converters.IntegerConverter",
+          "file": "src/werkzeug/routing/converters.py",
+          "line": 128,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "756a819b4d6004bb83a17f0c",
+          "symbol": "werkzeug.routing.converters.FloatConverter",
+          "file": "src/werkzeug/routing/converters.py",
+          "line": 214,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "c4bd1abd63b5195220b407a2",
+          "symbol": "werkzeug.routing.converters.UUIDConverter",
+          "file": "src/werkzeug/routing/converters.py",
+          "line": 311,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "327d7ea7a1fe2110c5be2d6b",
+          "symbol": "werkzeug.routing.map.Map",
+          "file": "src/werkzeug/routing/map.py",
+          "line": 40,
+          "relationship": "imports",
+          "confidence": "static"
+        },
+        {
+          "id": "203ddde87587cb7fb077b116",
+          "symbol": "werkzeug.routing.map",
+          "file": "src/werkzeug/routing/map.py",
+          "line": 1,
+          "relationship": "imports",
+          "confidence": "static"
+        }
+      ],
+      "root_cause": "Established file-import edges form a strongly connected component. Such cycles can be intentional and are not proof of runtime failure.",
+      "suggested_fix": "Review initialization order and consider moving shared contracts into an independent module if the cycle causes a problem.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "7d2f03d528fb13332540d1a2d4db53b7",
+      "repository_id": "59b87535832d428ab75e07ba35b9fe70",
+      "snapshot": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "type": "circular_dependency",
+      "severity": "info",
+      "confidence": "medium",
+      "file": "src/werkzeug/_header_property.py",
+      "line": 5,
+      "end_line": 5,
+      "symbol": "werkzeug._header_property",
+      "message": "Indexed imports form a cycle: src/werkzeug/_header_property.py → src/werkzeug/_internal.py → src/werkzeug/datastructures/__init__.py → src/werkzeug/datastructures/accept.py → src/werkzeug/datastructures/auth.py → src/werkzeug/datastructures/cache_control.py → src/werkzeug/datastructures/csp.py → src/werkzeug/datastructures/etag.py → src/werkzeug/datastructures/file_storage.py → src/werkzeug/datastructures/headers.py → src/werkzeug/datastructures/mixins.py → src/werkzeug/datastructures/range.py → src/werkzeug/datastructures/set.py → src/werkzeug/datastructures/structures.py → src/werkzeug/exceptions.py → src/werkzeug/formparser.py → src/werkzeug/http.py → src/werkzeug/sansio/http.py → src/werkzeug/sansio/multipart.py → src/werkzeug/sansio/request.py → src/werkzeug/sansio/response.py → src/werkzeug/sansio/utils.py → src/werkzeug/test.py → src/werkzeug/urls.py → src/werkzeug/utils.py → src/werkzeug/wrappers/__init__.py → src/werkzeug/wrappers/request.py → src/werkzeug/wrappers/response.py → src/werkzeug/wsgi.py",
+      "evidence": [
+        {
+          "file": "src/werkzeug/_header_property.py",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "f6ff31abf1ccd95c739abe67",
+          "symbol": "werkzeug._header_property.environ_property",
+          "file": "src/werkzeug/_header_property.py",
+          "line": 16,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "823bf840277a71676b22890e",
+          "symbol": "werkzeug._header_property.header_property",
+          "file": "src/werkzeug/_header_property.py",
+          "line": 80,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "35bf600081a927423391a514",
+          "symbol": "werkzeug._header_property._DSProto",
+          "file": "src/werkzeug/_header_property.py",
+          "line": 159,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "ebfd6ee66913ebe99b78e1ab",
+          "symbol": "werkzeug._header_property.structure_property",
+          "file": "src/werkzeug/_header_property.py",
+          "line": 171,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "b1972fc5e658496fab0c2381",
+          "symbol": "werkzeug._header_property.make_set_header_set",
+          "file": "src/werkzeug/_header_property.py",
+          "line": 256,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "7045d938761a70f72cd7eb41",
+          "symbol": "werkzeug._header_property.make_structure_on_update",
+          "file": "src/werkzeug/_header_property.py",
+          "line": 275,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "fd4412dc40a622acdedc16d7",
+          "symbol": "werkzeug.datastructures.set.HeaderSet",
+          "file": "src/werkzeug/datastructures/set.py",
+          "line": 13,
+          "relationship": "imports",
+          "confidence": "static"
+        },
+        {
+          "id": "6f938b388b7158aa7bb10498",
+          "symbol": "werkzeug.http.dump_header",
+          "file": "src/werkzeug/http.py",
+          "line": 324,
+          "relationship": "imports",
+          "confidence": "static"
+        },
+        {
+          "id": "4438d2bc1484dcf1e73e9bca",
+          "symbol": "werkzeug.sansio.response.Response",
+          "file": "src/werkzeug/sansio/response.py",
+          "line": 34,
+          "relationship": "imports",
+          "confidence": "static"
+        }
+      ],
+      "root_cause": "Established file-import edges form a strongly connected component. Such cycles can be intentional and are not proof of runtime failure.",
+      "suggested_fix": "Review initialization order and consider moving shared contracts into an independent module if the cycle causes a problem.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    }
+  ],
+  "snapshot": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+  "detector_version": "2026-10-04-conservative-static-v1",
+  "notice": "Static candidates, not execution-confirmed errors. Unresolved calls alone are not defects."
+}

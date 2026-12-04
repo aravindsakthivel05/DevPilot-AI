@@ -35,6 +35,7 @@ class InvestigationState(TypedDict, total=False):
     limit: int
     hops: int
     use_model: bool
+    use_ontology: bool
     selected: list[dict]
     primary: list[dict]
     variants: list[str]
@@ -271,6 +272,7 @@ def _compose(state):
         state["semantic_used"],
         state["mode"],
         state["use_model"],
+        use_ontology=state.get("use_ontology", False),
     )
     result["retrieval_trace"] = {
         "question": state["question"],
@@ -311,7 +313,9 @@ def build_graph():
 GRAPH = build_graph()
 
 
-def investigate(repo_id, question, mode="hybrid", limit=8, hops=2, use_model=True):
+def investigate(
+    repo_id, question, mode="hybrid", limit=8, hops=2, use_model=True, use_ontology=False
+):
     TRACE.set(None)
     started = time.perf_counter()
     repo = db.repository(repo_id)
@@ -326,6 +330,7 @@ def investigate(repo_id, question, mode="hybrid", limit=8, hops=2, use_model=Tru
             "limit": limit,
             "hops": hops,
             "use_model": use_model,
+            "use_ontology": use_ontology,
         }
     )
     if db.repository(repo_id)["fingerprint"] != repo["fingerprint"]:

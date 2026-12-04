@@ -1,0 +1,471 @@
+{
+  "synthetic_only": true,
+  "model_calls": 0,
+  "qa_answer_trials": 0,
+  "examples": [
+    {
+      "name": "omitted-return",
+      "question": "What does helper return?",
+      "source": {
+        "id": "synthetic-helper",
+        "citation_number": 1,
+        "snapshot": "synthetic-fixture-snapshot",
+        "path": "example.py",
+        "qualified": "example.helper",
+        "start_line": 10,
+        "source": "def helper(value):\n    return value\n"
+      },
+      "fixture_claims": [
+        {
+          "aspect_id": 1,
+          "status": "supported",
+          "text": "helper is defined.",
+          "citations": [
+            {
+              "source_id": 1,
+              "start_line": 10,
+              "end_line": 10
+            }
+          ]
+        }
+      ],
+      "fixture_model_coverage": [
+        {
+          "item_id": "sc.7b3daa3b4b5af6e6",
+          "status": "covered",
+          "claim_indices": [
+            0
+          ]
+        }
+      ],
+      "checklist": {
+        "version": "source_checklist_v1",
+        "items": [
+          {
+            "id": "sc.7b3daa3b4b5af6e6",
+            "aspect_id": 1,
+            "dimension": "return",
+            "requested_detail": "What does helper return",
+            "alternative": null,
+            "source_candidates": [
+              {
+                "source_id": 1,
+                "source_identity": "synthetic-helper",
+                "snapshot": "synthetic-fixture-snapshot",
+                "path": "example.py",
+                "qualified": "example.helper",
+                "dimension": "return",
+                "witness_lines": [
+                  11
+                ],
+                "statement_lines": [
+                  11
+                ],
+                "expression": "value",
+                "expression_truncated": false,
+                "guards": [],
+                "guards_truncated": false,
+                "witness_sha256": "5681f01f5bdf95dcbf7816af432229bc7d74b5f4c825f3052b5163f1348f4ed1",
+                "structural_only": true,
+                "context_incomplete": false,
+                "ownership_visible": true,
+                "literal_values": []
+              }
+            ],
+            "omitted_source_candidates": 0,
+            "status": "explanation_missing",
+            "semantic_support_proven": false,
+            "reason": "dimension_not_explained",
+            "claim_indices": [
+              0
+            ],
+            "draft_claim_indices": [
+              0
+            ]
+          }
+        ],
+        "omitted_item_count": 0,
+        "source_input_truncated": false,
+        "source_excerpt_truncated": false,
+        "semantic_support_proven": false,
+        "coverage_errors": []
+      },
+      "expected_return_status": "explanation_missing"
+    },
+    {
+      "name": "unresolved-alternatives",
+      "question": "What does helper return when absent versus present?",
+      "source": {
+        "id": "synthetic-helper",
+        "citation_number": 1,
+        "snapshot": "synthetic-fixture-snapshot",
+        "path": "example.py",
+        "qualified": "example.helper",
+        "start_line": 10,
+        "source": "def helper(value):\n    return value\n"
+      },
+      "fixture_claims": [
+        {
+          "aspect_id": 1,
+          "status": "supported",
+          "text": "helper returns value.",
+          "citations": [
+            {
+              "source_id": 1,
+              "start_line": 11,
+              "end_line": 11
+            }
+          ]
+        }
+      ],
+      "fixture_model_coverage": [
+        {
+          "item_id": "sc.00f33068f5f683ab",
+          "status": "covered",
+          "claim_indices": [
+            0
+          ]
+        },
+        {
+          "item_id": "sc.e075b3da3d6a8b35",
+          "status": "covered",
+          "claim_indices": [
+            0
+          ]
+        },
+        {
+          "item_id": "sc.d679349bcadd86e1",
+          "status": "covered",
+          "claim_indices": [
+            0
+          ]
+        },
+        {
+          "item_id": "sc.3292eb776249917d",
+          "status": "covered",
+          "claim_indices": [
+            0
+          ]
+        },
+        {
+          "item_id": "sc.b39da832195f2352",
+          "status": "covered",
+          "claim_indices": [
+            0
+          ]
+        },
+        {
+          "item_id": "sc.fdc7aa4ceaffe04b",
+          "status": "covered",
+          "claim_indices": [
+            0
+          ]
+        }
+      ],
+      "checklist": {
+        "version": "source_checklist_v1",
+        "items": [
+          {
+            "id": "sc.00f33068f5f683ab",
+            "aspect_id": 1,
+            "dimension": "condition",
+            "requested_detail": "What does helper return when absent versus present",
+            "alternative": "absent",
+            "source_candidates": [],
+            "omitted_source_candidates": 0,
+            "status": "evidence_missing",
+            "semantic_support_proven": false,
+            "reason": "no_supplied_structural_witness",
+            "claim_indices": [
+              0
+            ],
+            "draft_claim_indices": [
+              0
+            ]
+          },
+          {
+            "id": "sc.e075b3da3d6a8b35",
+            "aspect_id": 1,
+            "dimension": "condition",
+            "requested_detail": "What does helper return when absent versus present",
+            "alternative": "present",
+            "source_candidates": [],
+            "omitted_source_candidates": 0,
+            "status": "evidence_missing",
+            "semantic_support_proven": false,
+            "reason": "no_supplied_structural_witness",
+            "claim_indices": [
+              0
+            ],
+            "draft_claim_indices": [
+              0
+            ]
+          },
+          {
+            "id": "sc.d679349bcadd86e1",
+            "aspect_id": 1,
+            "dimension": "return",
+            "requested_detail": "What does helper return when absent versus present",
+            "alternative": "absent",
+            "source_candidates": [
+              {
+                "source_id": 1,
+                "source_identity": "synthetic-helper",
+                "snapshot": "synthetic-fixture-snapshot",
+                "path": "example.py",
+                "qualified": "example.helper",
+                "dimension": "return",
+                "witness_lines": [
+                  11
+                ],
+                "statement_lines": [
+                  11
+                ],
+                "expression": "value",
+                "expression_truncated": false,
+                "guards": [],
+                "guards_truncated": false,
+                "witness_sha256": "5681f01f5bdf95dcbf7816af432229bc7d74b5f4c825f3052b5163f1348f4ed1",
+                "structural_only": true,
+                "context_incomplete": false,
+                "ownership_visible": true,
+                "literal_values": []
+              }
+            ],
+            "omitted_source_candidates": 0,
+            "status": "support_uncertain",
+            "semantic_support_proven": false,
+            "reason": "claim_or_witness_not_established",
+            "claim_indices": [
+              0
+            ],
+            "draft_claim_indices": [
+              0
+            ]
+          },
+          {
+            "id": "sc.3292eb776249917d",
+            "aspect_id": 1,
+            "dimension": "return",
+            "requested_detail": "What does helper return when absent versus present",
+            "alternative": "present",
+            "source_candidates": [
+              {
+                "source_id": 1,
+                "source_identity": "synthetic-helper",
+                "snapshot": "synthetic-fixture-snapshot",
+                "path": "example.py",
+                "qualified": "example.helper",
+                "dimension": "return",
+                "witness_lines": [
+                  11
+                ],
+                "statement_lines": [
+                  11
+                ],
+                "expression": "value",
+                "expression_truncated": false,
+                "guards": [],
+                "guards_truncated": false,
+                "witness_sha256": "5681f01f5bdf95dcbf7816af432229bc7d74b5f4c825f3052b5163f1348f4ed1",
+                "structural_only": true,
+                "context_incomplete": false,
+                "ownership_visible": true,
+                "literal_values": []
+              }
+            ],
+            "omitted_source_candidates": 0,
+            "status": "support_uncertain",
+            "semantic_support_proven": false,
+            "reason": "claim_or_witness_not_established",
+            "claim_indices": [
+              0
+            ],
+            "draft_claim_indices": [
+              0
+            ]
+          },
+          {
+            "id": "sc.b39da832195f2352",
+            "aspect_id": 1,
+            "dimension": "no_op",
+            "requested_detail": "What does helper return when absent versus present",
+            "alternative": "absent",
+            "source_candidates": [
+              {
+                "source_id": 1,
+                "source_identity": "synthetic-helper",
+                "snapshot": "synthetic-fixture-snapshot",
+                "path": "example.py",
+                "qualified": "example.helper",
+                "dimension": "no_op",
+                "witness_lines": [
+                  11
+                ],
+                "statement_lines": [
+                  11
+                ],
+                "expression": "value",
+                "expression_truncated": false,
+                "guards": [],
+                "guards_truncated": false,
+                "witness_sha256": "5681f01f5bdf95dcbf7816af432229bc7d74b5f4c825f3052b5163f1348f4ed1",
+                "structural_only": true,
+                "context_incomplete": false,
+                "ownership_visible": true,
+                "literal_values": []
+              }
+            ],
+            "omitted_source_candidates": 0,
+            "status": "explanation_missing",
+            "semantic_support_proven": false,
+            "reason": "dimension_not_explained",
+            "claim_indices": [
+              0
+            ],
+            "draft_claim_indices": [
+              0
+            ]
+          },
+          {
+            "id": "sc.fdc7aa4ceaffe04b",
+            "aspect_id": 1,
+            "dimension": "no_op",
+            "requested_detail": "What does helper return when absent versus present",
+            "alternative": "present",
+            "source_candidates": [
+              {
+                "source_id": 1,
+                "source_identity": "synthetic-helper",
+                "snapshot": "synthetic-fixture-snapshot",
+                "path": "example.py",
+                "qualified": "example.helper",
+                "dimension": "no_op",
+                "witness_lines": [
+                  11
+                ],
+                "statement_lines": [
+                  11
+                ],
+                "expression": "value",
+                "expression_truncated": false,
+                "guards": [],
+                "guards_truncated": false,
+                "witness_sha256": "5681f01f5bdf95dcbf7816af432229bc7d74b5f4c825f3052b5163f1348f4ed1",
+                "structural_only": true,
+                "context_incomplete": false,
+                "ownership_visible": true,
+                "literal_values": []
+              }
+            ],
+            "omitted_source_candidates": 0,
+            "status": "explanation_missing",
+            "semantic_support_proven": false,
+            "reason": "dimension_not_explained",
+            "claim_indices": [
+              0
+            ],
+            "draft_claim_indices": [
+              0
+            ]
+          }
+        ],
+        "omitted_item_count": 0,
+        "source_input_truncated": false,
+        "source_excerpt_truncated": false,
+        "semantic_support_proven": false,
+        "coverage_errors": []
+      },
+      "expected_return_status": "support_uncertain"
+    },
+    {
+      "name": "reported-return",
+      "question": "What does helper return?",
+      "source": {
+        "id": "synthetic-helper",
+        "citation_number": 1,
+        "snapshot": "synthetic-fixture-snapshot",
+        "path": "example.py",
+        "qualified": "example.helper",
+        "start_line": 10,
+        "source": "def helper(value):\n    return value\n"
+      },
+      "fixture_claims": [
+        {
+          "aspect_id": 1,
+          "status": "supported",
+          "text": "helper returns value.",
+          "citations": [
+            {
+              "source_id": 1,
+              "start_line": 11,
+              "end_line": 11
+            }
+          ]
+        }
+      ],
+      "fixture_model_coverage": [
+        {
+          "item_id": "sc.7b3daa3b4b5af6e6",
+          "status": "covered",
+          "claim_indices": [
+            0
+          ]
+        }
+      ],
+      "checklist": {
+        "version": "source_checklist_v1",
+        "items": [
+          {
+            "id": "sc.7b3daa3b4b5af6e6",
+            "aspect_id": 1,
+            "dimension": "return",
+            "requested_detail": "What does helper return",
+            "alternative": null,
+            "source_candidates": [
+              {
+                "source_id": 1,
+                "source_identity": "synthetic-helper",
+                "snapshot": "synthetic-fixture-snapshot",
+                "path": "example.py",
+                "qualified": "example.helper",
+                "dimension": "return",
+                "witness_lines": [
+                  11
+                ],
+                "statement_lines": [
+                  11
+                ],
+                "expression": "value",
+                "expression_truncated": false,
+                "guards": [],
+                "guards_truncated": false,
+                "witness_sha256": "5681f01f5bdf95dcbf7816af432229bc7d74b5f4c825f3052b5163f1348f4ed1",
+                "structural_only": true,
+                "context_incomplete": false,
+                "ownership_visible": true,
+                "literal_values": []
+              }
+            ],
+            "omitted_source_candidates": 0,
+            "status": "supported_model_reported",
+            "semantic_support_proven": false,
+            "reason": "model_report_and_explanation_match_supplied_witness",
+            "claim_indices": [
+              0
+            ],
+            "draft_claim_indices": [
+              0
+            ]
+          }
+        ],
+        "omitted_item_count": 0,
+        "source_input_truncated": false,
+        "source_excerpt_truncated": false,
+        "semantic_support_proven": false,
+        "coverage_errors": []
+      },
+      "expected_return_status": "supported_model_reported"
+    }
+  ]
+}

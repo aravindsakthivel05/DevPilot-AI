@@ -1,0 +1,2235 @@
+{
+  "issues": [
+    {
+      "id": "5e87ceee9dba02adfd5732c8dcbfd65f",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/decorators.py",
+      "line": 144,
+      "end_line": 148,
+      "symbol": "click.decorators.command",
+      "message": "Top-level definition command replaces an earlier definition at line 138.",
+      "evidence": [
+        {
+          "file": "src/click/decorators.py",
+          "start_line": 144,
+          "end_line": 148
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "df6a642b2b7dc98aa6b59aba",
+          "symbol": "click.decorators",
+          "file": "src/click/decorators.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "c5a46f16b4253cf30e75f643",
+          "symbol": "click.decorators.command.name",
+          "file": "src/click/decorators.py",
+          "line": 145,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "7a4fb77e5b9f965c33a44ccf",
+          "symbol": "click.decorators.command.cls",
+          "file": "src/click/decorators.py",
+          "line": 146,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "4a5eb81321749298d287c2e5",
+          "symbol": "click.decorators.command.attrs",
+          "file": "src/click/decorators.py",
+          "line": 147,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "75049c3d5e1ec4253b3b02a6986998d1",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/decorators.py",
+      "line": 153,
+      "end_line": 158,
+      "symbol": "click.decorators.command",
+      "message": "Top-level definition command replaces an earlier definition at line 144.",
+      "evidence": [
+        {
+          "file": "src/click/decorators.py",
+          "start_line": 153,
+          "end_line": 158
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "df6a642b2b7dc98aa6b59aba",
+          "symbol": "click.decorators",
+          "file": "src/click/decorators.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "d8dd7599a47cba3881f51825",
+          "symbol": "click.decorators.command.name",
+          "file": "src/click/decorators.py",
+          "line": 154,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "b7e6cf3bd0eda658bbcbcf99",
+          "symbol": "click.decorators.command.cls",
+          "file": "src/click/decorators.py",
+          "line": 156,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "6a78fc5463cbd8f199035cd6",
+          "symbol": "click.decorators.command.attrs",
+          "file": "src/click/decorators.py",
+          "line": 157,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "7433e2e621f9c79cb62fde2bb417fcb1",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/decorators.py",
+      "line": 163,
+      "end_line": 165,
+      "symbol": "click.decorators.command",
+      "message": "Top-level definition command replaces an earlier definition at line 153.",
+      "evidence": [
+        {
+          "file": "src/click/decorators.py",
+          "start_line": 163,
+          "end_line": 165
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "df6a642b2b7dc98aa6b59aba",
+          "symbol": "click.decorators",
+          "file": "src/click/decorators.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "13202f53edfa089fa2e54fe6",
+          "symbol": "click.decorators.command.name",
+          "file": "src/click/decorators.py",
+          "line": 164,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "b3b85051dee80d4ee0a04b66",
+          "symbol": "click.decorators.command.cls",
+          "file": "src/click/decorators.py",
+          "line": 164,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "c49f470e4f78d033d5d48de3",
+          "symbol": "click.decorators.command.attrs",
+          "file": "src/click/decorators.py",
+          "line": 164,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "7c1de704524c63f74debd844331cfdcc",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/decorators.py",
+      "line": 168,
+      "end_line": 255,
+      "symbol": "click.decorators.command",
+      "message": "Top-level definition command replaces an earlier definition at line 163.",
+      "evidence": [
+        {
+          "file": "src/click/decorators.py",
+          "start_line": 168,
+          "end_line": 255
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "df6a642b2b7dc98aa6b59aba",
+          "symbol": "click.decorators",
+          "file": "src/click/decorators.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "dede96c3e61e7844c20172b2",
+          "symbol": "click.decorators.command.decorator",
+          "file": "src/click/decorators.py",
+          "line": 217,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "ed1a30bf6fd81953a0c425e3",
+          "symbol": "click.decorators.command.name",
+          "file": "src/click/decorators.py",
+          "line": 169,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "91b39fd08309c7694d2ea0c1",
+          "symbol": "click.decorators.command.cls",
+          "file": "src/click/decorators.py",
+          "line": 170,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "8244afb9dd7206bed3d90bba",
+          "symbol": "click.decorators.command.attrs",
+          "file": "src/click/decorators.py",
+          "line": 171,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "336e9ed05353058ba96bd7be34c84ed5",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/decorators.py",
+      "line": 269,
+      "end_line": 273,
+      "symbol": "click.decorators.group",
+      "message": "Top-level definition group replaces an earlier definition at line 263.",
+      "evidence": [
+        {
+          "file": "src/click/decorators.py",
+          "start_line": 269,
+          "end_line": 273
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "df6a642b2b7dc98aa6b59aba",
+          "symbol": "click.decorators",
+          "file": "src/click/decorators.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "4f33308a9fa6a158bd70c60d",
+          "symbol": "click.decorators.group.name",
+          "file": "src/click/decorators.py",
+          "line": 270,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "d43010995a255603cf663641",
+          "symbol": "click.decorators.group.cls",
+          "file": "src/click/decorators.py",
+          "line": 271,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "a3047c7a611bdfb28044a499",
+          "symbol": "click.decorators.group.attrs",
+          "file": "src/click/decorators.py",
+          "line": 272,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "0432d4dd57882e154df1b1d274c73d0e",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/decorators.py",
+      "line": 278,
+      "end_line": 283,
+      "symbol": "click.decorators.group",
+      "message": "Top-level definition group replaces an earlier definition at line 269.",
+      "evidence": [
+        {
+          "file": "src/click/decorators.py",
+          "start_line": 278,
+          "end_line": 283
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "df6a642b2b7dc98aa6b59aba",
+          "symbol": "click.decorators",
+          "file": "src/click/decorators.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "d1be762b5c9a7e4dca9f18e4",
+          "symbol": "click.decorators.group.name",
+          "file": "src/click/decorators.py",
+          "line": 279,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "de033602995f2e77658736c6",
+          "symbol": "click.decorators.group.cls",
+          "file": "src/click/decorators.py",
+          "line": 281,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "e684f6bbab36f487e56e0597",
+          "symbol": "click.decorators.group.attrs",
+          "file": "src/click/decorators.py",
+          "line": 282,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "9c25bf24323fedd3a1a079f0e950624a",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/decorators.py",
+      "line": 288,
+      "end_line": 290,
+      "symbol": "click.decorators.group",
+      "message": "Top-level definition group replaces an earlier definition at line 278.",
+      "evidence": [
+        {
+          "file": "src/click/decorators.py",
+          "start_line": 288,
+          "end_line": 290
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "df6a642b2b7dc98aa6b59aba",
+          "symbol": "click.decorators",
+          "file": "src/click/decorators.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "c0b661b259a00daee259d74c",
+          "symbol": "click.decorators.group.name",
+          "file": "src/click/decorators.py",
+          "line": 289,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "d5bad8f9b6d1c791908f6d39",
+          "symbol": "click.decorators.group.cls",
+          "file": "src/click/decorators.py",
+          "line": 289,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "f2516d152ea62cc571d3d4a0",
+          "symbol": "click.decorators.group.attrs",
+          "file": "src/click/decorators.py",
+          "line": 289,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "a19250046bce997d389e346fd08ca95e",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/decorators.py",
+      "line": 293,
+      "end_line": 311,
+      "symbol": "click.decorators.group",
+      "message": "Top-level definition group replaces an earlier definition at line 288.",
+      "evidence": [
+        {
+          "file": "src/click/decorators.py",
+          "start_line": 293,
+          "end_line": 311
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "df6a642b2b7dc98aa6b59aba",
+          "symbol": "click.decorators",
+          "file": "src/click/decorators.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "75eb9d6bdd884840be969e5b",
+          "symbol": "click.decorators.group.name",
+          "file": "src/click/decorators.py",
+          "line": 294,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "655bfc409a19e2d71e08208c",
+          "symbol": "click.decorators.group.cls",
+          "file": "src/click/decorators.py",
+          "line": 295,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "da15b3eb7b6c9f3029eefce7",
+          "symbol": "click.decorators.group.attrs",
+          "file": "src/click/decorators.py",
+          "line": 296,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "b0fad09234528c32c767fd87447bce5b",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/globals.py",
+      "line": 17,
+      "end_line": 17,
+      "symbol": "click.globals.get_current_context.silent",
+      "message": "Top-level definition get_current_context replaces an earlier definition at line 13.",
+      "evidence": [
+        {
+          "file": "src/click/globals.py",
+          "start_line": 17,
+          "end_line": 17
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "275153f63d67c6740fbf26dd",
+          "symbol": "click.globals.get_current_context",
+          "file": "src/click/globals.py",
+          "line": 16,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "622dd2258b8689acfdfe6b8ae265f9d7",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/globals.py",
+      "line": 20,
+      "end_line": 41,
+      "symbol": "click.globals.get_current_context.silent",
+      "message": "Top-level definition get_current_context replaces an earlier definition at line 17.",
+      "evidence": [
+        {
+          "file": "src/click/globals.py",
+          "start_line": 20,
+          "end_line": 41
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "1864fc78c1601484796bbd85",
+          "symbol": "click.globals.get_current_context",
+          "file": "src/click/globals.py",
+          "line": 20,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "4a19a152fa926028834c36ba99ea2305",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/shell_completion.py",
+      "line": 588,
+      "end_line": 588,
+      "symbol": "click.shell_completion.get_completion_class.shell",
+      "message": "Top-level definition get_completion_class replaces an earlier definition at line 586.",
+      "evidence": [
+        {
+          "file": "src/click/shell_completion.py",
+          "start_line": 588,
+          "end_line": 588
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "53ba8b2608a93cb1a8468cae",
+          "symbol": "click.shell_completion.get_completion_class",
+          "file": "src/click/shell_completion.py",
+          "line": 587,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "da55a78cf836563b258409634e471a53",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/shell_completion.py",
+      "line": 590,
+      "end_line": 590,
+      "symbol": "click.shell_completion.get_completion_class.shell",
+      "message": "Top-level definition get_completion_class replaces an earlier definition at line 588.",
+      "evidence": [
+        {
+          "file": "src/click/shell_completion.py",
+          "start_line": 590,
+          "end_line": 590
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "6c6513c9a5ff93d20b29e825",
+          "symbol": "click.shell_completion.get_completion_class",
+          "file": "src/click/shell_completion.py",
+          "line": 589,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "d6c863bc9938d572ece0fe6210045eab",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/shell_completion.py",
+      "line": 592,
+      "end_line": 592,
+      "symbol": "click.shell_completion.get_completion_class.shell",
+      "message": "Top-level definition get_completion_class replaces an earlier definition at line 590.",
+      "evidence": [
+        {
+          "file": "src/click/shell_completion.py",
+          "start_line": 592,
+          "end_line": 592
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "21c40f0b90b19d1b430bac84",
+          "symbol": "click.shell_completion.get_completion_class",
+          "file": "src/click/shell_completion.py",
+          "line": 591,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "b1018cf5ef8c5574767cae56d1559051",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/shell_completion.py",
+      "line": 593,
+      "end_line": 600,
+      "symbol": "click.shell_completion.get_completion_class.shell",
+      "message": "Top-level definition get_completion_class replaces an earlier definition at line 592.",
+      "evidence": [
+        {
+          "file": "src/click/shell_completion.py",
+          "start_line": 593,
+          "end_line": 600
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "ec19dcee36244620705f8184",
+          "symbol": "click.shell_completion.get_completion_class",
+          "file": "src/click/shell_completion.py",
+          "line": 593,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "69b7c8d1c47d37059362baea3a9037b5",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/termui.py",
+      "line": 154,
+      "end_line": 165,
+      "symbol": "click.termui.prompt",
+      "message": "Top-level definition prompt replaces an earlier definition at line 139.",
+      "evidence": [
+        {
+          "file": "src/click/termui.py",
+          "start_line": 154,
+          "end_line": 165
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "ab81a37a7079b555adb0791b",
+          "symbol": "click.termui",
+          "file": "src/click/termui.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "96be2bded74de4feca2af4d0",
+          "symbol": "click.termui.prompt.text",
+          "file": "src/click/termui.py",
+          "line": 155,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "f3949e6edf20b954ea3b6a0c",
+          "symbol": "click.termui.prompt.default",
+          "file": "src/click/termui.py",
+          "line": 156,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "79abaf20adfbc0e27b812c18",
+          "symbol": "click.termui.prompt.hide_input",
+          "file": "src/click/termui.py",
+          "line": 157,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "4be8a26fc2275a9117b41a4f",
+          "symbol": "click.termui.prompt.confirmation_prompt",
+          "file": "src/click/termui.py",
+          "line": 158,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "b896dfcb38b9b4c7207e01a0",
+          "symbol": "click.termui.prompt.type",
+          "file": "src/click/termui.py",
+          "line": 159,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "9455ebe2855aa004cb9e0844",
+          "symbol": "click.termui.prompt.value_proc",
+          "file": "src/click/termui.py",
+          "line": 160,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "6553abc8fe221e377510e640",
+          "symbol": "click.termui.prompt.prompt_suffix",
+          "file": "src/click/termui.py",
+          "line": 161,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "e637707e099deb5a7e905fd8",
+          "symbol": "click.termui.prompt.show_default",
+          "file": "src/click/termui.py",
+          "line": 162,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "261adaf537a125ca722d57f3",
+          "symbol": "click.termui.prompt.err",
+          "file": "src/click/termui.py",
+          "line": 163,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "017a07360b2f0feb6b9af2e9",
+          "symbol": "click.termui.prompt.show_choices",
+          "file": "src/click/termui.py",
+          "line": 164,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "1eed784b219c2b075c21c2e2e70a6390",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/termui.py",
+      "line": 168,
+      "end_line": 286,
+      "symbol": "click.termui.prompt",
+      "message": "Top-level definition prompt replaces an earlier definition at line 154.",
+      "evidence": [
+        {
+          "file": "src/click/termui.py",
+          "start_line": 168,
+          "end_line": 286
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "ab81a37a7079b555adb0791b",
+          "symbol": "click.termui",
+          "file": "src/click/termui.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "c6fede7b4cb920b72387b208",
+          "symbol": "click.termui.prompt.prompt_func",
+          "file": "src/click/termui.py",
+          "line": 235,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "86563052f27ed545c182ee57",
+          "symbol": "click.termui._build_prompt",
+          "file": "src/click/termui.py",
+          "line": 108,
+          "relationship": "calls",
+          "confidence": "static"
+        },
+        {
+          "id": "86563052f27ed545c182ee57",
+          "symbol": "click.termui._build_prompt",
+          "file": "src/click/termui.py",
+          "line": 108,
+          "relationship": "calls",
+          "confidence": "static"
+        },
+        {
+          "id": "4f78f29390a99e21c405f1f8",
+          "symbol": "click.termui._mask_hidden_input",
+          "file": "src/click/termui.py",
+          "line": 61,
+          "relationship": "calls",
+          "confidence": "static"
+        },
+        {
+          "id": "06289be321d6ced3fdd3406b",
+          "symbol": "click.utils.echo",
+          "file": "src/click/utils.py",
+          "line": 240,
+          "relationship": "calls",
+          "confidence": "static"
+        },
+        {
+          "id": "06289be321d6ced3fdd3406b",
+          "symbol": "click.utils.echo",
+          "file": "src/click/utils.py",
+          "line": 240,
+          "relationship": "calls",
+          "confidence": "static"
+        },
+        {
+          "id": "338da1845a577bc7d0d56310",
+          "symbol": "click.termui.prompt.text",
+          "file": "src/click/termui.py",
+          "line": 169,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "e7c985bbd80504abe102def7",
+          "symbol": "click.termui.prompt.default",
+          "file": "src/click/termui.py",
+          "line": 170,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "9ab74c0d66f2a76b2e762b73",
+          "symbol": "click.termui.prompt.hide_input",
+          "file": "src/click/termui.py",
+          "line": 171,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "60bd4cddac57bf9810197b53",
+          "symbol": "click.termui.prompt.confirmation_prompt",
+          "file": "src/click/termui.py",
+          "line": 172,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "7a716ad5f39746f6354ae69c",
+          "symbol": "click.termui.prompt.type",
+          "file": "src/click/termui.py",
+          "line": 173,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "f6bab1286072549b7276680d",
+          "symbol": "click.termui.prompt.value_proc",
+          "file": "src/click/termui.py",
+          "line": 174,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "7c3be17eb8d4f971059f1a80",
+          "symbol": "click.termui.prompt.prompt_suffix",
+          "file": "src/click/termui.py",
+          "line": 175,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "2b53ede4990467c368d6e795",
+          "symbol": "click.termui.prompt.show_default",
+          "file": "src/click/termui.py",
+          "line": 176,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "c1656a78838eb59288c260c5",
+          "symbol": "click.termui.prompt.err",
+          "file": "src/click/termui.py",
+          "line": 177,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "2de2bb40d4065ec3056922df",
+          "symbol": "click.termui.prompt.show_choices",
+          "file": "src/click/termui.py",
+          "line": 178,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "660571c1bf2fbc9902b95aad00d25787",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/termui.py",
+      "line": 423,
+      "end_line": 440,
+      "symbol": "click.termui.progressbar",
+      "message": "Top-level definition progressbar replaces an earlier definition at line 403.",
+      "evidence": [
+        {
+          "file": "src/click/termui.py",
+          "start_line": 423,
+          "end_line": 440
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "ab81a37a7079b555adb0791b",
+          "symbol": "click.termui",
+          "file": "src/click/termui.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "ffe3d9b9d60ba29002482c39",
+          "symbol": "click.termui.progressbar.iterable",
+          "file": "src/click/termui.py",
+          "line": 424,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "28c54ca724dc5f530e728e1d",
+          "symbol": "click.termui.progressbar.length",
+          "file": "src/click/termui.py",
+          "line": 425,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "adbbf468006b692b648d4565",
+          "symbol": "click.termui.progressbar.label",
+          "file": "src/click/termui.py",
+          "line": 426,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "94b826d20deb4c8d2dc31604",
+          "symbol": "click.termui.progressbar.hidden",
+          "file": "src/click/termui.py",
+          "line": 427,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "81cbfca5ec75bfb6f3d016ad",
+          "symbol": "click.termui.progressbar.show_eta",
+          "file": "src/click/termui.py",
+          "line": 428,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "b4d2ed2dd717645bdc80b404",
+          "symbol": "click.termui.progressbar.show_percent",
+          "file": "src/click/termui.py",
+          "line": 429,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "6494ea584d1c2ace0acf69f6",
+          "symbol": "click.termui.progressbar.show_pos",
+          "file": "src/click/termui.py",
+          "line": 430,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "1df2d4d3afe585be53dd3b5f",
+          "symbol": "click.termui.progressbar.item_show_func",
+          "file": "src/click/termui.py",
+          "line": 431,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "3018ff7113bf2e679c0b8fae",
+          "symbol": "click.termui.progressbar.fill_char",
+          "file": "src/click/termui.py",
+          "line": 432,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "6e326cf1809bc6cee3f9b642",
+          "symbol": "click.termui.progressbar.empty_char",
+          "file": "src/click/termui.py",
+          "line": 433,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "4e738dce8add0180cf665391",
+          "symbol": "click.termui.progressbar.bar_template",
+          "file": "src/click/termui.py",
+          "line": 434,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "86d0c79591e87f41f81f7645",
+          "symbol": "click.termui.progressbar.info_sep",
+          "file": "src/click/termui.py",
+          "line": 435,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "fe56d426985297258deb3790",
+          "symbol": "click.termui.progressbar.width",
+          "file": "src/click/termui.py",
+          "line": 436,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "8a1657b1ede1ffff6d17774b",
+          "symbol": "click.termui.progressbar.file",
+          "file": "src/click/termui.py",
+          "line": 437,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "8b9b1a768ff3d6fde0d4e36f",
+          "symbol": "click.termui.progressbar.color",
+          "file": "src/click/termui.py",
+          "line": 438,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "86caff8b31c9c227491af4aa",
+          "symbol": "click.termui.progressbar.update_min_steps",
+          "file": "src/click/termui.py",
+          "line": 439,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "d2f22f9420526d5846d86cc3d559711c",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/termui.py",
+      "line": 443,
+      "end_line": 599,
+      "symbol": "click.termui.progressbar",
+      "message": "Top-level definition progressbar replaces an earlier definition at line 423.",
+      "evidence": [
+        {
+          "file": "src/click/termui.py",
+          "start_line": 443,
+          "end_line": 599
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "ab81a37a7079b555adb0791b",
+          "symbol": "click.termui",
+          "file": "src/click/termui.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "3047d3cc43cfc6793dc455e0",
+          "symbol": "click._termui_impl.ProgressBar",
+          "file": "src/click/_termui_impl.py",
+          "line": 43,
+          "relationship": "imports",
+          "confidence": "static"
+        },
+        {
+          "id": "4cc657c4fda23b9f9ad83015",
+          "symbol": "click.globals.resolve_color_default",
+          "file": "src/click/globals.py",
+          "line": 54,
+          "relationship": "calls",
+          "confidence": "static"
+        },
+        {
+          "id": "3047d3cc43cfc6793dc455e0",
+          "symbol": "click._termui_impl.ProgressBar",
+          "file": "src/click/_termui_impl.py",
+          "line": 43,
+          "relationship": "calls",
+          "confidence": "static"
+        },
+        {
+          "id": "37508e5d4a27c99e75ca25d4",
+          "symbol": "click.termui.progressbar.iterable",
+          "file": "src/click/termui.py",
+          "line": 444,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "092300ace4049d72fbecc705",
+          "symbol": "click.termui.progressbar.length",
+          "file": "src/click/termui.py",
+          "line": 445,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "f050f4d410ac0ac8cca059e3",
+          "symbol": "click.termui.progressbar.label",
+          "file": "src/click/termui.py",
+          "line": 446,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "1c2290380869fe825931b92a",
+          "symbol": "click.termui.progressbar.hidden",
+          "file": "src/click/termui.py",
+          "line": 447,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "adaebaa5a38a7c852deb4ae2",
+          "symbol": "click.termui.progressbar.show_eta",
+          "file": "src/click/termui.py",
+          "line": 448,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "f018d4c038644ff5bb280203",
+          "symbol": "click.termui.progressbar.show_percent",
+          "file": "src/click/termui.py",
+          "line": 449,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "aaa6a523ae35a245221bbc75",
+          "symbol": "click.termui.progressbar.show_pos",
+          "file": "src/click/termui.py",
+          "line": 450,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "fb958a06301a3406d0a41360",
+          "symbol": "click.termui.progressbar.item_show_func",
+          "file": "src/click/termui.py",
+          "line": 451,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "f5ca964611e4a2114a5297c5",
+          "symbol": "click.termui.progressbar.fill_char",
+          "file": "src/click/termui.py",
+          "line": 452,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "bf97b17596f4805dd86d1150",
+          "symbol": "click.termui.progressbar.empty_char",
+          "file": "src/click/termui.py",
+          "line": 453,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "c0443c0584cbf69010a05c15",
+          "symbol": "click.termui.progressbar.bar_template",
+          "file": "src/click/termui.py",
+          "line": 454,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "9e8996a6cdcce8a6eaa986a7",
+          "symbol": "click.termui.progressbar.info_sep",
+          "file": "src/click/termui.py",
+          "line": 455,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "a30f3a5983a1ef525e856ba7",
+          "symbol": "click.termui.progressbar.width",
+          "file": "src/click/termui.py",
+          "line": 456,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "dc1bb0316ef7b23e3eaebe5e",
+          "symbol": "click.termui.progressbar.file",
+          "file": "src/click/termui.py",
+          "line": 457,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "6c9e666e087881297cc13abe",
+          "symbol": "click.termui.progressbar.color",
+          "file": "src/click/termui.py",
+          "line": 458,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "cc006ca4b9e2f68011023ce4",
+          "symbol": "click.termui.progressbar.update_min_steps",
+          "file": "src/click/termui.py",
+          "line": 459,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "c8492505eee4cfa9b39d619884d6bcdb",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/termui.py",
+      "line": 825,
+      "end_line": 831,
+      "symbol": "click.termui.edit",
+      "message": "Top-level definition edit replaces an earlier definition at line 815.",
+      "evidence": [
+        {
+          "file": "src/click/termui.py",
+          "start_line": 825,
+          "end_line": 831
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "ab81a37a7079b555adb0791b",
+          "symbol": "click.termui",
+          "file": "src/click/termui.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "2a1d5b5bc901fcc935489b6f",
+          "symbol": "click.termui.edit.text",
+          "file": "src/click/termui.py",
+          "line": 826,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "d456cf804533b78c60c5ea10",
+          "symbol": "click.termui.edit.editor",
+          "file": "src/click/termui.py",
+          "line": 827,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "5cd2abcfc3a89d4c35e6cd30",
+          "symbol": "click.termui.edit.env",
+          "file": "src/click/termui.py",
+          "line": 828,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "44b15a2b289efc6670cadfa3",
+          "symbol": "click.termui.edit.require_save",
+          "file": "src/click/termui.py",
+          "line": 829,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "c8c8d844ce1774ae621544a5",
+          "symbol": "click.termui.edit.extension",
+          "file": "src/click/termui.py",
+          "line": 830,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "85bd875fa06a5fa8c944e3ae94c9e798",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/termui.py",
+      "line": 835,
+      "end_line": 845,
+      "symbol": "click.termui.edit",
+      "message": "Top-level definition edit replaces an earlier definition at line 825.",
+      "evidence": [
+        {
+          "file": "src/click/termui.py",
+          "start_line": 835,
+          "end_line": 845
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "ab81a37a7079b555adb0791b",
+          "symbol": "click.termui",
+          "file": "src/click/termui.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "3a4a57e8647f9db636a1e7b1",
+          "symbol": "click.termui.edit.text",
+          "file": "src/click/termui.py",
+          "line": 836,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "87b65db4ec1b1da4f592c557",
+          "symbol": "click.termui.edit.editor",
+          "file": "src/click/termui.py",
+          "line": 837,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "73f55e28f7b7d0702a37e3e6",
+          "symbol": "click.termui.edit.env",
+          "file": "src/click/termui.py",
+          "line": 838,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "8e26df758e29f57104d74335",
+          "symbol": "click.termui.edit.require_save",
+          "file": "src/click/termui.py",
+          "line": 839,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "30e11c4497a138ea817de2d8",
+          "symbol": "click.termui.edit.extension",
+          "file": "src/click/termui.py",
+          "line": 840,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "1d14c2af4e8f390d0a75b785",
+          "symbol": "click.termui.edit.filename",
+          "file": "src/click/termui.py",
+          "line": 841,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "bea35c3ed17f12c5d762f4df047d9108",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/termui.py",
+      "line": 848,
+      "end_line": 920,
+      "symbol": "click.termui.edit",
+      "message": "Top-level definition edit replaces an earlier definition at line 835.",
+      "evidence": [
+        {
+          "file": "src/click/termui.py",
+          "start_line": 848,
+          "end_line": 920
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "ab81a37a7079b555adb0791b",
+          "symbol": "click.termui",
+          "file": "src/click/termui.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "9461e75b41c2dd0d0a6a84ec",
+          "symbol": "click._termui_impl.Editor",
+          "file": "src/click/_termui_impl.py",
+          "line": 683,
+          "relationship": "imports",
+          "confidence": "static"
+        },
+        {
+          "id": "9461e75b41c2dd0d0a6a84ec",
+          "symbol": "click._termui_impl.Editor",
+          "file": "src/click/_termui_impl.py",
+          "line": 683,
+          "relationship": "calls",
+          "confidence": "static"
+        },
+        {
+          "id": "c6c076fcbaf5b5809753972d",
+          "symbol": "click.termui.edit.text",
+          "file": "src/click/termui.py",
+          "line": 849,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "e7696dd684ed809604b9dfb6",
+          "symbol": "click.termui.edit.editor",
+          "file": "src/click/termui.py",
+          "line": 850,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "8ecaa42a3668116c54bd6692",
+          "symbol": "click.termui.edit.env",
+          "file": "src/click/termui.py",
+          "line": 851,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "44e9d31ee0acdc0e7a56c40d",
+          "symbol": "click.termui.edit.require_save",
+          "file": "src/click/termui.py",
+          "line": 852,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "3c755b0d92d90a21de580755",
+          "symbol": "click.termui.edit.extension",
+          "file": "src/click/termui.py",
+          "line": 853,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "c4d89a208a529ae26c24997c",
+          "symbol": "click.termui.edit.filename",
+          "file": "src/click/termui.py",
+          "line": 854,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "dab133bca17ad538cf8ae09ee27562e3",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/types.py",
+      "line": 1349,
+      "end_line": 1351,
+      "symbol": "click.types.convert_type",
+      "message": "Top-level definition convert_type replaces an earlier definition at line 1347.",
+      "evidence": [
+        {
+          "file": "src/click/types.py",
+          "start_line": 1349,
+          "end_line": 1351
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "ea267cbe23abb4d65d9f7319",
+          "symbol": "click.types",
+          "file": "src/click/types.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "df3d8caa8890fbaede7ae0f0",
+          "symbol": "click.types.convert_type.ty",
+          "file": "src/click/types.py",
+          "line": 1350,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "530583f8b57b588c6575cbcd",
+          "symbol": "click.types.convert_type.default",
+          "file": "src/click/types.py",
+          "line": 1350,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "3cc4214db66058bf1b5866c7bf3bc975",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/types.py",
+      "line": 1353,
+      "end_line": 1355,
+      "symbol": "click.types.convert_type",
+      "message": "Top-level definition convert_type replaces an earlier definition at line 1349.",
+      "evidence": [
+        {
+          "file": "src/click/types.py",
+          "start_line": 1353,
+          "end_line": 1355
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "ea267cbe23abb4d65d9f7319",
+          "symbol": "click.types",
+          "file": "src/click/types.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "55b8d4796d6ea578286bd9c0",
+          "symbol": "click.types.convert_type.ty",
+          "file": "src/click/types.py",
+          "line": 1354,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "bc300662fd19c9066b5e913a",
+          "symbol": "click.types.convert_type.default",
+          "file": "src/click/types.py",
+          "line": 1354,
+          "relationship": "accepts",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "e3e2fd33ec3a7311ef079745e9700077",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "src/click/types.py",
+      "line": 1356,
+      "end_line": 1397,
+      "symbol": "click.types.convert_type",
+      "message": "Top-level definition convert_type replaces an earlier definition at line 1353.",
+      "evidence": [
+        {
+          "file": "src/click/types.py",
+          "start_line": 1356,
+          "end_line": 1397
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "ea267cbe23abb4d65d9f7319",
+          "symbol": "click.types",
+          "file": "src/click/types.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "c2e605983f632e4a98439d78",
+          "symbol": "click.types._guess_type",
+          "file": "src/click/types.py",
+          "line": 1311,
+          "relationship": "calls",
+          "confidence": "static"
+        },
+        {
+          "id": "a578128b3bb8609ce3b60240",
+          "symbol": "click.types.Tuple",
+          "file": "src/click/types.py",
+          "line": 1258,
+          "relationship": "calls",
+          "confidence": "static"
+        },
+        {
+          "id": "6726d74ece249e9f45032317",
+          "symbol": "click.types.FuncParamType",
+          "file": "src/click/types.py",
+          "line": 264,
+          "relationship": "calls",
+          "confidence": "static"
+        },
+        {
+          "id": "85d8d816a9220e22ffecc205",
+          "symbol": "click.types.convert_type.ty",
+          "file": "src/click/types.py",
+          "line": 1357,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "159966a4e0320cf97139f5ef",
+          "symbol": "click.types.convert_type.default",
+          "file": "src/click/types.py",
+          "line": 1357,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "e8bf6c007f56e688fd16c649",
+          "symbol": "click.types.convert_type.raise AssertionError(\n                    f\"Attempted to use an uninstantiated parameter type ({guessed}).\"\n                )",
+          "file": "src/click/types.py",
+          "line": 1390,
+          "relationship": "raises",
+          "confidence": "declared"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "9d12a1ba135bbf5c1da3eb02732a8e10",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "tests/test_types/test_Path.py",
+      "line": 147,
+      "end_line": 155,
+      "symbol": "tests.test_types.test_Path._non_utf8_filenames_supported",
+      "message": "Top-level definition _non_utf8_filenames_supported replaces an earlier definition at line 76.",
+      "evidence": [
+        {
+          "file": "tests/test_types/test_Path.py",
+          "start_line": 147,
+          "end_line": 155
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "f87933e3fb7baaf39d94ca62",
+          "symbol": "tests.test_types.test_Path",
+          "file": "tests/test_types/test_Path.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "9f41ecce341053c0eb7a3b95159c53c5",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "unreachable_statement",
+      "severity": "warning",
+      "confidence": "high",
+      "file": "tests/test_utils/test_echo_via_pager.py",
+      "line": 36,
+      "end_line": 36,
+      "symbol": "tests.test_utils.test_echo_via_pager._test_gen_func_fails",
+      "message": "Statement follows an unconditional terminating statement in the same block.",
+      "evidence": [
+        {
+          "file": "tests/test_utils/test_echo_via_pager.py",
+          "start_line": 36,
+          "end_line": 36
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "e7c2b9db765c9880ed0f7475",
+          "symbol": "tests.test_utils.test_echo_via_pager",
+          "file": "tests/test_utils/test_echo_via_pager.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "07e154c34a9d7b775f0b0658",
+          "symbol": "tests.test_utils.test_echo_via_pager.test_stress_echo_via_pager_exception_cleanup",
+          "file": "tests/test_utils/test_echo_via_pager.py",
+          "line": 228,
+          "relationship": "calls",
+          "confidence": "static"
+        },
+        {
+          "id": "07e154c34a9d7b775f0b0658",
+          "symbol": "tests.test_utils.test_echo_via_pager.test_stress_echo_via_pager_exception_cleanup",
+          "file": "tests/test_utils/test_echo_via_pager.py",
+          "line": 228,
+          "relationship": "tests",
+          "confidence": "static"
+        },
+        {
+          "id": "6995e5f25c8f1ecf088def63",
+          "symbol": "tests.test_utils.test_echo_via_pager._test_gen_func_fails.raise RuntimeError(\"This is a test.\")",
+          "file": "tests/test_utils/test_echo_via_pager.py",
+          "line": 35,
+          "relationship": "raises",
+          "confidence": "declared"
+        }
+      ],
+      "root_cause": "The preceding return, raise, break or continue exits this block before this statement.",
+      "suggested_fix": "Remove the unreachable statement or move it before the terminator if it must execute.",
+      "suggested_test": "Exercise the enclosing function’s exit path and assert the intended return value or exception.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "2aa5e09c5b999414df67c2ef11ce2555",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "circular_dependency",
+      "severity": "info",
+      "confidence": "medium",
+      "file": "src/click/_termui_impl.py",
+      "line": 22,
+      "end_line": 22,
+      "symbol": "click._termui_impl",
+      "message": "Indexed imports form a cycle: src/click/_termui_impl.py → src/click/core.py → src/click/decorators.py → src/click/exceptions.py → src/click/formatting.py → src/click/globals.py → src/click/parser.py → src/click/shell_completion.py → src/click/termui.py → src/click/types.py → src/click/utils.py",
+      "evidence": [
+        {
+          "file": "src/click/_termui_impl.py",
+          "start_line": 22,
+          "end_line": 22
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "3047d3cc43cfc6793dc455e0",
+          "symbol": "click._termui_impl.ProgressBar",
+          "file": "src/click/_termui_impl.py",
+          "line": 43,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "200d3857a83deb07bf22f029",
+          "symbol": "click._termui_impl._PagerWriter",
+          "file": "src/click/_termui_impl.py",
+          "line": 383,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "1fc12be79ecacc696238a1ba",
+          "symbol": "click._termui_impl._resolve_pager_command",
+          "file": "src/click/_termui_impl.py",
+          "line": 423,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "8afeda33f69e34df60e99b1d",
+          "symbol": "click._termui_impl._pager_contextmanager",
+          "file": "src/click/_termui_impl.py",
+          "line": 451,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "2ca73814f37546315c436bdf",
+          "symbol": "click._termui_impl.get_pager_file",
+          "file": "src/click/_termui_impl.py",
+          "line": 496,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "81744444848f1188c3e3fd39",
+          "symbol": "click._termui_impl._less_uses_raw_mode",
+          "file": "src/click/_termui_impl.py",
+          "line": 520,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "156ee24e39a2be435236d0a6",
+          "symbol": "click._termui_impl._pipepager",
+          "file": "src/click/_termui_impl.py",
+          "line": 548,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "80b83633f36c0df2c9b904a6",
+          "symbol": "click._termui_impl._tempfilepager",
+          "file": "src/click/_termui_impl.py",
+          "line": 635,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "242df690d83f561f8a22cebd",
+          "symbol": "click._termui_impl._nullpager",
+          "file": "src/click/_termui_impl.py",
+          "line": 670,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "9461e75b41c2dd0d0a6a84ec",
+          "symbol": "click._termui_impl.Editor",
+          "file": "src/click/_termui_impl.py",
+          "line": 683,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "ae460e958e8e4d994d725944",
+          "symbol": "click._termui_impl.open_url",
+          "file": "src/click/_termui_impl.py",
+          "line": 799,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "ebfa4512a8a04ed436cd71ef",
+          "symbol": "click._termui_impl._translate_ch_to_exc",
+          "file": "src/click/_termui_impl.py",
+          "line": 869,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "b146d8c55f1bf6fd972fb5d1",
+          "symbol": "click._termui_impl.raw_terminal",
+          "file": "src/click/_termui_impl.py",
+          "line": 883,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "973666adcfe3c60664de908f",
+          "symbol": "click._termui_impl.getchar",
+          "file": "src/click/_termui_impl.py",
+          "line": 887,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "bf0b8284d43a120ba30a7243",
+          "symbol": "click._termui_impl.raw_terminal",
+          "file": "src/click/_termui_impl.py",
+          "line": 937,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "7cb9da41d95a373586b399b2",
+          "symbol": "click._termui_impl.getchar",
+          "file": "src/click/_termui_impl.py",
+          "line": 964,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "c255064e50cc9c6967840cc8",
+          "symbol": "click._compat",
+          "file": "src/click/_compat.py",
+          "line": 1,
+          "relationship": "imports",
+          "confidence": "static"
+        },
+        {
+          "id": "c255064e50cc9c6967840cc8",
+          "symbol": "click._compat",
+          "file": "src/click/_compat.py",
+          "line": 1,
+          "relationship": "imports",
+          "confidence": "static"
+        },
+        {
+          "id": "ed4e79782b007b167aadac5c",
+          "symbol": "click._compat.get_best_encoding",
+          "file": "src/click/_compat.py",
+          "line": 51,
+          "relationship": "imports",
+          "confidence": "static"
+        },
+        {
+          "id": "7504f1eb4e3e04916a3784a9",
+          "symbol": "click._compat.isatty",
+          "file": "src/click/_compat.py",
+          "line": 540,
+          "relationship": "imports",
+          "confidence": "static"
+        }
+      ],
+      "root_cause": "Established file-import edges form a strongly connected component. Such cycles can be intentional and are not proof of runtime failure.",
+      "suggested_fix": "Review initialization order and consider moving shared contracts into an independent module if the cycle causes a problem.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "9a0ba808afb92651e04570c40e4f2c29",
+      "repository_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "type": "circular_dependency",
+      "severity": "info",
+      "confidence": "medium",
+      "file": "src/click/_compat.py",
+      "line": 518,
+      "end_line": 518,
+      "symbol": "click._compat",
+      "message": "Indexed imports form a cycle: src/click/_compat.py → src/click/_winconsole.py",
+      "evidence": [
+        {
+          "file": "src/click/_compat.py",
+          "start_line": 518,
+          "end_line": 518
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "cd16413cc0a8bcd179914443",
+          "symbol": "click._compat._make_text_stream",
+          "file": "src/click/_compat.py",
+          "line": 22,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "255c0999bd1fb9b1ea65d7f3",
+          "symbol": "click._compat.is_ascii_encoding",
+          "file": "src/click/_compat.py",
+          "line": 43,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "ed4e79782b007b167aadac5c",
+          "symbol": "click._compat.get_best_encoding",
+          "file": "src/click/_compat.py",
+          "line": 51,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "2b1f0dec815ee1e67afdbb7b",
+          "symbol": "click._compat._NonClosingTextIOWrapper",
+          "file": "src/click/_compat.py",
+          "line": 59,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "55090ea17b1fa1e860a48907",
+          "symbol": "click._compat._FixupStream",
+          "file": "src/click/_compat.py",
+          "line": 85,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "24324173a59f6274f86fcb09",
+          "symbol": "click._compat._is_binary_reader",
+          "file": "src/click/_compat.py",
+          "line": 154,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "718f7c9755530f584bca1949",
+          "symbol": "click._compat._is_binary_writer",
+          "file": "src/click/_compat.py",
+          "line": 163,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "645e61929bcb86ea2f5bb4f8",
+          "symbol": "click._compat._find_binary_reader",
+          "file": "src/click/_compat.py",
+          "line": 176,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "ff9e8dd569c42bc6d6bb0834",
+          "symbol": "click._compat._find_binary_writer",
+          "file": "src/click/_compat.py",
+          "line": 194,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "8b363065d204a6971988e4f8",
+          "symbol": "click._compat._stream_is_misconfigured",
+          "file": "src/click/_compat.py",
+          "line": 212,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "fcfa9283099ad7c5b7b53dad",
+          "symbol": "click._compat._is_compat_stream_attr",
+          "file": "src/click/_compat.py",
+          "line": 221,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "0d600dc2940e0541bc069642",
+          "symbol": "click._compat._is_compatible_text_stream",
+          "file": "src/click/_compat.py",
+          "line": 230,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "2174f7db1f39f12e42a4b372",
+          "symbol": "click._compat._force_correct_text_stream",
+          "file": "src/click/_compat.py",
+          "line": 241,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "a2863d321c16274e7c9a0114",
+          "symbol": "click._compat._force_correct_text_reader",
+          "file": "src/click/_compat.py",
+          "line": 287,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "6dc119611738bfa42deafa14",
+          "symbol": "click._compat._force_correct_text_writer",
+          "file": "src/click/_compat.py",
+          "line": 303,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "e026236511128c5c4e06abed",
+          "symbol": "click._compat.get_binary_stdin",
+          "file": "src/click/_compat.py",
+          "line": 319,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "ba60fae241ba331a3099966e",
+          "symbol": "click._compat.get_binary_stdout",
+          "file": "src/click/_compat.py",
+          "line": 326,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "8e299ef7001f012043cdf0e1",
+          "symbol": "click._compat.get_binary_stderr",
+          "file": "src/click/_compat.py",
+          "line": 333,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "48e9efddcfd29a8b39911972",
+          "symbol": "click._compat.get_text_stdin",
+          "file": "src/click/_compat.py",
+          "line": 340,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "f199ae9647cfbc1e4d8127eb",
+          "symbol": "click._compat.get_text_stdout",
+          "file": "src/click/_compat.py",
+          "line": 347,
+          "relationship": "contains",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Established file-import edges form a strongly connected component. Such cycles can be intentional and are not proof of runtime failure.",
+      "suggested_fix": "Review initialization order and consider moving shared contracts into an independent module if the cycle causes a problem.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    }
+  ],
+  "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+  "detector_version": "2026-10-04-conservative-static-v1",
+  "notice": "Static candidates, not execution-confirmed errors. Unresolved calls alone are not defects."
+}

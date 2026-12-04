@@ -1,0 +1,95 @@
+{
+  "reviewer": "Codex direct source review against frozen development details under final backend hash",
+  "independent_human_review": false,
+  "cases": [
+    {
+      "case_id": "networkx-easy",
+      "correct": true,
+      "required_detail_coverage": [true, true, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Gives the yielded component and skip check but omits helper adjacency traversal and the global seen update before yield."
+    },
+    {
+      "case_id": "networkx-medium",
+      "correct": false,
+      "required_detail_coverage": [true, false, false, false, false],
+      "unsupported_claims": [
+        "Generalizes graph mutation to RuntimeError without the missing current-generation node or child-map KeyError condition.",
+        "Generalizes cycle or graph mutation to NetworkXUnfeasible without the remaining in-degree map condition."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "Yields a list, but omits exact edge decrement and exception predicates."
+    },
+    {
+      "case_id": "networkx-hard",
+      "correct": true,
+      "required_detail_coverage": [true, true, false, true, true, true, true, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Contrasts invalid and valid weight=None handling and names target-only algorithms, but omits copy=False and the source-keyed mapping."
+    },
+    {
+      "case_id": "networkx-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    },
+    {
+      "case_id": "tenacity-result",
+      "correct": true,
+      "required_detail_coverage": [true, true, false, true, true],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Explains the false return and successful predicate behavior but does not state that failed outcomes bypass predicate invocation."
+    },
+    {
+      "case_id": "tenacity-cause",
+      "correct": true,
+      "required_detail_coverage": [true, true, true, false, true, true, true],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Covers the cause chain and returns, but says IDs detect cycles without explaining that a repeated ID stops iteration."
+    },
+    {
+      "case_id": "boltons-path",
+      "correct": false,
+      "required_detail_coverage": [true, false, false, true, true, true, false],
+      "unsupported_claims": [
+        "Says a numeric segment triggers integer conversion; conversion follows a TypeError from direct lookup.",
+        "Says TypeError during lookup is wrapped generally, omitting the successful integer fallback."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "Defaults and fallback failures are described, but precise exception branches and successful cur return are missing."
+    },
+    {
+      "case_id": "boltons-cache",
+      "correct": true,
+      "required_detail_coverage": [false, false, true, true, true, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Reports hit/miss counts and callback outcomes but omits the lock, recency move, and negative hit/insertion facts."
+    },
+    {
+      "case_id": "tenacity-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    },
+    {
+      "case_id": "boltons-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    }
+  ]
+}

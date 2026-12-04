@@ -29,6 +29,8 @@ from .embeddings import embed
 from .fusion import fuse
 from .graph_retrieval import relationship_weight
 from .lexical import bm25
+from .question_budget import CURRENT as QUESTION_BUDGET
+from .question_budget import question_scope
 from .reranker import rerank, structural_score
 from .settings import settings
 from .tokenization import stem
@@ -180,7 +182,19 @@ def anchor_named_symbols(question, text):
 
 def generation_context(repo_id, question, evidence, *, reserve_tokens=0):
     """Preserve per-aspect helpers with original line mappings and a token budget."""
+    from .omission_review import enabled as review_enabled
+    from .source_checklist import build_checklist, enabled
+    from .source_checklist import prompt_cost as checklist_cost
+
+    use_checklist = enabled()
+    use_snapshot = use_checklist or review_enabled()
+    snapshot = db.repository(repo_id)["fingerprint"] if use_snapshot else None
     records = {r["id"]: r for r in db.symbols_by_ids(repo_id, [e["id"] for e in evidence])}
+    for item in evidence:
+        if item.get("composition_read"):
+            # AST declarations may be absent from the symbol index, or narrower
+            # than an indexed owner. Never replace their stored-file coordinates.
+            records[item["id"]] = {**records.get(item["id"], {}), **item}
     with db.connection() as connection:
         ids = list(records)
         chunks = (
@@ -223,9 +237,20 @@ def generation_context(repo_id, question, evidence, *, reserve_tokens=0):
             for ref in references
         ):
             add(pair)
+    for pair in indexed:
+        if pair[1].get("ontology_witness"):
+            add(pair)
+    for pair in indexed:
+        if pair[1].get("composition_read") and pair[1].get("reason", "").startswith(
+            "question-named assignment declaration"
+        ):
+            add(pair)
     primary = [pair for pair in indexed if is_implementation(pair)][:2]
     for pair in primary:
         add(pair)
+    for pair in indexed:
+        if pair[1].get("composition_read") and pair[1].get("composition_hop", 0) > 0:
+            add(pair)
     primary_ids = {pair[1]["id"] for pair in primary}
     helpers = [pair for pair in indexed if primary_ids & set(pair[1].get("helper_for", []))]
     for pair in helpers[:3]:
@@ -263,6 +288,7 @@ def generation_context(repo_id, question, evidence, *, reserve_tokens=0):
         int(os.environ.get("DEVPILOT_SOURCE_TOKEN_BUDGET", "4096")),
         max(128, (context_window() - output_tokens - 1500 - max(0, reserve_tokens)) // 2),
     )
+    source_budget = budget
     context = []
     for index, (number, metadata) in enumerate(selected):
         if budget < 128:
@@ -303,6 +329,7 @@ def generation_context(repo_id, question, evidence, *, reserve_tokens=0):
                 "relationships": chunks.get(metadata["id"], {}).get("relationships", [])[:20],
                 "public_aliases": metadata.get("public_aliases", []),
                 "behavior_table": facts,
+                **({"snapshot": snapshot} if use_snapshot else {}),
             }
         )
     # Budget the actual prompt serialization as well as code excerpts. Retain
@@ -311,7 +338,24 @@ def generation_context(repo_id, question, evidence, *, reserve_tokens=0):
     while context:
         payload, *_ = answer_request(question, context)
         prompt_cost = sum(estimated_tokens(m["content"]) for m in payload["messages"])
-        if prompt_cost + output_tokens + 256 + max(0, reserve_tokens) <= context_window():
+        checklist_budget_ok = True
+        if use_checklist:
+            source_cost = sum(
+                item["estimated_source_tokens"]
+                + (
+                    estimated_tokens(json.dumps(item["behavior_table"]))
+                    if item["behavior_table"]
+                    else 0
+                )
+                for item in context
+            )
+            checklist_budget_ok = (
+                source_cost + checklist_cost(build_checklist(question, context)) <= source_budget
+            )
+        if (
+            checklist_budget_ok
+            and prompt_cost + output_tokens + 256 + max(0, reserve_tokens) <= context_window()
+        ):
             break
         tables = [item for item in reversed(context) if item.get("behavior_table")]
         if tables:
@@ -324,6 +368,8 @@ def generation_context(repo_id, question, evidence, *, reserve_tokens=0):
             record = records.get(context[0]["id"], context[0])
             smaller = excerpt(record, question, allowance)
             if not smaller["source"] or smaller["source"] == context[0]["source"]:
+                if use_checklist:
+                    context.clear()
                 break
             context[0].update(smaller)
     return context
@@ -701,7 +747,8 @@ def _retrieve(repo_id, question, mode="hybrid", limit=8, hops=2, overrides=None)
     return evidence, warning, bool(semantic)
 
 
-def answer(repo_id, question, mode="hybrid", limit=8, hops=2, use_model=True):
+@question_scope
+def answer(repo_id, question, mode="hybrid", limit=8, hops=2, use_model=True, use_ontology=False):
     TRACE.set(None)
     start = time.perf_counter()
     if asks_external_state(question):
@@ -737,9 +784,49 @@ def answer(repo_id, question, mode="hybrid", limit=8, hops=2, use_model=True):
         use_model,
         start,
         source_limit=limit,
+        use_ontology=use_ontology,
     )
 
 
+def read_selected_evidence(repo_id, question, evidence, *, source_limit=None, search=None):
+    """Shared post-selection read stage, also usable by source-only diagnostics."""
+    search = retrieve if search is None else search
+    composition = os.environ.get("DEVPILOT_QA_COMPOSITION_READS", "0").lower() in (
+        "1",
+        "true",
+        "yes",
+    )
+    obligation = os.environ.get("DEVPILOT_QA_CROSSFILE_READS", "0").lower() in ("1", "true", "yes")
+    if composition and obligation:
+        raise ValueError("Declare composition and legacy cross-file reads as separate experiments")
+    if composition or obligation:
+        if composition:
+            from .composition_reads import recover_composition as recover
+        else:
+            from .obligation_reads import recover_obligation_guided as recover
+        return recover(
+            repo_id,
+            question,
+            evidence,
+            search,
+            max_sources=12,
+            max_hops=2,
+            max_tokens=6000,
+            max_search_calls=2,
+            max_wall_ms=1000,
+        )
+    from .investigation import recover
+
+    return recover(
+        repo_id,
+        question,
+        evidence,
+        search,
+        limit=source_limit if source_limit is not None else min(16, len(evidence)),
+    )
+
+
+@question_scope
 def answer_from_evidence(
     repo_id,
     question,
@@ -751,30 +838,39 @@ def answer_from_evidence(
     start=None,
     *,
     source_limit=None,
+    fixed_evidence=False,
+    use_ontology=False,
 ):
     """Apply the same answer and citation policy to direct or orchestrated retrieval."""
     if start is None:
         start = time.perf_counter()
+    from .omission_review import enabled as omission_enabled
+    from .omission_review import progress_key, validate_settings
+
+    validate_settings()
+    retrieved_evidence = list(evidence)
+    selected_evidence = list(evidence)
     investigation = None
     stage_times = {"initial_retrieval_ms": round((time.perf_counter() - start) * 1000)}
     reading_started = time.perf_counter()
-    if evidence and use_model and provider_settings()["model"]:
-        from .investigation import recover
+    if evidence and use_model and provider_settings()["model"] and not fixed_evidence:
         from .source_selection import select
 
         primary_trace = TRACE.get()
         try:
             evidence, selection = select(repo_id, question, evidence)
-            evidence, investigation = recover(
-                repo_id,
-                question,
-                evidence,
-                retrieve,
-                limit=source_limit if source_limit is not None else min(16, len(evidence)),
+            selected_evidence = list(evidence)
+            evidence, investigation = read_selected_evidence(
+                repo_id, question, evidence, source_limit=source_limit
             )
             investigation["source_selection"] = selection
         finally:
             TRACE.set(primary_trace)
+    ontology_trace = None
+    if evidence and use_ontology and not fixed_evidence:
+        from ..ontology import supplement
+
+        evidence, ontology_trace = supplement(repo_id, question, evidence)
     stage_times["source_reading_ms"] = round((time.perf_counter() - reading_started) * 1000)
     original_warning = warning
     usage = dict((investigation or {}).get("source_selection", {}).get("usage", {}))
@@ -790,7 +886,21 @@ def answer_from_evidence(
             context = generation_context(repo_id, question, evidence)
             allowed = {item["citation_number"] for item in context}
             retry_feedback = None
+            omission_retry_started = False
             for attempt in range(2):
+                budget = QUESTION_BUDGET.get()
+                if budget is not None:
+                    try:
+                        # Reserve generation and its existing reviewer together.
+                        budget.check(
+                            2
+                            if os.environ.get("DEVPILOT_VERIFY_CLAIMS", "1").lower()
+                            in ("1", "true", "yes")
+                            else 1
+                        )
+                    except ValueError as exc:
+                        generation_diagnostics["stopping_reason"] = str(exc)
+                        break
                 generation_diagnostics["attempt_count"] += 1
                 attempt_started = time.perf_counter()
                 try:
@@ -829,14 +939,15 @@ def answer_from_evidence(
                         )
                         # Broaden the evidence on a rejected attempt; repeating the
                         # same incomplete prompt cannot establish a missing helper.
-                        extra, extra_warning, used = retrieve(repo_id, question, mode, 15, 2)
-                        known = {item["id"] for item in evidence}
-                        evidence = [
-                            *evidence,
-                            *[item for item in extra if item["id"] not in known],
-                        ][:15]
-                        semantic = semantic or used
-                        original_warning = original_warning or extra_warning
+                        if not fixed_evidence:
+                            extra, extra_warning, used = retrieve(repo_id, question, mode, 15, 2)
+                            known = {item["id"] for item in evidence}
+                            evidence = [
+                                *evidence,
+                                *[item for item in extra if item["id"] not in known],
+                            ][:15]
+                            semantic = semantic or used
+                            original_warning = original_warning or extra_warning
                         context = generation_context(repo_id, question, evidence)
                         allowed = {item["citation_number"] for item in context}
                         continue
@@ -890,6 +1001,18 @@ def answer_from_evidence(
 
                         retry_feedback = feedback(attempt_metrics)
                         if retry_feedback:
+                            if budget is not None:
+                                try:
+                                    budget.check(
+                                        2
+                                        if os.environ.get("DEVPILOT_VERIFY_CLAIMS", "1").lower()
+                                        in ("1", "true", "yes")
+                                        else 1
+                                    )
+                                except ValueError as exc:
+                                    generation_diagnostics["stopping_reason"] = str(exc)
+                                    break
+                            omission_retry_started = omission_enabled()
                             generation_diagnostics["attempts"][-1]["outcome"] = (
                                 "accepted_pending_repair"
                             )
@@ -902,24 +1025,29 @@ def answer_from_evidence(
                                 if c["status"] == "partial"
                                 for detail in c["missing_details"]
                             ][:2]
-                            for detail in details:
-                                query = question + " " + detail
-                                reads, _, _ = retrieve(repo_id, query, "lexical", 4, 0)
-                                focused.extend(reads)
-                                if investigation is not None:
-                                    investigation.setdefault("repair_queries", []).append(query)
-                            extra, extra_warning, used = retrieve(repo_id, question, mode, 15, 2)
-                            known = {item["id"] for item in evidence}
-                            evidence = [
-                                *evidence,
-                                *[
-                                    item
-                                    for item in {s["id"]: s for s in [*focused, *extra]}.values()
-                                    if item["id"] not in known
-                                ],
-                            ][:15]
-                            semantic = semantic or used
-                            original_warning = original_warning or extra_warning
+                            if not fixed_evidence and not omission_enabled():
+                                for detail in details:
+                                    query = question + " " + detail
+                                    reads, _, _ = retrieve(repo_id, query, "lexical", 4, 0)
+                                    focused.extend(reads)
+                                    if investigation is not None:
+                                        investigation.setdefault("repair_queries", []).append(query)
+                                extra, extra_warning, used = retrieve(
+                                    repo_id, question, mode, 15, 2
+                                )
+                                known = {item["id"] for item in evidence}
+                                evidence = [
+                                    *evidence,
+                                    *[
+                                        item
+                                        for item in {
+                                            s["id"]: s for s in [*focused, *extra]
+                                        }.values()
+                                        if item["id"] not in known
+                                    ],
+                                ][:15]
+                                semantic = semantic or used
+                                original_warning = original_warning or extra_warning
                             from ..evidence import estimated_tokens
 
                             context = generation_context(
@@ -930,6 +1058,26 @@ def answer_from_evidence(
                             )
                             allowed = {item["citation_number"] for item in context}
                             continue
+                        if omission_enabled():
+                            generation_diagnostics["stopping_reason"] = (
+                                "missing_or_uncertain_evidence"
+                                if any(
+                                    r["status"] in ("evidence_missing", "support_uncertain")
+                                    for r in attempt_metrics.get("omission_review", {}).get(
+                                        "items", []
+                                    )
+                                )
+                                else "no_supported_omissions"
+                            )
+                    elif omission_enabled():
+                        first_metrics = generation_diagnostics["attempts"][accepted[0][2]]
+                        generation_diagnostics["stopping_reason"] = (
+                            "generation_limit_exhausted"
+                            if not omission_retry_started
+                            else "omission_retry_used"
+                            if progress_key(attempt_metrics) - progress_key(first_metrics)
+                            else "no_progress"
+                        )
                     break
                 issues = []
                 if not citation_check["has_citations"] or citation_check["invalid"]:
@@ -981,6 +1129,9 @@ def answer_from_evidence(
             eligible,
             key=lambda item: (
                 quality(item[1]),
+                len(progress_key(generation_diagnostics["attempts"][item[2]]))
+                if omission_enabled()
+                else 0,
                 len(generation_diagnostics["attempts"][item[2]].get("approved_revisions", [])),
             ),
         )
@@ -1009,9 +1160,15 @@ def answer_from_evidence(
                 f"[{i + 1}] {s['qualified']} — {s['path']}:{s['start_line']}–{s['end_line']}\nRetrieved through {s['reason']}."
                 for i, s in enumerate(evidence)
             )
-    generation_diagnostics["provider_calls"] = sum(
+    generation_diagnostics["provider_calls"] = (investigation or {}).get(
+        "source_selection", {}
+    ).get("provider_calls", 0) + sum(
         m.get("provider_calls", 1) for m in generation_diagnostics["attempts"]
     )
+    if omission_enabled() and accepted:
+        generation_diagnostics["omission_review"] = generation_diagnostics["attempts"][
+            selected_attempt
+        ].get("omission_review", {})
     from .abstention import sufficiency
     from .citations import evidence_reference
 
@@ -1096,6 +1253,7 @@ def answer_from_evidence(
         warning=warning,
         usage=usage,
         generation_diagnostics=generation_diagnostics,
+        fixed_evidence_experiment=fixed_evidence,
         stage_timings_ms=stage_times,
         elapsed_ms=round((time.perf_counter() - start) * 1000),
         snapshot=db.repository(repo_id)["fingerprint"],
@@ -1103,5 +1261,50 @@ def answer_from_evidence(
         answer_prompt_version=ANSWER_PROMPT_VERSION,
         retrieval_version=RETRIEVAL_VERSION,
     )
+    if omission_enabled():
+        result["omission_review"] = generation_diagnostics.get("omission_review", {})
+    if ontology_trace:
+        supplied_ids = {item["id"] for item in (context if generated else evidence)}
+        result["ontology"] = {
+            **ontology_trace,
+            "paths": [
+                path for path in ontology_trace["paths"] if path["symbol_id"] in supplied_ids
+            ],
+        }
     result["evidence_sufficiency"] = sufficiency(result)
+    from .source_checklist import build_checklist, enabled, reconcile_checklist
+
+    if enabled():
+        selected = next(
+            (a for a in generation_diagnostics["attempts"] if a.get("outcome") == "accepted"), {}
+        )
+        result["source_checklist"] = selected.get("source_checklist") or reconcile_checklist(
+            build_checklist(question, context), result["claims"]
+        )
+    if os.environ.get("DEVPILOT_QA_DETAIL_PLAN", "0").lower() in ("1", "true", "yes"):
+        from .obligations import detail_source_plan, detail_status
+
+        result["detail_status"] = detail_status(
+            detail_source_plan(question, context), result["requirement_coverage"]
+        )
+    from .evidence_ledger import build_evidence_ledger
+
+    touched_ids = list(
+        dict.fromkeys(item["id"] for item in [*retrieved_evidence, *selected_evidence, *evidence])
+    )[:64]
+    indexed_ids = {item["id"] for item in db.symbols_by_ids(repo_id, touched_ids)}
+    indexed_ids.update(
+        item["id"]
+        for item in evidence
+        if item.get("composition_read") and item.get("snapshot") == result["snapshot"]
+    )
+    result["evidence_ledger"] = build_evidence_ledger(
+        result["snapshot"],
+        retrieved_evidence,
+        selected_evidence,
+        evidence,
+        context,
+        result["claims"],
+        indexed_ids=indexed_ids,
+    )
     return result

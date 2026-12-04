@@ -1,0 +1,52 @@
+{
+  "pytest": {
+    "passed": 333,
+    "skipped": 1,
+    "failed": 0,
+    "command": ".venv/bin/python -m pytest -q"
+  },
+  "lint": {
+    "status": "passed",
+    "command": ".venv/bin/ruff check backend scripts tests"
+  },
+  "formatting": {
+    "status": "passed",
+    "phase_2_python_files_checked": 8
+  },
+  "openspec": {
+    "status": "passed",
+    "command": "openspec validate improve-compositional-qa-coverage --strict"
+  },
+  "benchmark": {
+    "status": "passed",
+    "command": ".venv/bin/python -m scripts.validate_compositional_benchmark"
+  },
+  "source_replay": {
+    "status": "passed",
+    "command": ".venv/bin/python -m scripts.diagnose_composition_recall --verify",
+    "scheduled_records": 36,
+    "failed_or_unavailable": 0,
+    "byte_identical_initial_pools": true,
+    "all_scores_and_costs_recomputed": true,
+    "all_aggregates_recomputed": true
+  },
+  "source_context_caps": {
+    "status": "passed",
+    "sources": 12,
+    "hops": 2,
+    "gathered_tokens": 6000,
+    "context_sources": 8,
+    "context_source_and_behavior_tokens": 4096,
+    "elapsed_budget_exhaustions": 0
+  },
+  "report_numbers_and_trace_example": {
+    "status": "passed",
+    "case_id": "attrs-default-setattr-hooks",
+    "all_four_witness_sets_supplied": true
+  },
+  "historical_protected_files": 12,
+  "historical_hashes_unchanged": true,
+  "original_detail_mappings": 14,
+  "qa_answers_generated": 0,
+  "holdout_diagnostic_records": 0
+}

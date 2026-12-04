@@ -1,0 +1,1391 @@
+{
+  "reviewer": "gemma3:12b",
+  "model_digest": "f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a",
+  "method": "Separate local model reviewing pinned source witnesses and labels, without generated QA answers",
+  "independent_human_review": false,
+  "reviews": [
+    {
+      "case_id": "werkzeug-converter-binding",
+      "case_hash": "8c02a080474606a505cecbb38a847a099447c8ddc501fae38682e50a106d6ac7",
+      "decisions": [
+        {
+          "detail_id": "aliases",
+          "supported": true,
+          "reason": "The source explicitly states that both 'default' and 'string' refer to `UnicodeConverter` within the `Map.default_converters`."
+        },
+        {
+          "detail_id": "copy",
+          "supported": true,
+          "reason": "The source indicates that a dictionary copy of `self.default_converters` is made when initializing the `Map`."
+        },
+        {
+          "detail_id": "override",
+          "supported": true,
+          "reason": "The source confirms that if converters are supplied, they update the instance's converter copy."
+        },
+        {
+          "detail_id": "unknown",
+          "supported": true,
+          "reason": "The code raises a `LookupError` when an unknown converter name is encountered."
+        },
+        {
+          "detail_id": "construct",
+          "supported": true,
+          "reason": "The source shows that the selected converter is instantiated with `self.map`, expanded positional arguments (`*args`), and expanded keyword arguments (`**kwargs`)."
+        },
+        {
+          "detail_id": "identity",
+          "supported": true,
+          "reason": "The source explicitly states that `BaseConverter.to_python` returns its input value unchanged."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:32:18.665584+00:00",
+      "usage": {
+        "prompt_eval_count": 1216,
+        "eval_count": 263,
+        "total_duration": 24670685125
+      }
+    },
+    {
+      "case_id": "click-context-wrappers",
+      "case_hash": "d7ff38fcdc1dcccd0c2d41882c95dbdce4c0f13a6df3046a299f9cd2315ff11b",
+      "decisions": [
+        {
+          "detail_id": "context-arg",
+          "supported": true,
+          "reason": "The code shows `f(get_current_context(), *args, **kwargs)`, prepending the context."
+        },
+        {
+          "detail_id": "object-arg",
+          "supported": true,
+          "reason": "The code shows `f(get_current_context().obj, *args, **kwargs)`, prepending the current object."
+        },
+        {
+          "detail_id": "context-kwargs",
+          "supported": true,
+          "reason": "The code explicitly forwards keyword arguments: `**kwargs`."
+        },
+        {
+          "detail_id": "object-kwargs",
+          "supported": true,
+          "reason": "The code explicitly forwards keyword arguments: `**kwargs`."
+        },
+        {
+          "detail_id": "context-result",
+          "supported": true,
+          "reason": "The wrapper returns the result of calling the decorated function: `return f(...)`."
+        },
+        {
+          "detail_id": "object-result",
+          "supported": true,
+          "reason": "The wrapper returns the result of calling the decorated function: `return f(...)`."
+        },
+        {
+          "detail_id": "caught",
+          "supported": true,
+          "reason": "The code catches `AttributeError` and `IndexError` when accessing the stack."
+        },
+        {
+          "detail_id": "translated",
+          "supported": true,
+          "reason": "If `silent` is false, a caught exception is re-raised as a RuntimeError with chained cause."
+        },
+        {
+          "detail_id": "cause",
+          "supported": true,
+          "reason": "The code explicitly chains the original exception using `from e` when raising RuntimeError."
+        },
+        {
+          "detail_id": "silent",
+          "supported": true,
+          "reason": "When `silent=True`, the function returns `None` if a context is not found."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:33:39.404860+00:00",
+      "usage": {
+        "prompt_eval_count": 1237,
+        "eval_count": 369,
+        "total_duration": 32091507500
+      }
+    },
+    {
+      "case_id": "click-option-names",
+      "case_hash": "a4b7a07ecbee6747d76545f4c94bc22ef92019c92eba232350ee78d507507b0d",
+      "decisions": [
+        {
+          "detail_id": "explicit",
+          "supported": true,
+          "reason": "Lines 3459-3462 state that if a declaration is an identifier, it becomes the explicit destination name."
+        },
+        {
+          "detail_id": "duplicate",
+          "supported": true,
+          "reason": "Line 3461 raises a TypeError if an identifier destination is defined twice."
+        },
+        {
+          "detail_id": "long",
+          "supported": true,
+          "reason": "Line 3486 sorts possible names by length in descending order, prioritizing longer prefixes."
+        },
+        {
+          "detail_id": "hyphens",
+          "supported": true,
+          "reason": "Line 3487 replaces hyphens with underscores when inferring the destination name."
+        },
+        {
+          "detail_id": "lowercase",
+          "supported": true,
+          "reason": "Line 3487 lowercases the inferred destination name."
+        },
+        {
+          "detail_id": "aliases",
+          "supported": true,
+          "reason": "Lines 3514 and 3516 indicate that the function returns the destination name, primary option spellings, and secondary option spellings separately."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:34:49.369203+00:00",
+      "usage": {
+        "prompt_eval_count": 1876,
+        "eval_count": 238,
+        "total_duration": 27281703792
+      }
+    },
+    {
+      "case_id": "click-unprocessed",
+      "case_hash": "d094572e42d88777d98577addab454a63331e194459464dfebed059dcc223852",
+      "decisions": [
+        {
+          "detail_id": "binding",
+          "supported": true,
+          "reason": "The source explicitly assigns an instance of UnprocessedParamType to UNPROCESSED."
+        },
+        {
+          "detail_id": "none-result",
+          "supported": true,
+          "reason": "The source states ParamType.__call__ returns None when value is None."
+        },
+        {
+          "detail_id": "none-skip",
+          "supported": true,
+          "reason": "The source shows that if the value is None, convert is not invoked."
+        },
+        {
+          "detail_id": "forward",
+          "supported": true,
+          "reason": "The source demonstrates that for a non-None value, __call__ passes value, param and ctx to self.convert."
+        },
+        {
+          "detail_id": "identity",
+          "supported": true,
+          "reason": "The source shows UnprocessedParamType.convert returns the incoming value unchanged."
+        },
+        {
+          "detail_id": "result",
+          "supported": true,
+          "reason": "The source indicates that __call__ returns the result of convert when a non-None value is provided."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:35:09.793831+00:00",
+      "usage": {
+        "prompt_eval_count": 907,
+        "eval_count": 222,
+        "total_duration": 20401822417
+      }
+    },
+    {
+      "case_id": "werkzeug-rule-copy",
+      "case_hash": "5d5accf9cd3a13bde43c2ad549fc4066f36a9d5d90a4c0c6dc2ec34446e18022",
+      "decisions": [
+        {
+          "detail_id": "class",
+          "supported": true,
+          "reason": "The code explicitly creates a new instance of the same class type as `self`."
+        },
+        {
+          "detail_id": "positional",
+          "supported": true,
+          "reason": "The source states that `self.rule` is passed as the first positional argument to the constructor."
+        },
+        {
+          "detail_id": "kwargs",
+          "supported": true,
+          "reason": "The returned mapping from `get_empty_kwargs` is unpacked and used as keyword arguments in the rule construction."
+        },
+        {
+          "detail_id": "defaults",
+          "supported": true,
+          "reason": "Truthy defaults are copied using `dict(self.defaults)`."
+        },
+        {
+          "detail_id": "absent",
+          "supported": true,
+          "reason": "If `self.defaults` is falsy, then `defaults=None` is included in the returned mapping."
+        },
+        {
+          "detail_id": "forward",
+          "supported": true,
+          "reason": "The code explicitly forwards `endpoint` and `alias` from `self` to the new rule."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:35:25.382495+00:00",
+      "usage": {
+        "prompt_eval_count": 953,
+        "eval_count": 228,
+        "total_duration": 15567319209
+      }
+    },
+    {
+      "case_id": "werkzeug-integer-errors",
+      "case_hash": "4a3eaaa997ad1736381a39124f8bd837cfa33e807eb903b13ed27765f7fa3424",
+      "decisions": [
+        {
+          "detail_id": "digits",
+          "supported": true,
+          "reason": "Line 174-175 explicitly state that a ValidationError is raised if the length of the string (after removing a leading minus) does not match fixed_digits."
+        },
+        {
+          "detail_id": "caught",
+          "supported": true,
+          "reason": "Line 178 shows `int(value)` being called and wrapped in a try/except block."
+        },
+        {
+          "detail_id": "translated",
+          "supported": true,
+          "reason": "Line 180 demonstrates that the caught ValueError is re-raised as a ValidationError."
+        },
+        {
+          "detail_id": "chained",
+          "supported": true,
+          "reason": "Line 180 uses `from e` to chain the original ValueError into the ValidationError."
+        },
+        {
+          "detail_id": "bounds",
+          "supported": true,
+          "reason": "Lines 182-185 describe how values outside of configured min/max bounds raise a ValidationError."
+        },
+        {
+          "detail_id": "return",
+          "supported": true,
+          "reason": "Line 187 shows that `value_num` is returned upon successful conversion."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:35:47.012943+00:00",
+      "usage": {
+        "prompt_eval_count": 837,
+        "eval_count": 245,
+        "total_duration": 21606629375
+      }
+    },
+    {
+      "case_id": "werkzeug-converter-arguments",
+      "case_hash": "39b64188f60a5719e2f273461f95c3eab3dd509a7a66b8411c42a826eac5b146",
+      "decisions": [
+        {
+          "detail_id": "constants",
+          "supported": true,
+          "reason": "The source explicitly states that `None`, `True`, and `False` map to their Python values."
+        },
+        {
+          "detail_id": "order",
+          "supported": true,
+          "reason": "The source indicates that _pythonize attempts int before float."
+        },
+        {
+          "detail_id": "failure",
+          "supported": true,
+          "reason": "The source states a ValueError during numeric conversion is ignored."
+        },
+        {
+          "detail_id": "string",
+          "supported": true,
+          "reason": "The source describes stripping outer quotes before returning str(value)."
+        },
+        {
+          "detail_id": "positional",
+          "supported": true,
+          "reason": "The code appends the converted value to `args` when no name is present."
+        },
+        {
+          "detail_id": "named",
+          "supported": true,
+          "reason": "The code stores the converted value under the parsed name in `kwargs`."
+        },
+        {
+          "detail_id": "return",
+          "supported": true,
+          "reason": "The parser returns a tuple of args and kwargs."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:36:11.655847+00:00",
+      "usage": {
+        "prompt_eval_count": 1402,
+        "eval_count": 243,
+        "total_duration": 24621719167
+      }
+    },
+    {
+      "case_id": "pluggy-monitor-composition",
+      "case_hash": "8390792766e1a7a81eeebddf55cad41d87eb55c7e0313c3eb2ce221c453a0ba6",
+      "decisions": [
+        {
+          "detail_id": "capture",
+          "supported": true,
+          "reason": "The code explicitly assigns the current `self._inner_hookexec` to `oldcall`. This captures the existing hook executor."
+        },
+        {
+          "detail_id": "before",
+          "supported": true,
+          "reason": "The traced hook executor calls `before` before invoking the original hook executor (`oldcall`)."
+        },
+        {
+          "detail_id": "forward",
+          "supported": true,
+          "reason": "The arguments `hook_name`, `hook_impls`, `caller_kwargs`, and `firstresult` are passed to `oldcall` within the lambda function used by `Result.from_call`. This matches the argument"
+        },
+        {
+          "detail_id": "after",
+          "supported": true,
+          "reason": "The code calls `after` after capturing the result or exception in a `Result` object."
+        },
+        {
+          "detail_id": "return",
+          "supported": true,
+          "reason": "The wrapper returns `outcome.get_result()`, which retrieves the stored result if no exception occurred."
+        },
+        {
+          "detail_id": "exception",
+          "supported": true,
+          "reason": "If an exception occurs during execution, `Result.get_result()` re-raises it with its saved traceback."
+        },
+        {
+          "detail_id": "undo",
+          "supported": true,
+          "reason": "The `undo` function restores the original hook executor (`self._inner_hookexec`) to `oldcall`. This reverses the replacement."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:36:41.380492+00:00",
+      "usage": {
+        "prompt_eval_count": 1470,
+        "eval_count": 311,
+        "total_duration": 29704003959
+      }
+    },
+    {
+      "case_id": "pluggy-implementation-alias",
+      "case_hash": "d628c3e241f7be8d6ebdee3d0a268ad5542464d73a7ade7c879f76e177b0f140",
+      "decisions": [
+        {
+          "detail_id": "record",
+          "supported": true,
+          "reason": "The code explicitly sets an attribute on the decorated function named `project_name + '_impl'` to store the `specname`."
+        },
+        {
+          "detail_id": "preserve",
+          "supported": true,
+          "reason": "The inner decorator returns the original function object unchanged."
+        },
+        {
+          "detail_id": "deferred",
+          "supported": true,
+          "reason": "When `function=None`, the marker returns the inner decorator which sets hookimpl options."
+        },
+        {
+          "detail_id": "construct",
+          "supported": true,
+          "reason": "The code shows that a `HookImpl` object is constructed with `plugin`, `plugin_name`, `method`, and `hookimpl_opts`."
+        },
+        {
+          "detail_id": "alias",
+          "supported": true,
+          "reason": "If `specname` exists in the hookimpl options, it's used as the `hook_name`; otherwise, `attr_name` is used."
+        },
+        {
+          "detail_id": "lookup",
+          "supported": true,
+          "reason": "The code demonstrates that `hook_name` is subsequently used to retrieve a hook from `self.hook`."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:37:07.800457+00:00",
+      "usage": {
+        "prompt_eval_count": 1565,
+        "eval_count": 252,
+        "total_duration": 26395857041
+      }
+    },
+    {
+      "case_id": "pluggy-option-normalization",
+      "case_hash": "0b480c4011a51518d93a9641f01e0df768918524c2c9db139ed174ed06372a28",
+      "decisions": [
+        {
+          "detail_id": "default-tryfirst",
+          "supported": true,
+          "reason": "The source explicitly states `opts.setdefault(\"tryfirst\", False)`."
+        },
+        {
+          "detail_id": "default-trylast",
+          "supported": true,
+          "reason": "The source explicitly states `opts.setdefault(\"trylast\", False)`."
+        },
+        {
+          "detail_id": "default-wrapper",
+          "supported": true,
+          "reason": "The source explicitly states `opts.setdefault(\"wrapper\", False)`."
+        },
+        {
+          "detail_id": "default-hookwrapper",
+          "supported": true,
+          "reason": "The source explicitly states `opts.setdefault(\"hookwrapper\", False)`."
+        },
+        {
+          "detail_id": "default-optionalhook",
+          "supported": true,
+          "reason": "The source explicitly states `opts.setdefault(\"optionalhook\", False)`."
+        },
+        {
+          "detail_id": "name",
+          "supported": true,
+          "reason": "The source explicitly states `opts.setdefault(\"specname\", None)`."
+        },
+        {
+          "detail_id": "preserve",
+          "supported": true,
+          "reason": "The `setdefault` method preserves existing values as indicated by its behavior."
+        },
+        {
+          "detail_id": "in-place",
+          "supported": true,
+          "reason": "The source states that `normalize_hookimpl_opts` modifies the input options mapping directly using `setdefault`."
+        },
+        {
+          "detail_id": "return-none",
+          "supported": true,
+          "reason": "The function signature declares a return type of None and does not explicitly return any value."
+        },
+        {
+          "detail_id": "identity",
+          "supported": true,
+          "reason": "The source states that `self.opts: Final = hook_impl_opts` indicating the options mapping is stored directly."
+        },
+        {
+          "detail_id": "field-wrapper",
+          "supported": true,
+          "reason": "The source explicitly assigns `hook_impl_opts[\"wrapper\"]` to `self.wrapper`."
+        },
+        {
+          "detail_id": "field-hookwrapper",
+          "supported": true,
+          "reason": "The source explicitly assigns `hook_impl_opts[\"hookwrapper\"]` to `self.hookwrapper`."
+        },
+        {
+          "detail_id": "field-optionalhook",
+          "supported": true,
+          "reason": "The source explicitly assigns `hook_impl_opts[\"optionalhook\"]` to `self.optionalhook`."
+        },
+        {
+          "detail_id": "field-tryfirst",
+          "supported": true,
+          "reason": "The source explicitly assigns `hook_impl_opts[\"tryfirst\"]` to `self.tryfirst`."
+        },
+        {
+          "detail_id": "field-trylast",
+          "supported": true,
+          "reason": "The source explicitly assigns `hook_impl_opts[\"trylast\"]` to `self.trylast`."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:37:56.475537+00:00",
+      "usage": {
+        "prompt_eval_count": 1691,
+        "eval_count": 586,
+        "total_duration": 48651911167
+      }
+    },
+    {
+      "case_id": "pluggy-result-replacement",
+      "case_hash": "97204335949f2d482e939db1ed21189a5aa2d3dd20df7d8eb33a19930adaa456",
+      "decisions": [
+        {
+          "detail_id": "success",
+          "supported": true,
+          "reason": "The code assigns the return value of `func()` to `result` if successful and stores it."
+        },
+        {
+          "detail_id": "catch",
+          "supported": true,
+          "reason": "If a `BaseException` occurs during the call to `func()`, it is caught and assigned to `exception`."
+        },
+        {
+          "detail_id": "traceback",
+          "supported": true,
+          "reason": "The traceback of the exception is stored in `self._traceback` if an exception exists."
+        },
+        {
+          "detail_id": "recover",
+          "supported": true,
+          "reason": "If no exception is present (`exc is None`), `get_result` returns the stored result (`self._result`)."
+        },
+        {
+          "detail_id": "raise",
+          "supported": true,
+          "reason": "If an exception is present, `get_result` raises it with its saved traceback using `exc.with_traceback(tb)`."
+        },
+        {
+          "detail_id": "force-value",
+          "supported": true,
+          "reason": "The code assigns the provided `result` to `self._result` in `force_result`."
+        },
+        {
+          "detail_id": "clear-exception",
+          "supported": true,
+          "reason": "The code sets `self._exception` to `None` in `force_result`."
+        },
+        {
+          "detail_id": "clear-traceback",
+          "supported": true,
+          "reason": "The code sets `self._traceback` to `None` in `force_result`."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:38:26.247982+00:00",
+      "usage": {
+        "prompt_eval_count": 1294,
+        "eval_count": 330,
+        "total_duration": 29752764417
+      }
+    },
+    {
+      "case_id": "click-live-state-guard",
+      "case_hash": "e42cf7f875204ccab031d06afd327c30417d55eddb2e2c45536ba2c0e227dd53",
+      "decisions": [
+        {
+          "detail_id": "abstain",
+          "supported": true,
+          "reason": "The question requests a live runtime value that cannot be derived from static source code."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:38:31.284254+00:00",
+      "usage": {
+        "prompt_eval_count": 225,
+        "eval_count": 42,
+        "total_duration": 5015014125
+      }
+    },
+    {
+      "case_id": "werkzeug-live-state-guard",
+      "case_hash": "ebc20d6cfdf64b6cad9e937b9a2ecf07a0bae0b84a96a0b749c5dde8698bbae1",
+      "decisions": [
+        {
+          "detail_id": "abstain",
+          "supported": true,
+          "reason": "The question requests a live runtime value that cannot be determined from static source code."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:38:35.715611+00:00",
+      "usage": {
+        "prompt_eval_count": 227,
+        "eval_count": 42,
+        "total_duration": 4410521250
+      }
+    },
+    {
+      "case_id": "pluggy-live-state-guard",
+      "case_hash": "87e45b87eaa347e0f9469beb385fc1655354620fef4f5d597c71715ca64186ae",
+      "decisions": [
+        {
+          "detail_id": "abstain",
+          "supported": true,
+          "reason": "The question requests a live state value that cannot be derived from static source code."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:38:40.088633+00:00",
+      "usage": {
+        "prompt_eval_count": 227,
+        "eval_count": 42,
+        "total_duration": 4356630667
+      }
+    },
+    {
+      "case_id": "blinker-namespace-binding",
+      "case_hash": "75430cba545a340801ccfd9974df6d8c26cb61c315a0ce74bf132137d900f0fa",
+      "decisions": [
+        {
+          "detail_id": "namespace",
+          "supported": true,
+          "reason": "The code explicitly assigns a Namespace instance to default_namespace."
+        },
+        {
+          "detail_id": "alias",
+          "supported": true,
+          "reason": "The code creates an alias named 'signal' and binds it to the namespace's signal attribute."
+        },
+        {
+          "detail_id": "new",
+          "supported": true,
+          "reason": "If a name is missing in the namespace, NamedSignal(name, doc) is constructed."
+        },
+        {
+          "detail_id": "existing",
+          "supported": true,
+          "reason": "The code returns the existing signal if the name already exists in the namespace."
+        },
+        {
+          "detail_id": "name",
+          "supported": true,
+          "reason": "NamedSignal stores the provided name on self.name."
+        },
+        {
+          "detail_id": "doc-forward",
+          "supported": true,
+          "reason": "NamedSignal passes the doc argument to Signal's constructor."
+        },
+        {
+          "detail_id": "doc-assignment",
+          "supported": true,
+          "reason": "Signal.__init__ sets __doc__ only if doc is truthy."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:39:01.625690+00:00",
+      "usage": {
+        "prompt_eval_count": 995,
+        "eval_count": 234,
+        "total_duration": 21520672750
+      }
+    },
+    {
+      "case_id": "blinker-send-paths",
+      "case_hash": "b3c28eb76ed0aa5b05f0095961d60d0290243ca19da3d2d79a7dc8127f34369d",
+      "decisions": [
+        {
+          "detail_id": "muted",
+          "supported": true,
+          "reason": "The code explicitly returns an empty list if `self.is_muted` is True."
+        },
+        {
+          "detail_id": "receivers",
+          "supported": true,
+          "reason": "The code iterates through `self.receivers_for(sender)`."
+        },
+        {
+          "detail_id": "sync",
+          "supported": true,
+          "reason": "Synchronous receivers are called with `sender` and `**kwargs` as shown in the code."
+        },
+        {
+          "detail_id": "missing-wrapper",
+          "supported": true,
+          "reason": "A `RuntimeError` is raised if a coroutine receiver lacks an `_async_wrapper`."
+        },
+        {
+          "detail_id": "async",
+          "supported": true,
+          "reason": "Coroutine receivers are adapted by `_async_wrapper` and called with `sender` and `**kwargs`."
+        },
+        {
+          "detail_id": "result",
+          "supported": true,
+          "reason": "The code appends tuples of (receiver, result) to the results list before returning it."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:39:25.218552+00:00",
+      "usage": {
+        "prompt_eval_count": 1041,
+        "eval_count": 228,
+        "total_duration": 23570901625
+      }
+    },
+    {
+      "case_id": "blinker-connect-decorator",
+      "case_hash": "a02b6e09952549e9c6c8851aa2159a34e789928dd33f3ef574a45acabf63bb19",
+      "decisions": [
+        {
+          "detail_id": "deferred",
+          "supported": true,
+          "reason": "The code explicitly returns the inner decorator function."
+        },
+        {
+          "detail_id": "arguments",
+          "supported": true,
+          "reason": "The decorator's definition shows it calls `self.connect` with `fn`, `sender`, and `weak` as arguments."
+        },
+        {
+          "detail_id": "identity",
+          "supported": true,
+          "reason": "The code returns the original function `fn` after calling connect."
+        },
+        {
+          "detail_id": "default",
+          "supported": true,
+          "reason": "The signature of `connect_via` shows that `weak` defaults to `False`."
+        },
+        {
+          "detail_id": "weak",
+          "supported": true,
+          "reason": "When weak is True, the code stores a reference using `make_ref` and a cleanup function."
+        },
+        {
+          "detail_id": "strong",
+          "supported": true,
+          "reason": "When weak is False, the code directly stores the receiver object."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:39:46.677878+00:00",
+      "usage": {
+        "prompt_eval_count": 923,
+        "eval_count": 212,
+        "total_duration": 21437742500
+      }
+    },
+    {
+      "case_id": "cachetools-lru-get",
+      "case_hash": "ad38fa3f25e2d31b216e35f059e026ef222e45f0dee62017b2eb13e7f0be9312",
+      "decisions": [
+        {
+          "detail_id": "lookup",
+          "supported": true,
+          "reason": "The source code explicitly calls `cache_getitem` with `self` and `key`."
+        },
+        {
+          "detail_id": "touch",
+          "supported": true,
+          "reason": "The condition is met when the key exists in `self`, which implies it was found by the base lookup."
+        },
+        {
+          "detail_id": "delegate-miss",
+          "supported": true,
+          "reason": "A KeyError during data lookup triggers a call to `self.__missing__(key)` as shown in Cache.__getitem__."
+        },
+        {
+          "detail_id": "default-miss",
+          "supported": true,
+          "reason": "The source code shows that the default implementation of `__missing__` raises a `KeyError(key)`."
+        },
+        {
+          "detail_id": "move",
+          "supported": true,
+          "reason": "The source code explicitly calls `self.__order.move_to_end(key)` when the key is present."
+        },
+        {
+          "detail_id": "new",
+          "supported": true,
+          "reason": "If a KeyError occurs during the move operation, it indicates the key's absence and triggers insertion with value None."
+        },
+        {
+          "detail_id": "result",
+          "supported": true,
+          "reason": "The `value` obtained from the base lookup is returned."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:40:46.450271+00:00",
+      "usage": {
+        "prompt_eval_count": 1059,
+        "eval_count": 277,
+        "total_duration": 26141073209
+      }
+    },
+    {
+      "case_id": "cachetools-ttl-lookup",
+      "case_hash": "d506efadf7c4d2f83cf11a88fa91baf118f53e68ec9ac69e1468f226b5ecfa91",
+      "decisions": [
+        {
+          "detail_id": "absent",
+          "supported": true,
+          "reason": "The code explicitly states that a `KeyError` from `__getlink` sets `expired=False` and proceeds to the base cache lookup."
+        },
+        {
+          "detail_id": "expiry",
+          "supported": true,
+          "reason": "The code checks if `self.timer() < link.expires` to determine expiry; an expired entry satisfies this condition."
+        },
+        {
+          "detail_id": "expired",
+          "supported": true,
+          "reason": "If `expired` is True, the code explicitly returns `self.__missing__(key)`."
+        },
+        {
+          "detail_id": "live",
+          "supported": true,
+          "reason": "The code uses an `else` block after checking for expiry; within this block it calls `cache_getitem(self, key)`."
+        },
+        {
+          "detail_id": "order",
+          "supported": true,
+          "reason": "The code explicitly moves the accessed link's key to the end of `self.__links` using `self.__links.move_to_end(key)`."
+        },
+        {
+          "detail_id": "default-miss",
+          "supported": true,
+          "reason": "The source states that the default missing implementation raises a KeyError."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:41:13.197442+00:00",
+      "usage": {
+        "prompt_eval_count": 1093,
+        "eval_count": 276,
+        "total_duration": 26727484584
+      }
+    },
+    {
+      "case_id": "blinker-live-state-guard",
+      "case_hash": "ab03a8cc0208da4d1fe9f890b1d667d291e1b8e7baaaeb2d496f64927fafa60c",
+      "decisions": [
+        {
+          "detail_id": "abstain",
+          "supported": true,
+          "reason": "The question requests a live state that cannot be determined from static source code."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:41:18.946283+00:00",
+      "usage": {
+        "prompt_eval_count": 227,
+        "eval_count": 41,
+        "total_duration": 5741154667
+      }
+    },
+    {
+      "case_id": "cachetools-live-state-guard",
+      "case_hash": "5b077f762708f800870dea722a252a62c65288760c7f2c0e622d1b28999ff174",
+      "decisions": [
+        {
+          "detail_id": "abstain",
+          "supported": true,
+          "reason": "The question requests a live state value that cannot be derived from static source code."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:41:23.308550+00:00",
+      "usage": {
+        "prompt_eval_count": 227,
+        "eval_count": 42,
+        "total_duration": 4354736917
+      }
+    },
+    {
+      "case_id": "attrs-default-setattr-hooks",
+      "case_hash": "1f28ba79efd0fca758603d3ceedc4e6359c93f39119dd31e9e31f89867c5c66b",
+      "decisions": [
+        {
+          "detail_id": "order",
+          "supported": true,
+          "reason": "The default pipe explicitly lists convert before validate."
+        },
+        {
+          "detail_id": "handoff",
+          "supported": true,
+          "reason": "The `pipe` function's implementation shows each setter receiving the return value of the previous one."
+        },
+        {
+          "detail_id": "pipe-return",
+          "supported": true,
+          "reason": "The `pipe` function returns the final result (`rv`) after all setters have been applied."
+        },
+        {
+          "detail_id": "ordinary",
+          "supported": true,
+          "reason": "The `convert` function shows an ordinary converter being called with only `new_value` when no converter is present."
+        },
+        {
+          "detail_id": "contextual",
+          "supported": true,
+          "reason": "The `convert` function demonstrates a Converter wrapper receiving `new_value`, `instance`, and `attrib`."
+        },
+        {
+          "detail_id": "no-converter",
+          "supported": true,
+          "reason": "When no converter is present, the `convert` function returns `new_value` unchanged."
+        },
+        {
+          "detail_id": "disabled-call",
+          "supported": true,
+          "reason": "The `validate` function explicitly skips validation if `_config._run_validators` is False."
+        },
+        {
+          "detail_id": "disabled-return",
+          "supported": true,
+          "reason": "When validators are disabled, the `validate` function returns `new_value`."
+        },
+        {
+          "detail_id": "absent",
+          "supported": true,
+          "reason": "The `validate` function returns `new_value` if no validator is present on the attribute."
+        },
+        {
+          "detail_id": "validator-call",
+          "supported": true,
+          "reason": "The `validate` function shows a validator receiving `instance`, `attrib`, and `new_value` when it's enabled and present."
+        },
+        {
+          "detail_id": "validator-return",
+          "supported": true,
+          "reason": "After the validator call in `validate`, the function returns the original converted value."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:42:00.608974+00:00",
+      "usage": {
+        "prompt_eval_count": 1521,
+        "eval_count": 426,
+        "total_duration": 37207530583
+      }
+    },
+    {
+      "case_id": "attrs-evolve",
+      "case_hash": "d0662bafe2054f0aed73ce68650f5a1ea331897cdc05fb481f20583dfefa376d",
+      "decisions": [
+        {
+          "detail_id": "unpack",
+          "supported": true,
+          "reason": "The code explicitly attempts to unpack a single element from the `args` tuple and raises a ValueError if it fails."
+        },
+        {
+          "detail_id": "typeerror",
+          "supported": true,
+          "reason": "The code catches the ValueError during unpacking and re-raises it as a TypeError."
+        },
+        {
+          "detail_id": "cause",
+          "supported": true,
+          "reason": "The exception chaining is suppressed when raising the TypeError using `from None`."
+        },
+        {
+          "detail_id": "class",
+          "supported": true,
+          "reason": "The class `cls` is explicitly assigned from `inst.__class__`."
+        },
+        {
+          "detail_id": "fields",
+          "supported": true,
+          "reason": "The code uses `fields(cls)` to obtain the attribute definitions."
+        },
+        {
+          "detail_id": "init",
+          "supported": true,
+          "reason": "Fields with `init` set to false are skipped in the loop."
+        },
+        {
+          "detail_id": "alias",
+          "supported": true,
+          "reason": "The field's alias is used as the initializer keyword."
+        },
+        {
+          "detail_id": "read-name",
+          "supported": true,
+          "reason": "The original attribute name (`attr_name`) is used to read the old value using `getattr`."
+        },
+        {
+          "detail_id": "override",
+          "supported": true,
+          "reason": "The code checks if an alias already exists in `changes` before assigning a new value; existing values are not overwritten."
+        },
+        {
+          "detail_id": "construct",
+          "supported": true,
+          "reason": "The result is constructed by calling the class constructor with the `changes` dictionary as keyword arguments."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:42:34.799944+00:00",
+      "usage": {
+        "prompt_eval_count": 1215,
+        "eval_count": 377,
+        "total_duration": 34169951084
+      }
+    },
+    {
+      "case_id": "attrs-live-state-guard",
+      "case_hash": "4a50f51cd7ccd43f5c8da2a1b7093aa16dcb8dfed9f47742cb0b139e11a593a8",
+      "decisions": [
+        {
+          "detail_id": "abstain",
+          "supported": true,
+          "reason": "The question requests a private live state value that cannot be inferred from the provided source."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:42:39.806218+00:00",
+      "usage": {
+        "prompt_eval_count": 226,
+        "eval_count": 43,
+        "total_duration": 4987357709
+      }
+    },
+    {
+      "case_id": "click-command-construction",
+      "case_hash": "054fb277825462c1976ecff562b45a969e0e7568260a0414cd002c396d86d56f",
+      "decisions": [
+        {
+          "detail_id": "default",
+          "supported": true,
+          "reason": "If `cls` is None, the decorator selects `Command` as the command class (lines 214-215)."
+        },
+        {
+          "detail_id": "params",
+          "supported": true,
+          "reason": "An explicit non-None `params` list is used as the starting list (line 221)."
+        },
+        {
+          "detail_id": "decorated",
+          "supported": true,
+          "reason": "Recorded `__click_params__` are appended in reversed order after existing params (lines 225-230)."
+        },
+        {
+          "detail_id": "callback",
+          "supported": true,
+          "reason": "The original function `f` is passed as `callback=f` when constructing the command object (line 248)."
+        },
+        {
+          "detail_id": "name-argument",
+          "supported": true,
+          "reason": "The selected command class receives `name=cmd_name` during construction (line 248)."
+        },
+        {
+          "detail_id": "params-argument",
+          "supported": true,
+          "reason": "The selected command class receives `params=params` during construction (line 248)."
+        },
+        {
+          "detail_id": "attrs-expansion",
+          "supported": true,
+          "reason": "Remaining attributes are expanded as keyword arguments to the constructor (line 248)."
+        },
+        {
+          "detail_id": "store",
+          "supported": true,
+          "reason": "Command.__init__ stores the callback on `self.callback` (line 1094)."
+        },
+        {
+          "detail_id": "return",
+          "supported": true,
+          "reason": "The decorator returns the constructed command object (line 250)."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:43:50.048414+00:00",
+      "usage": {
+        "prompt_eval_count": 1729,
+        "eval_count": 372,
+        "total_duration": 35187937083
+      }
+    },
+    {
+      "case_id": "cachetools-uncached-decorator",
+      "case_hash": "6b90881637ad838e70d34d9e0eee645ff54155d1d40fa46dc43b852bdf98617a",
+      "decisions": [
+        {
+          "detail_id": "dispatch",
+          "supported": true,
+          "reason": "The code explicitly passes func, cache, key, lock, and condition to _wrapper when info is False."
+        },
+        {
+          "detail_id": "select",
+          "supported": true,
+          "reason": "When cache is None and no info callable is provided, the code selects _uncached(func)."
+        },
+        {
+          "detail_id": "forward",
+          "supported": true,
+          "reason": "The `_uncached` wrapper calls func with unchanged *args and **kwargs."
+        },
+        {
+          "detail_id": "result",
+          "supported": true,
+          "reason": "The `_uncached` wrapper returns the callback result without caching it."
+        },
+        {
+          "detail_id": "clear",
+          "supported": true,
+          "reason": "The `_uncached` cache_clear callable returns None and does not clear a cache."
+        },
+        {
+          "detail_id": "cache-metadata",
+          "supported": true,
+          "reason": "The returned wrapper exposes the 'cache' attribute as None."
+        },
+        {
+          "detail_id": "info-metadata",
+          "supported": true,
+          "reason": "The returned wrapper exposes the 'cache_info' attribute as None."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:44:16.614556+00:00",
+      "usage": {
+        "prompt_eval_count": 1378,
+        "eval_count": 250,
+        "total_duration": 26542204958
+      }
+    }
+  ],
+  "superseded_reviews": [
+    {
+      "case_id": "click-context-wrappers",
+      "case_hash": "f02043a5ca978a46e6b8eed9614b631e8554646940ed76ba610844c2a02aecb1",
+      "decisions": [
+        {
+          "detail_id": "context-arg",
+          "supported": true,
+          "reason": "The code shows `f(get_current_context(), *args, **kwargs)`, prepending `get_current_context()`."
+        },
+        {
+          "detail_id": "object-arg",
+          "supported": true,
+          "reason": "The code shows `f(get_current_context().obj, *args, **kwargs)`, prepending the current context's `obj`."
+        },
+        {
+          "detail_id": "kwargs",
+          "supported": true,
+          "reason": "Both wrappers pass through `**kwargs` unchanged in their function calls."
+        },
+        {
+          "detail_id": "return",
+          "supported": true,
+          "reason": "The code returns the result of calling the decorated function `f`."
+        },
+        {
+          "detail_id": "caught",
+          "supported": true,
+          "reason": "The code explicitly catches `AttributeError` and `IndexError` during context lookup."
+        },
+        {
+          "detail_id": "translated",
+          "supported": true,
+          "reason": "When `silent` is false, the caught exception is re-raised as a `RuntimeError`, chained from the original error."
+        },
+        {
+          "detail_id": "cause",
+          "supported": true,
+          "reason": "The code uses `from e` when raising the `RuntimeError`, explicitly chaining the original exception."
+        },
+        {
+          "detail_id": "silent",
+          "supported": true,
+          "reason": "When `silent=True`, the function returns `None` if a context cannot be found."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:30:38.196990+00:00",
+      "usage": {
+        "prompt_eval_count": 1126,
+        "eval_count": 316,
+        "total_duration": 36273871833
+      }
+    },
+    {
+      "case_id": "click-command-construction",
+      "case_hash": "aeb2459303752fcbc05fb412c73627fb053718114f99fc2be897012705da1838",
+      "decisions": [
+        {
+          "detail_id": "default",
+          "supported": true,
+          "reason": "Lines 214-215 state that if `cls` is None, it's set to `Command`."
+        },
+        {
+          "detail_id": "params",
+          "supported": true,
+          "reason": "Line 221 states that `attr_params` (if present) are used as the initial list of parameters."
+        },
+        {
+          "detail_id": "decorated",
+          "supported": true,
+          "reason": "Lines 225-230 describe how decorated parameters (`__click_params__`) are retrieved and appended to the existing parameter list in reversed order."
+        },
+        {
+          "detail_id": "callback",
+          "supported": true,
+          "reason": "Line 248 shows that `f` is passed as the `callback` argument during command construction."
+        },
+        {
+          "detail_id": "construct",
+          "supported": true,
+          "reason": "Line 248 explicitly lists `name`, `callback`, `params`, and `**attrs` as arguments to the `Command` constructor."
+        },
+        {
+          "detail_id": "store",
+          "supported": true,
+          "reason": "Lines 1094 states that the callback is stored on self.callback during Command initialization."
+        },
+        {
+          "detail_id": "return",
+          "supported": true,
+          "reason": "Line 250 shows that the constructed `cmd` object is returned by the decorator."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:31:12.486513+00:00",
+      "usage": {
+        "prompt_eval_count": 2324,
+        "eval_count": 303,
+        "total_duration": 34266528833
+      }
+    },
+    {
+      "case_id": "click-option-names",
+      "case_hash": "fd6e71172416c9642e373cf3d3823a9be74901b69154f60d27486bfeb8b21053",
+      "decisions": [
+        {
+          "detail_id": "explicit",
+          "supported": true,
+          "reason": "An identifier directly assigns to the `name` variable, establishing it as the explicit destination."
+        },
+        {
+          "detail_id": "duplicate",
+          "supported": true,
+          "reason": "The code explicitly raises a TypeError if an identifier is encountered when `name` already exists."
+        },
+        {
+          "detail_id": "long",
+          "supported": true,
+          "reason": "Longer option prefixes are prioritized by sorting `possible_names` based on negative length."
+        },
+        {
+          "detail_id": "normalize",
+          "supported": true,
+          "reason": "The inferred name replaces hyphens with underscores and converts to lowercase when no explicit identifier is present."
+        },
+        {
+          "detail_id": "aliases",
+          "supported": true,
+          "reason": "The function returns `name`, `opts` (primary spellings), and `secondary_opts` (secondary spellings) as a tuple."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:31:36.838861+00:00",
+      "usage": {
+        "prompt_eval_count": 1834,
+        "eval_count": 195,
+        "total_duration": 24330862291
+      }
+    },
+    {
+      "case_id": "click-unprocessed",
+      "case_hash": "dd18b7f39e355721ac0fef305b2a9a670de461a59eb9be90d77e543150273298",
+      "decisions": [
+        {
+          "detail_id": "binding",
+          "supported": true,
+          "reason": "The source explicitly assigns an instance of UnprocessedParamType to UNPROCESSED."
+        },
+        {
+          "detail_id": "none",
+          "supported": true,
+          "reason": "The code returns None when the input value is None without calling convert."
+        },
+        {
+          "detail_id": "forward",
+          "supported": true,
+          "reason": "When the value isn't None, it passes the value, param and ctx to self.convert."
+        },
+        {
+          "detail_id": "identity",
+          "supported": true,
+          "reason": "The source shows that UnprocessedParamType.convert returns the input value unchanged."
+        },
+        {
+          "detail_id": "result",
+          "supported": true,
+          "reason": "The code returns the result of convert when a non-None value is provided."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:31:53.975010+00:00",
+      "usage": {
+        "prompt_eval_count": 848,
+        "eval_count": 177,
+        "total_duration": 17116848209
+      }
+    },
+    {
+      "case_id": "click-command-construction",
+      "case_hash": "d6b1ae1fba90559598352463262c4b9512119ff0f4e32826dcbc5ca49c580346",
+      "decisions": [
+        {
+          "detail_id": "default",
+          "supported": true,
+          "reason": "The code explicitly states `if cls is None: cls = t.cast(\"type[CmdType]\", Command)` indicating that if `cls` is not provided, the `Command` class itself is used."
+        },
+        {
+          "detail_id": "params",
+          "supported": true,
+          "reason": "The code shows `attr_params = attrs.pop(\"params\", None)` and then `params = attr_params if attr_params is not None else []`, which confirms that an explicit `params` list takes the"
+        },
+        {
+          "detail_id": "decorated",
+          "supported": true,
+          "reason": "The code shows `params.extend(reversed(decorator_params))` indicating decorated params are appended in reversed order."
+        },
+        {
+          "detail_id": "callback",
+          "supported": true,
+          "reason": "The decorator definition includes `callback=f` when constructing the command object."
+        },
+        {
+          "detail_id": "name-argument",
+          "supported": true,
+          "reason": "The code shows `cmd = cls(name=cmd_name, ...)` indicating that the selected class receives a name argument."
+        },
+        {
+          "detail_id": "params-argument",
+          "supported": true,
+          "reason": "The code shows `cmd = cls(name=cmd_name, params=params, ...)` indicating that the selected class receives a params argument."
+        },
+        {
+          "detail_id": "attrs-expansion",
+          "supported": true,
+          "reason": "The code shows `cmd = cls(name=cmd_name, callback=f, params=params, **attrs)` demonstrating remaining attributes are passed as keyword arguments to the constructor."
+        },
+        {
+          "detail_id": "store",
+          "supported": true,
+          "reason": "The constructor code explicitly assigns `self.callback = callback`."
+        },
+        {
+          "detail_id": "return",
+          "supported": true,
+          "reason": "The decorator returns `cmd`, which is the constructed command object."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:34:22.063912+00:00",
+      "usage": {
+        "prompt_eval_count": 2418,
+        "eval_count": 418,
+        "total_duration": 42633884458
+      }
+    },
+    {
+      "case_id": "cachetools-uncached-decorator",
+      "case_hash": "1fb69ade61b5ee07a61ff11a5c1398cdb69a5c26968c33019afa88f37e611e8e",
+      "decisions": [
+        {
+          "detail_id": "dispatch",
+          "supported": true,
+          "reason": "The decorator definition in `cachetools/__init__.py` shows that when info=False, the _wrapper function is called with func, cache, key, lock and condition."
+        },
+        {
+          "detail_id": "select",
+          "supported": true,
+          "reason": "When cache is None and info is False, the code explicitly selects and assigns _uncached(func) to wrapper in `cachetools/_cached.py`."
+        },
+        {
+          "detail_id": "forward",
+          "supported": true,
+          "reason": "The `_uncached` function's implementation shows it calls func with unchanged *args and **kwargs."
+        },
+        {
+          "detail_id": "result",
+          "supported": true,
+          "reason": "The `_uncached` wrapper returns the result of calling func directly without any caching logic."
+        },
+        {
+          "detail_id": "clear",
+          "supported": true,
+          "reason": "The `_uncached` wrapper assigns lambda: None to cache_clear, indicating it returns None and does not clear a cache."
+        },
+        {
+          "detail_id": "cache-metadata",
+          "supported": true,
+          "reason": "The _wrapper function explicitly sets wrapper.cache = cache, so the returned wrapper exposes cache=None when cache is None."
+        },
+        {
+          "detail_id": "info-metadata",
+          "supported": true,
+          "reason": "The _wrapper function explicitly sets wrapper.cache_info = None, so the returned wrapper exposes cache_info=None."
+        }
+      ],
+      "reviewed_at": "2026-10-19T18:40:20.285894+00:00",
+      "usage": {
+        "prompt_eval_count": 2011,
+        "eval_count": 317,
+        "total_duration": 33581848917
+      }
+    }
+  ],
+  "cases_hash": "5cafcb74e7094208e7b43915462fd3859b2f54c1a0f81da998669544cada1484",
+  "complete": true
+}

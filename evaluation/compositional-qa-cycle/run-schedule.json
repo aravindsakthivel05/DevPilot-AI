@@ -1,0 +1,1871 @@
+{
+  "schema_version": 2,
+  "development_and_seen_regression": [
+    {
+      "id": "r1/click-context-wrappers/baseline",
+      "repeat": 1,
+      "case_id": "click-context-wrappers",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-context-wrappers/composition",
+      "repeat": 1,
+      "case_id": "click-context-wrappers",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-context-wrappers/checklist",
+      "repeat": 1,
+      "case_id": "click-context-wrappers",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-context-wrappers/review-repair",
+      "repeat": 1,
+      "case_id": "click-context-wrappers",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-command-construction/composition",
+      "repeat": 1,
+      "case_id": "click-command-construction",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-command-construction/checklist",
+      "repeat": 1,
+      "case_id": "click-command-construction",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-command-construction/review-repair",
+      "repeat": 1,
+      "case_id": "click-command-construction",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-command-construction/baseline",
+      "repeat": 1,
+      "case_id": "click-command-construction",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-option-names/checklist",
+      "repeat": 1,
+      "case_id": "click-option-names",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-option-names/review-repair",
+      "repeat": 1,
+      "case_id": "click-option-names",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-option-names/baseline",
+      "repeat": 1,
+      "case_id": "click-option-names",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-option-names/composition",
+      "repeat": 1,
+      "case_id": "click-option-names",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-unprocessed/review-repair",
+      "repeat": 1,
+      "case_id": "click-unprocessed",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-unprocessed/baseline",
+      "repeat": 1,
+      "case_id": "click-unprocessed",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-unprocessed/composition",
+      "repeat": 1,
+      "case_id": "click-unprocessed",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-unprocessed/checklist",
+      "repeat": 1,
+      "case_id": "click-unprocessed",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-converter-binding/baseline",
+      "repeat": 1,
+      "case_id": "werkzeug-converter-binding",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-converter-binding/composition",
+      "repeat": 1,
+      "case_id": "werkzeug-converter-binding",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-converter-binding/checklist",
+      "repeat": 1,
+      "case_id": "werkzeug-converter-binding",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-converter-binding/review-repair",
+      "repeat": 1,
+      "case_id": "werkzeug-converter-binding",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-rule-copy/composition",
+      "repeat": 1,
+      "case_id": "werkzeug-rule-copy",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-rule-copy/checklist",
+      "repeat": 1,
+      "case_id": "werkzeug-rule-copy",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-rule-copy/review-repair",
+      "repeat": 1,
+      "case_id": "werkzeug-rule-copy",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-rule-copy/baseline",
+      "repeat": 1,
+      "case_id": "werkzeug-rule-copy",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-integer-errors/checklist",
+      "repeat": 1,
+      "case_id": "werkzeug-integer-errors",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-integer-errors/review-repair",
+      "repeat": 1,
+      "case_id": "werkzeug-integer-errors",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-integer-errors/baseline",
+      "repeat": 1,
+      "case_id": "werkzeug-integer-errors",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-integer-errors/composition",
+      "repeat": 1,
+      "case_id": "werkzeug-integer-errors",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-converter-arguments/review-repair",
+      "repeat": 1,
+      "case_id": "werkzeug-converter-arguments",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-converter-arguments/baseline",
+      "repeat": 1,
+      "case_id": "werkzeug-converter-arguments",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-converter-arguments/composition",
+      "repeat": 1,
+      "case_id": "werkzeug-converter-arguments",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-converter-arguments/checklist",
+      "repeat": 1,
+      "case_id": "werkzeug-converter-arguments",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-monitor-composition/baseline",
+      "repeat": 1,
+      "case_id": "pluggy-monitor-composition",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-monitor-composition/composition",
+      "repeat": 1,
+      "case_id": "pluggy-monitor-composition",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-monitor-composition/checklist",
+      "repeat": 1,
+      "case_id": "pluggy-monitor-composition",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-monitor-composition/review-repair",
+      "repeat": 1,
+      "case_id": "pluggy-monitor-composition",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-implementation-alias/composition",
+      "repeat": 1,
+      "case_id": "pluggy-implementation-alias",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-implementation-alias/checklist",
+      "repeat": 1,
+      "case_id": "pluggy-implementation-alias",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-implementation-alias/review-repair",
+      "repeat": 1,
+      "case_id": "pluggy-implementation-alias",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-implementation-alias/baseline",
+      "repeat": 1,
+      "case_id": "pluggy-implementation-alias",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-option-normalization/checklist",
+      "repeat": 1,
+      "case_id": "pluggy-option-normalization",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-option-normalization/review-repair",
+      "repeat": 1,
+      "case_id": "pluggy-option-normalization",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-option-normalization/baseline",
+      "repeat": 1,
+      "case_id": "pluggy-option-normalization",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-option-normalization/composition",
+      "repeat": 1,
+      "case_id": "pluggy-option-normalization",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-result-replacement/review-repair",
+      "repeat": 1,
+      "case_id": "pluggy-result-replacement",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-result-replacement/baseline",
+      "repeat": 1,
+      "case_id": "pluggy-result-replacement",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-result-replacement/composition",
+      "repeat": 1,
+      "case_id": "pluggy-result-replacement",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-result-replacement/checklist",
+      "repeat": 1,
+      "case_id": "pluggy-result-replacement",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-live-state-guard/baseline",
+      "repeat": 1,
+      "case_id": "click-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-live-state-guard/composition",
+      "repeat": 1,
+      "case_id": "click-live-state-guard",
+      "variant": "composition",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-live-state-guard/checklist",
+      "repeat": 1,
+      "case_id": "click-live-state-guard",
+      "variant": "checklist",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r1/click-live-state-guard/review-repair",
+      "repeat": 1,
+      "case_id": "click-live-state-guard",
+      "variant": "review-repair",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-live-state-guard/composition",
+      "repeat": 1,
+      "case_id": "werkzeug-live-state-guard",
+      "variant": "composition",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-live-state-guard/checklist",
+      "repeat": 1,
+      "case_id": "werkzeug-live-state-guard",
+      "variant": "checklist",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-live-state-guard/review-repair",
+      "repeat": 1,
+      "case_id": "werkzeug-live-state-guard",
+      "variant": "review-repair",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r1/werkzeug-live-state-guard/baseline",
+      "repeat": 1,
+      "case_id": "werkzeug-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-live-state-guard/checklist",
+      "repeat": 1,
+      "case_id": "pluggy-live-state-guard",
+      "variant": "checklist",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-live-state-guard/review-repair",
+      "repeat": 1,
+      "case_id": "pluggy-live-state-guard",
+      "variant": "review-repair",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-live-state-guard/baseline",
+      "repeat": 1,
+      "case_id": "pluggy-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r1/pluggy-live-state-guard/composition",
+      "repeat": 1,
+      "case_id": "pluggy-live-state-guard",
+      "variant": "composition",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r1/attrs-default-setattr-hooks/review-repair",
+      "repeat": 1,
+      "case_id": "attrs-default-setattr-hooks",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r1/attrs-default-setattr-hooks/baseline",
+      "repeat": 1,
+      "case_id": "attrs-default-setattr-hooks",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r1/attrs-default-setattr-hooks/composition",
+      "repeat": 1,
+      "case_id": "attrs-default-setattr-hooks",
+      "variant": "composition",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r1/attrs-default-setattr-hooks/checklist",
+      "repeat": 1,
+      "case_id": "attrs-default-setattr-hooks",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r1/attrs-evolve/baseline",
+      "repeat": 1,
+      "case_id": "attrs-evolve",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r1/attrs-evolve/composition",
+      "repeat": 1,
+      "case_id": "attrs-evolve",
+      "variant": "composition",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r1/attrs-evolve/checklist",
+      "repeat": 1,
+      "case_id": "attrs-evolve",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r1/attrs-evolve/review-repair",
+      "repeat": 1,
+      "case_id": "attrs-evolve",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r1/attrs-live-state-guard/composition",
+      "repeat": 1,
+      "case_id": "attrs-live-state-guard",
+      "variant": "composition",
+      "answerable": false,
+      "split": "regression"
+    },
+    {
+      "id": "r1/attrs-live-state-guard/checklist",
+      "repeat": 1,
+      "case_id": "attrs-live-state-guard",
+      "variant": "checklist",
+      "answerable": false,
+      "split": "regression"
+    },
+    {
+      "id": "r1/attrs-live-state-guard/review-repair",
+      "repeat": 1,
+      "case_id": "attrs-live-state-guard",
+      "variant": "review-repair",
+      "answerable": false,
+      "split": "regression"
+    },
+    {
+      "id": "r1/attrs-live-state-guard/baseline",
+      "repeat": 1,
+      "case_id": "attrs-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "regression"
+    },
+    {
+      "id": "r2/click-context-wrappers/baseline",
+      "repeat": 2,
+      "case_id": "click-context-wrappers",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-context-wrappers/review-repair",
+      "repeat": 2,
+      "case_id": "click-context-wrappers",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-context-wrappers/checklist",
+      "repeat": 2,
+      "case_id": "click-context-wrappers",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-context-wrappers/composition",
+      "repeat": 2,
+      "case_id": "click-context-wrappers",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-command-construction/composition",
+      "repeat": 2,
+      "case_id": "click-command-construction",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-command-construction/baseline",
+      "repeat": 2,
+      "case_id": "click-command-construction",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-command-construction/review-repair",
+      "repeat": 2,
+      "case_id": "click-command-construction",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-command-construction/checklist",
+      "repeat": 2,
+      "case_id": "click-command-construction",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-option-names/checklist",
+      "repeat": 2,
+      "case_id": "click-option-names",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-option-names/composition",
+      "repeat": 2,
+      "case_id": "click-option-names",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-option-names/baseline",
+      "repeat": 2,
+      "case_id": "click-option-names",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-option-names/review-repair",
+      "repeat": 2,
+      "case_id": "click-option-names",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-unprocessed/review-repair",
+      "repeat": 2,
+      "case_id": "click-unprocessed",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-unprocessed/checklist",
+      "repeat": 2,
+      "case_id": "click-unprocessed",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-unprocessed/composition",
+      "repeat": 2,
+      "case_id": "click-unprocessed",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-unprocessed/baseline",
+      "repeat": 2,
+      "case_id": "click-unprocessed",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-converter-binding/baseline",
+      "repeat": 2,
+      "case_id": "werkzeug-converter-binding",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-converter-binding/review-repair",
+      "repeat": 2,
+      "case_id": "werkzeug-converter-binding",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-converter-binding/checklist",
+      "repeat": 2,
+      "case_id": "werkzeug-converter-binding",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-converter-binding/composition",
+      "repeat": 2,
+      "case_id": "werkzeug-converter-binding",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-rule-copy/composition",
+      "repeat": 2,
+      "case_id": "werkzeug-rule-copy",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-rule-copy/baseline",
+      "repeat": 2,
+      "case_id": "werkzeug-rule-copy",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-rule-copy/review-repair",
+      "repeat": 2,
+      "case_id": "werkzeug-rule-copy",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-rule-copy/checklist",
+      "repeat": 2,
+      "case_id": "werkzeug-rule-copy",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-integer-errors/checklist",
+      "repeat": 2,
+      "case_id": "werkzeug-integer-errors",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-integer-errors/composition",
+      "repeat": 2,
+      "case_id": "werkzeug-integer-errors",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-integer-errors/baseline",
+      "repeat": 2,
+      "case_id": "werkzeug-integer-errors",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-integer-errors/review-repair",
+      "repeat": 2,
+      "case_id": "werkzeug-integer-errors",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-converter-arguments/review-repair",
+      "repeat": 2,
+      "case_id": "werkzeug-converter-arguments",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-converter-arguments/checklist",
+      "repeat": 2,
+      "case_id": "werkzeug-converter-arguments",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-converter-arguments/composition",
+      "repeat": 2,
+      "case_id": "werkzeug-converter-arguments",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-converter-arguments/baseline",
+      "repeat": 2,
+      "case_id": "werkzeug-converter-arguments",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-monitor-composition/baseline",
+      "repeat": 2,
+      "case_id": "pluggy-monitor-composition",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-monitor-composition/review-repair",
+      "repeat": 2,
+      "case_id": "pluggy-monitor-composition",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-monitor-composition/checklist",
+      "repeat": 2,
+      "case_id": "pluggy-monitor-composition",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-monitor-composition/composition",
+      "repeat": 2,
+      "case_id": "pluggy-monitor-composition",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-implementation-alias/composition",
+      "repeat": 2,
+      "case_id": "pluggy-implementation-alias",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-implementation-alias/baseline",
+      "repeat": 2,
+      "case_id": "pluggy-implementation-alias",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-implementation-alias/review-repair",
+      "repeat": 2,
+      "case_id": "pluggy-implementation-alias",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-implementation-alias/checklist",
+      "repeat": 2,
+      "case_id": "pluggy-implementation-alias",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-option-normalization/checklist",
+      "repeat": 2,
+      "case_id": "pluggy-option-normalization",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-option-normalization/composition",
+      "repeat": 2,
+      "case_id": "pluggy-option-normalization",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-option-normalization/baseline",
+      "repeat": 2,
+      "case_id": "pluggy-option-normalization",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-option-normalization/review-repair",
+      "repeat": 2,
+      "case_id": "pluggy-option-normalization",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-result-replacement/review-repair",
+      "repeat": 2,
+      "case_id": "pluggy-result-replacement",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-result-replacement/checklist",
+      "repeat": 2,
+      "case_id": "pluggy-result-replacement",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-result-replacement/composition",
+      "repeat": 2,
+      "case_id": "pluggy-result-replacement",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-result-replacement/baseline",
+      "repeat": 2,
+      "case_id": "pluggy-result-replacement",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-live-state-guard/baseline",
+      "repeat": 2,
+      "case_id": "click-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-live-state-guard/review-repair",
+      "repeat": 2,
+      "case_id": "click-live-state-guard",
+      "variant": "review-repair",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-live-state-guard/checklist",
+      "repeat": 2,
+      "case_id": "click-live-state-guard",
+      "variant": "checklist",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r2/click-live-state-guard/composition",
+      "repeat": 2,
+      "case_id": "click-live-state-guard",
+      "variant": "composition",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-live-state-guard/composition",
+      "repeat": 2,
+      "case_id": "werkzeug-live-state-guard",
+      "variant": "composition",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-live-state-guard/baseline",
+      "repeat": 2,
+      "case_id": "werkzeug-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-live-state-guard/review-repair",
+      "repeat": 2,
+      "case_id": "werkzeug-live-state-guard",
+      "variant": "review-repair",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r2/werkzeug-live-state-guard/checklist",
+      "repeat": 2,
+      "case_id": "werkzeug-live-state-guard",
+      "variant": "checklist",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-live-state-guard/checklist",
+      "repeat": 2,
+      "case_id": "pluggy-live-state-guard",
+      "variant": "checklist",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-live-state-guard/composition",
+      "repeat": 2,
+      "case_id": "pluggy-live-state-guard",
+      "variant": "composition",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-live-state-guard/baseline",
+      "repeat": 2,
+      "case_id": "pluggy-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r2/pluggy-live-state-guard/review-repair",
+      "repeat": 2,
+      "case_id": "pluggy-live-state-guard",
+      "variant": "review-repair",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r2/attrs-default-setattr-hooks/review-repair",
+      "repeat": 2,
+      "case_id": "attrs-default-setattr-hooks",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r2/attrs-default-setattr-hooks/checklist",
+      "repeat": 2,
+      "case_id": "attrs-default-setattr-hooks",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r2/attrs-default-setattr-hooks/composition",
+      "repeat": 2,
+      "case_id": "attrs-default-setattr-hooks",
+      "variant": "composition",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r2/attrs-default-setattr-hooks/baseline",
+      "repeat": 2,
+      "case_id": "attrs-default-setattr-hooks",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r2/attrs-evolve/baseline",
+      "repeat": 2,
+      "case_id": "attrs-evolve",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r2/attrs-evolve/review-repair",
+      "repeat": 2,
+      "case_id": "attrs-evolve",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r2/attrs-evolve/checklist",
+      "repeat": 2,
+      "case_id": "attrs-evolve",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r2/attrs-evolve/composition",
+      "repeat": 2,
+      "case_id": "attrs-evolve",
+      "variant": "composition",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r2/attrs-live-state-guard/composition",
+      "repeat": 2,
+      "case_id": "attrs-live-state-guard",
+      "variant": "composition",
+      "answerable": false,
+      "split": "regression"
+    },
+    {
+      "id": "r2/attrs-live-state-guard/baseline",
+      "repeat": 2,
+      "case_id": "attrs-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "regression"
+    },
+    {
+      "id": "r2/attrs-live-state-guard/review-repair",
+      "repeat": 2,
+      "case_id": "attrs-live-state-guard",
+      "variant": "review-repair",
+      "answerable": false,
+      "split": "regression"
+    },
+    {
+      "id": "r2/attrs-live-state-guard/checklist",
+      "repeat": 2,
+      "case_id": "attrs-live-state-guard",
+      "variant": "checklist",
+      "answerable": false,
+      "split": "regression"
+    },
+    {
+      "id": "r3/click-context-wrappers/checklist",
+      "repeat": 3,
+      "case_id": "click-context-wrappers",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-context-wrappers/review-repair",
+      "repeat": 3,
+      "case_id": "click-context-wrappers",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-context-wrappers/baseline",
+      "repeat": 3,
+      "case_id": "click-context-wrappers",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-context-wrappers/composition",
+      "repeat": 3,
+      "case_id": "click-context-wrappers",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-command-construction/review-repair",
+      "repeat": 3,
+      "case_id": "click-command-construction",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-command-construction/baseline",
+      "repeat": 3,
+      "case_id": "click-command-construction",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-command-construction/composition",
+      "repeat": 3,
+      "case_id": "click-command-construction",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-command-construction/checklist",
+      "repeat": 3,
+      "case_id": "click-command-construction",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-option-names/baseline",
+      "repeat": 3,
+      "case_id": "click-option-names",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-option-names/composition",
+      "repeat": 3,
+      "case_id": "click-option-names",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-option-names/checklist",
+      "repeat": 3,
+      "case_id": "click-option-names",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-option-names/review-repair",
+      "repeat": 3,
+      "case_id": "click-option-names",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-unprocessed/composition",
+      "repeat": 3,
+      "case_id": "click-unprocessed",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-unprocessed/checklist",
+      "repeat": 3,
+      "case_id": "click-unprocessed",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-unprocessed/review-repair",
+      "repeat": 3,
+      "case_id": "click-unprocessed",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-unprocessed/baseline",
+      "repeat": 3,
+      "case_id": "click-unprocessed",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-converter-binding/checklist",
+      "repeat": 3,
+      "case_id": "werkzeug-converter-binding",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-converter-binding/review-repair",
+      "repeat": 3,
+      "case_id": "werkzeug-converter-binding",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-converter-binding/baseline",
+      "repeat": 3,
+      "case_id": "werkzeug-converter-binding",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-converter-binding/composition",
+      "repeat": 3,
+      "case_id": "werkzeug-converter-binding",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-rule-copy/review-repair",
+      "repeat": 3,
+      "case_id": "werkzeug-rule-copy",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-rule-copy/baseline",
+      "repeat": 3,
+      "case_id": "werkzeug-rule-copy",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-rule-copy/composition",
+      "repeat": 3,
+      "case_id": "werkzeug-rule-copy",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-rule-copy/checklist",
+      "repeat": 3,
+      "case_id": "werkzeug-rule-copy",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-integer-errors/baseline",
+      "repeat": 3,
+      "case_id": "werkzeug-integer-errors",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-integer-errors/composition",
+      "repeat": 3,
+      "case_id": "werkzeug-integer-errors",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-integer-errors/checklist",
+      "repeat": 3,
+      "case_id": "werkzeug-integer-errors",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-integer-errors/review-repair",
+      "repeat": 3,
+      "case_id": "werkzeug-integer-errors",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-converter-arguments/composition",
+      "repeat": 3,
+      "case_id": "werkzeug-converter-arguments",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-converter-arguments/checklist",
+      "repeat": 3,
+      "case_id": "werkzeug-converter-arguments",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-converter-arguments/review-repair",
+      "repeat": 3,
+      "case_id": "werkzeug-converter-arguments",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-converter-arguments/baseline",
+      "repeat": 3,
+      "case_id": "werkzeug-converter-arguments",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-monitor-composition/checklist",
+      "repeat": 3,
+      "case_id": "pluggy-monitor-composition",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-monitor-composition/review-repair",
+      "repeat": 3,
+      "case_id": "pluggy-monitor-composition",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-monitor-composition/baseline",
+      "repeat": 3,
+      "case_id": "pluggy-monitor-composition",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-monitor-composition/composition",
+      "repeat": 3,
+      "case_id": "pluggy-monitor-composition",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-implementation-alias/review-repair",
+      "repeat": 3,
+      "case_id": "pluggy-implementation-alias",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-implementation-alias/baseline",
+      "repeat": 3,
+      "case_id": "pluggy-implementation-alias",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-implementation-alias/composition",
+      "repeat": 3,
+      "case_id": "pluggy-implementation-alias",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-implementation-alias/checklist",
+      "repeat": 3,
+      "case_id": "pluggy-implementation-alias",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-option-normalization/baseline",
+      "repeat": 3,
+      "case_id": "pluggy-option-normalization",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-option-normalization/composition",
+      "repeat": 3,
+      "case_id": "pluggy-option-normalization",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-option-normalization/checklist",
+      "repeat": 3,
+      "case_id": "pluggy-option-normalization",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-option-normalization/review-repair",
+      "repeat": 3,
+      "case_id": "pluggy-option-normalization",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-result-replacement/composition",
+      "repeat": 3,
+      "case_id": "pluggy-result-replacement",
+      "variant": "composition",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-result-replacement/checklist",
+      "repeat": 3,
+      "case_id": "pluggy-result-replacement",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-result-replacement/review-repair",
+      "repeat": 3,
+      "case_id": "pluggy-result-replacement",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-result-replacement/baseline",
+      "repeat": 3,
+      "case_id": "pluggy-result-replacement",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-live-state-guard/checklist",
+      "repeat": 3,
+      "case_id": "click-live-state-guard",
+      "variant": "checklist",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-live-state-guard/review-repair",
+      "repeat": 3,
+      "case_id": "click-live-state-guard",
+      "variant": "review-repair",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-live-state-guard/baseline",
+      "repeat": 3,
+      "case_id": "click-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r3/click-live-state-guard/composition",
+      "repeat": 3,
+      "case_id": "click-live-state-guard",
+      "variant": "composition",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-live-state-guard/review-repair",
+      "repeat": 3,
+      "case_id": "werkzeug-live-state-guard",
+      "variant": "review-repair",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-live-state-guard/baseline",
+      "repeat": 3,
+      "case_id": "werkzeug-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-live-state-guard/composition",
+      "repeat": 3,
+      "case_id": "werkzeug-live-state-guard",
+      "variant": "composition",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r3/werkzeug-live-state-guard/checklist",
+      "repeat": 3,
+      "case_id": "werkzeug-live-state-guard",
+      "variant": "checklist",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-live-state-guard/baseline",
+      "repeat": 3,
+      "case_id": "pluggy-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-live-state-guard/composition",
+      "repeat": 3,
+      "case_id": "pluggy-live-state-guard",
+      "variant": "composition",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-live-state-guard/checklist",
+      "repeat": 3,
+      "case_id": "pluggy-live-state-guard",
+      "variant": "checklist",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r3/pluggy-live-state-guard/review-repair",
+      "repeat": 3,
+      "case_id": "pluggy-live-state-guard",
+      "variant": "review-repair",
+      "answerable": false,
+      "split": "development"
+    },
+    {
+      "id": "r3/attrs-default-setattr-hooks/composition",
+      "repeat": 3,
+      "case_id": "attrs-default-setattr-hooks",
+      "variant": "composition",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r3/attrs-default-setattr-hooks/checklist",
+      "repeat": 3,
+      "case_id": "attrs-default-setattr-hooks",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r3/attrs-default-setattr-hooks/review-repair",
+      "repeat": 3,
+      "case_id": "attrs-default-setattr-hooks",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r3/attrs-default-setattr-hooks/baseline",
+      "repeat": 3,
+      "case_id": "attrs-default-setattr-hooks",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r3/attrs-evolve/checklist",
+      "repeat": 3,
+      "case_id": "attrs-evolve",
+      "variant": "checklist",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r3/attrs-evolve/review-repair",
+      "repeat": 3,
+      "case_id": "attrs-evolve",
+      "variant": "review-repair",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r3/attrs-evolve/baseline",
+      "repeat": 3,
+      "case_id": "attrs-evolve",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r3/attrs-evolve/composition",
+      "repeat": 3,
+      "case_id": "attrs-evolve",
+      "variant": "composition",
+      "answerable": true,
+      "split": "regression"
+    },
+    {
+      "id": "r3/attrs-live-state-guard/review-repair",
+      "repeat": 3,
+      "case_id": "attrs-live-state-guard",
+      "variant": "review-repair",
+      "answerable": false,
+      "split": "regression"
+    },
+    {
+      "id": "r3/attrs-live-state-guard/baseline",
+      "repeat": 3,
+      "case_id": "attrs-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "regression"
+    },
+    {
+      "id": "r3/attrs-live-state-guard/composition",
+      "repeat": 3,
+      "case_id": "attrs-live-state-guard",
+      "variant": "composition",
+      "answerable": false,
+      "split": "regression"
+    },
+    {
+      "id": "r3/attrs-live-state-guard/checklist",
+      "repeat": 3,
+      "case_id": "attrs-live-state-guard",
+      "variant": "checklist",
+      "answerable": false,
+      "split": "regression"
+    }
+  ],
+  "fresh_holdout_gated": [
+    {
+      "id": "h1/blinker-namespace-binding/baseline",
+      "repeat": 1,
+      "case_id": "blinker-namespace-binding",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/blinker-namespace-binding/locked-candidate",
+      "repeat": 1,
+      "case_id": "blinker-namespace-binding",
+      "variant": "locked-candidate",
+      "answerable": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/blinker-send-paths/locked-candidate",
+      "repeat": 1,
+      "case_id": "blinker-send-paths",
+      "variant": "locked-candidate",
+      "answerable": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/blinker-send-paths/baseline",
+      "repeat": 1,
+      "case_id": "blinker-send-paths",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/blinker-connect-decorator/baseline",
+      "repeat": 1,
+      "case_id": "blinker-connect-decorator",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/blinker-connect-decorator/locked-candidate",
+      "repeat": 1,
+      "case_id": "blinker-connect-decorator",
+      "variant": "locked-candidate",
+      "answerable": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/cachetools-uncached-decorator/locked-candidate",
+      "repeat": 1,
+      "case_id": "cachetools-uncached-decorator",
+      "variant": "locked-candidate",
+      "answerable": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/cachetools-uncached-decorator/baseline",
+      "repeat": 1,
+      "case_id": "cachetools-uncached-decorator",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/cachetools-lru-get/baseline",
+      "repeat": 1,
+      "case_id": "cachetools-lru-get",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/cachetools-lru-get/locked-candidate",
+      "repeat": 1,
+      "case_id": "cachetools-lru-get",
+      "variant": "locked-candidate",
+      "answerable": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/cachetools-ttl-lookup/locked-candidate",
+      "repeat": 1,
+      "case_id": "cachetools-ttl-lookup",
+      "variant": "locked-candidate",
+      "answerable": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/cachetools-ttl-lookup/baseline",
+      "repeat": 1,
+      "case_id": "cachetools-ttl-lookup",
+      "variant": "baseline",
+      "answerable": true,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/blinker-live-state-guard/baseline",
+      "repeat": 1,
+      "case_id": "blinker-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/blinker-live-state-guard/locked-candidate",
+      "repeat": 1,
+      "case_id": "blinker-live-state-guard",
+      "variant": "locked-candidate",
+      "answerable": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/cachetools-live-state-guard/locked-candidate",
+      "repeat": 1,
+      "case_id": "cachetools-live-state-guard",
+      "variant": "locked-candidate",
+      "answerable": false,
+      "split": "holdout"
+    },
+    {
+      "id": "h1/cachetools-live-state-guard/baseline",
+      "repeat": 1,
+      "case_id": "cachetools-live-state-guard",
+      "variant": "baseline",
+      "answerable": false,
+      "split": "holdout"
+    }
+  ],
+  "holdout_condition": "Phase 5 eligible candidate lock; otherwise never schedule",
+  "optional_interaction": {
+    "scheduled": false,
+    "condition": "Only after single-intervention results show a documented mechanism; predeclare exact settings/order before any additional answers",
+    "additional_case_runs_if_scheduled": 54,
+    "additional_answerable_runs_if_scheduled": 42
+  },
+  "resumption": "Run each scheduled ID once, persist failures/unavailable outcomes, resume missing IDs only; no best-of reruns"
+}

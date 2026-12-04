@@ -1,0 +1,112 @@
+{
+  "change": "improve-compositional-qa-coverage",
+  "phase": 1,
+  "status": "complete_at_phase_boundary",
+  "completed_task_ids": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "1.6"
+  ],
+  "overall_progress": {
+    "completed": 6,
+    "total": 28
+  },
+  "next_phase": 2,
+  "next_task_ids": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4"
+  ],
+  "benchmark_freeze_sha256": "532275357ec9e4c0074fb07d8f33f2edcf4f6af9d8e4eb883a3187103d131a51",
+  "frozen_inputs": {
+    "case-definitions.json": "b5519e76a1dd03d5cef0e3adc0156fbbcadac6cbb976525eb56c32d3d2b7674e",
+    "development-cases.json": "488bd0c7f6689a232c9456d5202817a20797deb758ea0adcaa4aaa8030169c0b",
+    "holdout-cases.json": "0ea6739a44cf35f0b54704213b40b028f1e6980d39b17835b67c53f4311597fb",
+    "regression-cases.json": "3c8d3daf0a7346bf8999e7cb6a9ca2c7f3831ca8764e5b94ef39cb740644f65c",
+    "snapshots.json": "af313e684711145dee584acd0255bd71072d329401b3b116a831c4098b23a10a",
+    "coverage-matrix.json": "c89955137ce6e49a7f6bd5d1ce82d99bd9d4fd403432c2d811a2d3784bb4656e",
+    "history-inventory.json": "67223541907466b77a6a6558e730d9547c4b830e354efec5dafc7c59608f4b38",
+    "historical-input-lock.json": "2205cc78065721e2ba12ab1551f5e395e28fedc96e453f03c734ab827e1c6b21",
+    "regression-map.json": "620ea41c77b95d28f72b930d0d91e497ca8a550aa395dcbc5ce10f6b65d11c68",
+    "independent-source-review.json": "cdee6cc70a51b437021ac4cdd1cde6eabc82daae40b0bfd80f1d2b8f3ac384fe",
+    "source-adjudication.json": "cc702e9e96516bdcdd6f82e024e8e11bbcf6e6625bc020dfad1bf7f8823a3406",
+    "settings.json": "a6142b919af149dadc3bd60c9e8a8e184d472d5b7eb7b6d6a4a6ed99562f0516",
+    "run-schedule.json": "6e4b715eee6e9e20f1004a74b3a2d785a986d251691db355932f63b2b822ea82",
+    "../../backend/qa_atomic.py": "fe7a2468e58a2fe0cd23865c64bd9e12bc8c73fceb0e9c133c086d34a93c3b48",
+    "../../backend/qa_cases.py": "53c092a3bf2c772aab1f16e9480c1e9f6e6928d4d600cba898a6ca8d19e44f29",
+    "../../backend/qa_metrics.py": "72a7369336bb94dd10503ecae3c789af39b483fbc365a701d728e44e0bad772a",
+    "../../scripts/author_compositional_cases.py": "34c498798e58c21f93423495cd9108e4e90ec0070b5a6db4c2f235dc7b81fdf8",
+    "../../scripts/build_compositional_cases.py": "7103081f7c3506a23fed50ac99fcad569cabe2959f59257eb8142301baf56080",
+    "../../scripts/review_compositional_labels.py": "a1966de54b1505877a6736b64b8a7beddccf555f1130efaabc7c53cf4b8ea7ed",
+    "../../scripts/register_compositional_regressions.py": "327457a41d2f8f69f86db2947688d1c72345b6ec38839d452407418670693f12",
+    "../../scripts/validate_compositional_benchmark.py": "602d7c274e9ac54d106e956ad4a73ba6c8c4bb40303cc549f1395825838dff9d",
+    "../../scripts/freeze_compositional_benchmark.py": "bfb8cb28e4725eb1f7671e43c3e614ce061f9102f9f0c48ba1d47024ed33423a"
+  },
+  "documentation_sha256": {
+    "README.md": "3bc58e20dddd8a81d88ee416204c7c168c5355bf23d82e641b9df54d04bea5d5",
+    "CHECKPOINT.md": "ab2a77b1beec7db46358013e0db87c63fce33d32b390add255ae38f12026673c"
+  },
+  "verification": {
+    "pytest": {
+      "passed": 313,
+      "skipped": 1,
+      "failed": 0,
+      "command": ".venv/bin/python -m pytest -q"
+    },
+    "lint": {
+      "status": "passed",
+      "command": ".venv/bin/ruff check backend scripts tests"
+    },
+    "formatting": {
+      "status": "passed",
+      "new_python_files": 9
+    },
+    "openspec": {
+      "status": "passed",
+      "command": "openspec validate improve-compositional-qa-coverage --strict"
+    },
+    "benchmark": {
+      "status": "passed",
+      "command": ".venv/bin/python -m scripts.validate_compositional_benchmark"
+    },
+    "freeze_resume": {
+      "status": "passed",
+      "command": ".venv/bin/python -m scripts.freeze_compositional_benchmark"
+    },
+    "historical_protected_files": 12,
+    "historical_hashes_unchanged": true,
+    "original_detail_mappings": 14,
+    "live_state_predicate_checks": 6,
+    "source_review": {
+      "cases": 26,
+      "labels": 158,
+      "unresolved": 0,
+      "independent_human_review": false
+    }
+  },
+  "qa_answer_trials_run": 0,
+  "holdout_state": "source_labels_frozen_no_generated_qa_answers",
+  "local_dependencies": [
+    ".devpilot/compositional-qa-data/devpilot.sqlite3",
+    ".devpilot/compositional-qa-checkouts"
+  ],
+  "limitations": [
+    "No measured accuracy gain yet",
+    "Separate model source review is fallible, not independent human review",
+    "Witness presence does not prove semantic support or execution",
+    "Small Python-only sample; unseen project answer outputs do not imply absence from model training"
+  ],
+  "resume_chat": "$openspec-apply-change improve-compositional-qa-coverage\nImplement Phase 2 only, continuing from evaluation/compositional-qa-cycle/checkpoint.json.",
+  "phase_2_constraints": [
+    "Validate and preserve benchmark freeze hash",
+    "Implement only tasks 2.1-2.4",
+    "Use development and seen regressions for offline retrieval diagnostics",
+    "No QA answer trials or holdout-driven tuning",
+    "Keep benchmark_freeze_sha256 in every later checkpoint"
+  ],
+  "saved_at": "2026-10-19T18:45:12.244963+00:00"
+}

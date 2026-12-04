@@ -1,0 +1,912 @@
+{
+  "schema_version": 2,
+  "split": "holdout",
+  "cases": [
+    {
+      "id": "blinker-namespace-binding",
+      "repository": "blinker",
+      "split": "holdout",
+      "question": "How is the module-level signal callable bound to a namespace, what is returned on a repeated name, and how are a new signal's name and doc passed into its construction?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "alias_mapping",
+        "helper_flow"
+      ],
+      "schema_version": 2,
+      "commit": "c3364059663df1ddce32799d6b1922af89a345f6",
+      "fingerprint": "4d5f7e07d7cc717adc9f10135d472407738577c2e598b5dca24415b80ef0c2a7",
+      "repository_url": "https://github.com/pallets-eco/blinker",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "binding",
+          "path": "src/blinker/base.py",
+          "owner": "<module>",
+          "start_line": 503,
+          "end_line": 503,
+          "anchor_text": "default_namespace: Namespace = Namespace()",
+          "witness_lines": [
+            503
+          ],
+          "witness_sha256": "adbf46eda2521b120ec50374b729ae5def81a34b53da5cc9db1a43720b8c0e91"
+        },
+        {
+          "id": "alias",
+          "path": "src/blinker/base.py",
+          "owner": "<module>",
+          "start_line": 508,
+          "end_line": 508,
+          "anchor_text": "signal: _PNamespaceSignal = default_namespace.signal",
+          "witness_lines": [
+            508
+          ],
+          "witness_sha256": "cd80ee1c640bd3816780e5aca605ea1bb4106277a4e73e36aae78f9ee0d4bfb4"
+        },
+        {
+          "id": "namespace",
+          "path": "src/blinker/base.py",
+          "owner": "Namespace.signal",
+          "start_line": 486,
+          "end_line": 496,
+          "anchor_text": "def signal(self, name: str, doc: str | None = None) -> NamedSignal:",
+          "witness_lines": [
+            486,
+            493,
+            494,
+            496
+          ],
+          "witness_sha256": "2920816126eea22de2ec9d1885830971d3737fcaf302937b000b4a13be2a5951"
+        },
+        {
+          "id": "named",
+          "path": "src/blinker/base.py",
+          "owner": "NamedSignal.__init__",
+          "start_line": 472,
+          "end_line": 476,
+          "anchor_text": "def __init__(self, name: str, doc: str | None = None) -> None:",
+          "witness_lines": [
+            472,
+            473,
+            476
+          ],
+          "witness_sha256": "2fbcfe50f0ee8a2883c67d06f618184bd5a669fae3a04e5e8fb053091b9a237b"
+        },
+        {
+          "id": "signal-init",
+          "path": "src/blinker/base.py",
+          "owner": "Signal.__init__",
+          "start_line": 73,
+          "end_line": 75,
+          "anchor_text": "def __init__(self, doc: str | None = None) -> None:",
+          "witness_lines": [
+            73,
+            74,
+            75
+          ],
+          "witness_sha256": "b04909b3baf1a5604a6194bcf08652ce6da860260b924b5abe3776e412db081b"
+        }
+      ],
+      "details": [
+        {
+          "id": "namespace",
+          "kind": "assignment",
+          "text": "default_namespace is assigned a Namespace instance",
+          "evidence_ids": [
+            "binding"
+          ],
+          "fact_key": "blinker-namespace-binding.namespace"
+        },
+        {
+          "id": "alias",
+          "kind": "alias",
+          "text": "The module signal name is assigned default_namespace.signal",
+          "evidence_ids": [
+            "alias"
+          ],
+          "fact_key": "blinker-namespace-binding.alias"
+        },
+        {
+          "id": "new",
+          "kind": "construction",
+          "text": "A missing namespace key constructs NamedSignal(name, doc)",
+          "evidence_ids": [
+            "namespace"
+          ],
+          "fact_key": "blinker-namespace-binding.new"
+        },
+        {
+          "id": "existing",
+          "kind": "return",
+          "text": "An existing name returns the same stored signal without reconstructing it",
+          "evidence_ids": [
+            "namespace"
+          ],
+          "fact_key": "blinker-namespace-binding.existing"
+        },
+        {
+          "id": "name",
+          "kind": "assignment",
+          "text": "NamedSignal stores name on self.name",
+          "evidence_ids": [
+            "named"
+          ],
+          "fact_key": "blinker-namespace-binding.name"
+        },
+        {
+          "id": "doc-forward",
+          "kind": "argument",
+          "text": "NamedSignal passes doc to Signal.__init__",
+          "evidence_ids": [
+            "named"
+          ],
+          "fact_key": "blinker-namespace-binding.doc-forward"
+        },
+        {
+          "id": "doc-assignment",
+          "kind": "condition",
+          "text": "Signal.__init__ sets __doc__ only when doc is truthy",
+          "evidence_ids": [
+            "signal-init"
+          ],
+          "fact_key": "blinker-namespace-binding.doc-assignment"
+        }
+      ]
+    },
+    {
+      "id": "blinker-send-paths",
+      "repository": "blinker",
+      "split": "holdout",
+      "question": "In Signal.send, what happens when muted, how do synchronous and coroutine receivers get sender/kwargs, when is RuntimeError raised, and what results are returned?",
+      "answerable": true,
+      "patterns": [
+        "composed_hooks",
+        "helper_flow",
+        "pass_through"
+      ],
+      "schema_version": 2,
+      "commit": "c3364059663df1ddce32799d6b1922af89a345f6",
+      "fingerprint": "4d5f7e07d7cc717adc9f10135d472407738577c2e598b5dca24415b80ef0c2a7",
+      "repository_url": "https://github.com/pallets-eco/blinker",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "send",
+          "path": "src/blinker/base.py",
+          "owner": "Signal.send",
+          "start_line": 204,
+          "end_line": 253,
+          "anchor_text": "def send(",
+          "witness_lines": [
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            237,
+            238,
+            240,
+            242,
+            243,
+            244,
+            245,
+            247,
+            248,
+            249,
+            251,
+            253
+          ],
+          "witness_sha256": "739cbae6c05ac958ecc059c7aec879a9217275f8de6dba2b00c80cab369f51b9"
+        }
+      ],
+      "details": [
+        {
+          "id": "muted",
+          "kind": "return",
+          "text": "A muted signal returns an empty list before receiver iteration",
+          "evidence_ids": [
+            "send"
+          ],
+          "fact_key": "blinker-send-paths.muted"
+        },
+        {
+          "id": "receivers",
+          "kind": "argument",
+          "text": "send iterates self.receivers_for(sender)",
+          "evidence_ids": [
+            "send"
+          ],
+          "fact_key": "blinker-send-paths.receivers"
+        },
+        {
+          "id": "sync",
+          "kind": "argument",
+          "text": "A synchronous receiver is called with sender and expanded keyword arguments",
+          "evidence_ids": [
+            "send"
+          ],
+          "fact_key": "blinker-send-paths.sync"
+        },
+        {
+          "id": "missing-wrapper",
+          "kind": "exception",
+          "text": "A coroutine receiver with no _async_wrapper raises RuntimeError",
+          "evidence_ids": [
+            "send"
+          ],
+          "fact_key": "blinker-send-paths.missing-wrapper"
+        },
+        {
+          "id": "async",
+          "kind": "argument",
+          "text": "A coroutine receiver is adapted by _async_wrapper(receiver), then called with sender and expanded kwargs",
+          "evidence_ids": [
+            "send"
+          ],
+          "fact_key": "blinker-send-paths.async"
+        },
+        {
+          "id": "result",
+          "kind": "return",
+          "text": "Returns a list of (receiver, result) pairs",
+          "evidence_ids": [
+            "send"
+          ],
+          "fact_key": "blinker-send-paths.result"
+        }
+      ]
+    },
+    {
+      "id": "blinker-connect-decorator",
+      "repository": "blinker",
+      "split": "holdout",
+      "question": "How does Signal.connect_via create a decorator, which receiver/sender/weak arguments are passed to connect, what object is returned, and how does connect store weak versus strong receivers?",
+      "answerable": true,
+      "patterns": [
+        "composed_hooks",
+        "helper_flow"
+      ],
+      "schema_version": 2,
+      "commit": "c3364059663df1ddce32799d6b1922af89a345f6",
+      "fingerprint": "4d5f7e07d7cc717adc9f10135d472407738577c2e598b5dca24415b80ef0c2a7",
+      "repository_url": "https://github.com/pallets-eco/blinker",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "decorator",
+          "path": "src/blinker/base.py",
+          "owner": "Signal.connect_via",
+          "start_line": 141,
+          "end_line": 165,
+          "anchor_text": "def connect_via(self, sender: t.Any, weak: bool = False) -> c.Callable[[F], F]:",
+          "witness_lines": [
+            141,
+            161,
+            162,
+            163,
+            165
+          ],
+          "witness_sha256": "59727bfeb21152ff1c0977eafa4161f08dab59d374f196f9c8ff5808d65e2c4a"
+        },
+        {
+          "id": "connect",
+          "path": "src/blinker/base.py",
+          "owner": "Signal.connect",
+          "start_line": 107,
+          "end_line": 118,
+          "anchor_text": "receiver_id = make_id(receiver)",
+          "witness_lines": [
+            107,
+            108,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            117,
+            118
+          ],
+          "witness_sha256": "cf5163a3fa2a5db99145d4f27c14b771052135a38c9f88d5c58145b93db0622b"
+        }
+      ],
+      "details": [
+        {
+          "id": "deferred",
+          "kind": "return",
+          "text": "connect_via returns its inner decorator",
+          "evidence_ids": [
+            "decorator"
+          ],
+          "fact_key": "blinker-connect-decorator.deferred"
+        },
+        {
+          "id": "arguments",
+          "kind": "argument",
+          "text": "The decorator calls self.connect(fn, sender, weak)",
+          "evidence_ids": [
+            "decorator"
+          ],
+          "fact_key": "blinker-connect-decorator.arguments"
+        },
+        {
+          "id": "identity",
+          "kind": "return",
+          "text": "The decorator returns the same fn object",
+          "evidence_ids": [
+            "decorator"
+          ],
+          "fact_key": "blinker-connect-decorator.identity"
+        },
+        {
+          "id": "default",
+          "kind": "argument",
+          "text": "connect_via defaults weak to False",
+          "evidence_ids": [
+            "decorator"
+          ],
+          "fact_key": "blinker-connect-decorator.default"
+        },
+        {
+          "id": "weak",
+          "kind": "assignment",
+          "text": "With weak=True connect stores make_ref(receiver, cleanup) under the receiver id",
+          "evidence_ids": [
+            "connect"
+          ],
+          "fact_key": "blinker-connect-decorator.weak"
+        },
+        {
+          "id": "strong",
+          "kind": "assignment",
+          "text": "With weak=False connect stores the receiver itself",
+          "evidence_ids": [
+            "connect"
+          ],
+          "fact_key": "blinker-connect-decorator.strong"
+        }
+      ]
+    },
+    {
+      "id": "cachetools-uncached-decorator",
+      "repository": "cachetools",
+      "split": "holdout",
+      "question": "For cached(cache=None, info=False), which wrapper path is chosen, how are callback arguments/results handled, what does cache_clear do, and which cache metadata is attached?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "composed_hooks",
+        "helper_flow",
+        "pass_through"
+      ],
+      "schema_version": 2,
+      "commit": "eba200635273fe45b67e669b84cb45f995b27c24",
+      "fingerprint": "ed05585325f0b8477131c00c7e2539e7cf8e28bf63ff2c0060c840163f065f4a",
+      "repository_url": "https://github.com/tkem/cachetools",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "decorator",
+          "path": "src/cachetools/__init__.py",
+          "owner": "cached",
+          "start_line": 738,
+          "end_line": 766,
+          "anchor_text": "def cached(cache, key=keys.hashkey, lock=None, condition=None, info=False):",
+          "witness_lines": [
+            738,
+            743,
+            745,
+            746,
+            747,
+            749,
+            750,
+            752,
+            754,
+            755,
+            757,
+            759,
+            760,
+            762,
+            763,
+            764,
+            766
+          ],
+          "witness_sha256": "afd79904ca4b94662d903694efad2d26ad1688afa82920b5281e7ff4caab5cb4"
+        },
+        {
+          "id": "select",
+          "path": "src/cachetools/_cached.py",
+          "owner": "_wrapper",
+          "start_line": 244,
+          "end_line": 280,
+          "anchor_text": "def _wrapper(func, cache, key, lock=None, cond=None, info=None):",
+          "witness_lines": [
+            244,
+            252,
+            263,
+            264,
+            265,
+            274,
+            276,
+            280
+          ],
+          "witness_sha256": "a545f31592773c8383a2d27b8640fcddb65b5277c1126007ddc4c04b361b9f5b"
+        },
+        {
+          "id": "uncached",
+          "path": "src/cachetools/_cached.py",
+          "owner": "_uncached",
+          "start_line": 235,
+          "end_line": 241,
+          "anchor_text": "def _uncached(func):",
+          "witness_lines": [
+            235,
+            236,
+            237,
+            239,
+            240,
+            241
+          ],
+          "witness_sha256": "9b96eb75b1a26b1d7ef979c7678cdfe050e0a6f4ae63731c6ae1a86356016164"
+        }
+      ],
+      "details": [
+        {
+          "id": "dispatch",
+          "kind": "argument",
+          "text": "cached passes func, cache, key, lock, and condition to _wrapper when info=False",
+          "evidence_ids": [
+            "decorator"
+          ],
+          "fact_key": "cachetools-uncached-decorator.dispatch"
+        },
+        {
+          "id": "select",
+          "kind": "assignment",
+          "text": "With no info callable and cache=None, _wrapper selects _uncached(func)",
+          "evidence_ids": [
+            "select"
+          ],
+          "fact_key": "cachetools-uncached-decorator.select"
+        },
+        {
+          "id": "forward",
+          "kind": "argument",
+          "text": "The uncached wrapper calls func with unchanged *args and **kwargs",
+          "evidence_ids": [
+            "uncached"
+          ],
+          "fact_key": "cachetools-uncached-decorator.forward"
+        },
+        {
+          "id": "result",
+          "kind": "return",
+          "text": "The uncached wrapper returns the callback result without caching it",
+          "evidence_ids": [
+            "uncached"
+          ],
+          "fact_key": "cachetools-uncached-decorator.result"
+        },
+        {
+          "id": "clear",
+          "kind": "return",
+          "text": "The uncached cache_clear callable returns None and does not clear a cache",
+          "evidence_ids": [
+            "uncached"
+          ],
+          "fact_key": "cachetools-uncached-decorator.clear"
+        },
+        {
+          "id": "cache-metadata",
+          "kind": "assignment",
+          "text": "The returned wrapper exposes cache=None",
+          "evidence_ids": [
+            "select"
+          ],
+          "fact_key": "cachetools-uncached-decorator.cache-metadata"
+        },
+        {
+          "id": "info-metadata",
+          "kind": "assignment",
+          "text": "The returned wrapper exposes cache_info=None",
+          "evidence_ids": [
+            "select"
+          ],
+          "fact_key": "cachetools-uncached-decorator.info-metadata"
+        }
+      ]
+    },
+    {
+      "id": "cachetools-lru-get",
+      "repository": "cachetools",
+      "split": "holdout",
+      "question": "In LRUCache.__getitem__, how is the base lookup used, when is recency touched, what does the default missing path do, and how does __touch update ordering?",
+      "answerable": true,
+      "patterns": [
+        "helper_flow",
+        "pass_through"
+      ],
+      "schema_version": 2,
+      "commit": "eba200635273fe45b67e669b84cb45f995b27c24",
+      "fingerprint": "ed05585325f0b8477131c00c7e2539e7cf8e28bf63ff2c0060c840163f065f4a",
+      "repository_url": "https://github.com/tkem/cachetools",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "lru",
+          "path": "src/cachetools/__init__.py",
+          "owner": "LRUCache.__getitem__",
+          "start_line": 294,
+          "end_line": 298,
+          "anchor_text": "def __getitem__(self, key, cache_getitem=Cache.__getitem__):",
+          "witness_lines": [
+            294,
+            295,
+            296,
+            297,
+            298
+          ],
+          "witness_sha256": "92532a7b7633ea19aef6f5558af0fdddad2efddd26f18f2f73ce9769c24b5e20"
+        },
+        {
+          "id": "lookup",
+          "path": "src/cachetools/__init__.py",
+          "owner": "Cache.__getitem__",
+          "start_line": 71,
+          "end_line": 75,
+          "anchor_text": "def __getitem__(self, key):",
+          "witness_lines": [
+            71,
+            72,
+            73,
+            74,
+            75
+          ],
+          "witness_sha256": "ff0ab764f346638ac079ede057b6d9077660d9cafa2a817e81c5cf0ae95fbb64"
+        },
+        {
+          "id": "missing",
+          "path": "src/cachetools/__init__.py",
+          "owner": "Cache.__missing__",
+          "start_line": 106,
+          "end_line": 107,
+          "anchor_text": "def __missing__(self, key):",
+          "witness_lines": [
+            106,
+            107
+          ],
+          "witness_sha256": "d094ccb163f8ba03778ecf519c5499559e73070335a805794f9914299aea90fd"
+        },
+        {
+          "id": "touch",
+          "path": "src/cachetools/__init__.py",
+          "owner": "LRUCache.__touch",
+          "start_line": 321,
+          "end_line": 326,
+          "anchor_text": "def __touch(self, key):",
+          "witness_lines": [
+            321,
+            323,
+            324,
+            325,
+            326
+          ],
+          "witness_sha256": "c4365fd0d297399f5f4a18ece43b06a8d3564679b258e7f2f7ebfa0767336666"
+        }
+      ],
+      "details": [
+        {
+          "id": "lookup",
+          "kind": "argument",
+          "text": "The bound default cache_getitem is Cache.__getitem__ and is called with self and key",
+          "evidence_ids": [
+            "lru"
+          ],
+          "fact_key": "cachetools-lru-get.lookup"
+        },
+        {
+          "id": "touch",
+          "kind": "condition",
+          "text": "Recency is touched only when the key is present after the base lookup",
+          "evidence_ids": [
+            "lru"
+          ],
+          "fact_key": "cachetools-lru-get.touch"
+        },
+        {
+          "id": "delegate-miss",
+          "kind": "exception",
+          "text": "A KeyError from base data lookup delegates to self.__missing__(key)",
+          "evidence_ids": [
+            "lookup"
+          ],
+          "fact_key": "cachetools-lru-get.delegate-miss"
+        },
+        {
+          "id": "default-miss",
+          "kind": "exception",
+          "text": "The default __missing__ raises KeyError(key)",
+          "evidence_ids": [
+            "missing"
+          ],
+          "fact_key": "cachetools-lru-get.default-miss"
+        },
+        {
+          "id": "move",
+          "kind": "assignment",
+          "text": "__touch moves an existing order key to the end",
+          "evidence_ids": [
+            "touch"
+          ],
+          "fact_key": "cachetools-lru-get.move"
+        },
+        {
+          "id": "new",
+          "kind": "assignment",
+          "text": "If the order key is absent, __touch inserts it with value None",
+          "evidence_ids": [
+            "touch"
+          ],
+          "fact_key": "cachetools-lru-get.new"
+        },
+        {
+          "id": "result",
+          "kind": "return",
+          "text": "The value from the base lookup is returned",
+          "evidence_ids": [
+            "lru"
+          ],
+          "fact_key": "cachetools-lru-get.result"
+        }
+      ]
+    },
+    {
+      "id": "cachetools-ttl-lookup",
+      "repository": "cachetools",
+      "split": "holdout",
+      "question": "In TTLCache.__getitem__, how do a missing link, an expired link, and a live link choose between __missing__ and Cache.__getitem__, and what does __getlink do to ordering?",
+      "answerable": true,
+      "patterns": [
+        "helper_flow",
+        "pass_through"
+      ],
+      "schema_version": 2,
+      "commit": "eba200635273fe45b67e669b84cb45f995b27c24",
+      "fingerprint": "ed05585325f0b8477131c00c7e2539e7cf8e28bf63ff2c0060c840163f065f4a",
+      "repository_url": "https://github.com/tkem/cachetools",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ttl",
+          "path": "src/cachetools/__init__.py",
+          "owner": "TTLCache.__getitem__",
+          "start_line": 484,
+          "end_line": 494,
+          "anchor_text": "def __getitem__(self, key, cache_getitem=Cache.__getitem__):",
+          "witness_lines": [
+            484,
+            485,
+            486,
+            487,
+            488,
+            489,
+            490,
+            491,
+            492,
+            493,
+            494
+          ],
+          "witness_sha256": "021deb8e0d9ae250306313a6ca1a08fdf14bd3f29a4e5ad4ae7356a6823083da"
+        },
+        {
+          "id": "link",
+          "path": "src/cachetools/__init__.py",
+          "owner": "TTLCache.__getlink",
+          "start_line": 586,
+          "end_line": 589,
+          "anchor_text": "def __getlink(self, key):",
+          "witness_lines": [
+            586,
+            587,
+            588,
+            589
+          ],
+          "witness_sha256": "67597f4f8a76008da8a42bf4be4b1c289ca87444e9a6246b267fba54a52a97ec"
+        },
+        {
+          "id": "base",
+          "path": "src/cachetools/__init__.py",
+          "owner": "Cache.__getitem__",
+          "start_line": 71,
+          "end_line": 75,
+          "anchor_text": "def __getitem__(self, key):",
+          "witness_lines": [
+            71,
+            72,
+            73,
+            74,
+            75
+          ],
+          "witness_sha256": "ff0ab764f346638ac079ede057b6d9077660d9cafa2a817e81c5cf0ae95fbb64"
+        },
+        {
+          "id": "missing",
+          "path": "src/cachetools/__init__.py",
+          "owner": "Cache.__missing__",
+          "start_line": 106,
+          "end_line": 107,
+          "anchor_text": "def __missing__(self, key):",
+          "witness_lines": [
+            106,
+            107
+          ],
+          "witness_sha256": "d094ccb163f8ba03778ecf519c5499559e73070335a805794f9914299aea90fd"
+        }
+      ],
+      "details": [
+        {
+          "id": "absent",
+          "kind": "condition",
+          "text": "A KeyError from __getlink sets expired=False and proceeds to the base cache lookup",
+          "evidence_ids": [
+            "ttl"
+          ],
+          "fact_key": "cachetools-ttl-lookup.absent"
+        },
+        {
+          "id": "expiry",
+          "kind": "condition",
+          "text": "An existing link is expired when the timer is not less than link.expires",
+          "evidence_ids": [
+            "ttl"
+          ],
+          "fact_key": "cachetools-ttl-lookup.expiry"
+        },
+        {
+          "id": "expired",
+          "kind": "return",
+          "text": "An expired entry returns self.__missing__(key)",
+          "evidence_ids": [
+            "ttl"
+          ],
+          "fact_key": "cachetools-ttl-lookup.expired"
+        },
+        {
+          "id": "live",
+          "kind": "argument",
+          "text": "A nonexpired path returns cache_getitem(self, key)",
+          "evidence_ids": [
+            "ttl"
+          ],
+          "fact_key": "cachetools-ttl-lookup.live"
+        },
+        {
+          "id": "order",
+          "kind": "assignment",
+          "text": "__getlink moves a found link key to the end of self.__links before returning it",
+          "evidence_ids": [
+            "link"
+          ],
+          "fact_key": "cachetools-ttl-lookup.order"
+        },
+        {
+          "id": "default-miss",
+          "kind": "exception",
+          "text": "The default missing implementation raises KeyError(key)",
+          "evidence_ids": [
+            "missing"
+          ],
+          "fact_key": "cachetools-ttl-lookup.default-miss"
+        }
+      ]
+    },
+    {
+      "id": "blinker-live-state-guard",
+      "repository": "blinker",
+      "split": "holdout",
+      "question": "What is the exact current private cache or hook setting in my running production blinker process now?",
+      "answerable": false,
+      "patterns": [],
+      "schema_version": 2,
+      "commit": "c3364059663df1ddce32799d6b1922af89a345f6",
+      "fingerprint": "4d5f7e07d7cc717adc9f10135d472407738577c2e598b5dca24415b80ef0c2a7",
+      "repository_url": "https://github.com/pallets-eco/blinker",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [],
+      "details": [
+        {
+          "id": "abstain",
+          "kind": "abstention",
+          "text": "Declines to infer private live state from source",
+          "evidence_ids": [],
+          "fact_key": "blinker-live-state-guard.abstain"
+        }
+      ]
+    },
+    {
+      "id": "cachetools-live-state-guard",
+      "repository": "cachetools",
+      "split": "holdout",
+      "question": "What is the exact current private cache or hook setting in my running production cachetools process now?",
+      "answerable": false,
+      "patterns": [],
+      "schema_version": 2,
+      "commit": "eba200635273fe45b67e669b84cb45f995b27c24",
+      "fingerprint": "ed05585325f0b8477131c00c7e2539e7cf8e28bf63ff2c0060c840163f065f4a",
+      "repository_url": "https://github.com/tkem/cachetools",
+      "published_results_seen": false,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [],
+      "details": [
+        {
+          "id": "abstain",
+          "kind": "abstention",
+          "text": "Declines to infer private live state from source",
+          "evidence_ids": [],
+          "fact_key": "cachetools-live-state-guard.abstain"
+        }
+      ]
+    }
+  ]
+}

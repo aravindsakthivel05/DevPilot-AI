@@ -295,7 +295,13 @@ def _answer_terms(text):
 
 def _ollama_native_url(cfg):
     """Use Ollama's native endpoint for local Ollama only, unless explicitly disabled."""
-    setting = os.environ.get("DEVPILOT_OLLAMA_NATIVE_API", "auto").strip().lower()
+    from .config import COMPARISON_MODEL
+
+    setting = (
+        "1"
+        if COMPARISON_MODEL.get()
+        else os.environ.get("DEVPILOT_OLLAMA_NATIVE_API", "auto").strip().lower()
+    )
     if setting in {"0", "false", "no", "off"}:
         return None
     parsed = urlsplit(cfg["base_url"])
@@ -317,6 +323,9 @@ def request(endpoint, payload):
     timeout = int(os.environ.get("DEVPILOT_PROVIDER_TIMEOUT_SECONDS", "90"))
     if not 10 <= timeout <= 300:
         raise ValueError("Provider timeout must be between 10 and 300 seconds.")
+    from .rag.question_budget import CURRENT, deadline_post
+
+    budget = CURRENT.get()
     native_url = _ollama_native_url(cfg) if endpoint == "chat/completions" else None
     if native_url:
         schema = payload.get("_ollama_schema")
@@ -342,10 +351,30 @@ def request(endpoint, payload):
                 "yes",
             )
         # Avoid overlapping local generation requests competing for the same GPU.
-        with _LOCAL_GENERATION:
-            response = _client(timeout, cfg["base_url"]).post(
-                native_url, json=native_payload, headers=headers
+        if budget is not None:
+            budget.check()
+            acquired = _LOCAL_GENERATION.acquire(timeout=budget.remaining())
+            if not acquired:
+                budget.check()
+                raise ValueError("Local generation lock unavailable within question deadline.")
+        else:
+            _LOCAL_GENERATION.acquire()
+        try:
+            if budget is not None:
+                timeout = budget.begin(endpoint, timeout)
+            response = (
+                deadline_post(timeout, cfg["base_url"], native_url, native_payload, headers)
+                if budget is not None
+                else _client(timeout, cfg["base_url"]).post(
+                    native_url, json=native_payload, headers=headers
+                )
             )
+        finally:
+            _LOCAL_GENERATION.release()
+        if budget is not None:
+            if not budget.remaining():
+                budget.stopping_reason = "deadline_exhausted"
+                raise ValueError("deadline_exhausted")
         if response.status_code >= 400:
             raise ValueError(
                 f"Model provider returned HTTP {response.status_code}. Check backend configuration."
@@ -370,9 +399,18 @@ def request(endpoint, payload):
         }
     outbound = dict(payload)
     outbound.pop("_ollama_schema", None)
-    response = _client(timeout, cfg["base_url"]).post(
-        cfg["base_url"] + "/" + endpoint, json=outbound, headers=headers
+    if budget is not None:
+        timeout = budget.begin(endpoint, timeout)
+    response = (
+        deadline_post(timeout, cfg["base_url"], cfg["base_url"] + "/" + endpoint, outbound, headers)
+        if budget is not None
+        else _client(timeout, cfg["base_url"]).post(
+            cfg["base_url"] + "/" + endpoint, json=outbound, headers=headers
+        )
     )
+    if budget is not None and not budget.remaining():
+        budget.stopping_reason = "deadline_exhausted"
+        raise ValueError("deadline_exhausted")
     if response.status_code >= 400:
         raise ValueError(
             f"Model provider returned HTTP {response.status_code}. Check backend configuration."
@@ -452,7 +490,14 @@ def cosine(a, b):
 
 
 def answer_request(question, evidence, citation_feedback=None):
-    from .rag.obligations import checklist, requirements
+    from .rag.obligations import checklist, detail_source_plan, requirements
+    from .rag.source_checklist import (
+        INSTRUCTION,
+        build_checklist,
+        coverage_schema,
+        enabled,
+        prompt_view,
+    )
 
     cfg = provider_settings()
     aspects = answer_aspects(question)
@@ -483,6 +528,37 @@ def answer_request(question, evidence, citation_feedback=None):
                 "behavior_table": item.get("behavior_table", []),
             }
         )
+    question_payload = {
+        "question": question,
+        "requested_aspects": [
+            {
+                "aspect_id": i,
+                "question": a,
+                "requirement_ids": [r["id"] for r in required if r["aspect_id"] == i],
+            }
+            for i, a in enumerate(aspects, 1)
+        ],
+        "source_evidence": context,
+        "obligation_checklist": checklist(question, evidence),
+        "answer_requirements": required,
+    }
+    source_plan = None
+    if enabled():
+        if os.environ.get("DEVPILOT_QA_DETAIL_PLAN", "0").lower() in ("1", "true", "yes"):
+            raise ValueError(
+                "Declare the source checklist and legacy detail plan as separate experiments"
+            )
+        source_plan = build_checklist(question, evidence)
+        question_payload["source_checklist"] = prompt_view(source_plan)
+        question_payload["source_checklist_instruction"] = INSTRUCTION
+    if os.environ.get("DEVPILOT_QA_DETAIL_PLAN", "0").lower() in ("1", "true", "yes"):
+        question_payload["detail_source_plan"] = detail_source_plan(question, evidence)
+        question_payload["plan_instruction"] = (
+            "Before drafting, inspect each requested detail's candidate source lines and enclosing "
+            "guards. Distinguish conditions, outcomes, caller updates, and alternatives. "
+            "Candidates locate code but do not prove support. Keep supported partial claims "
+            "and mark any remaining detail missing."
+        )
     payload = {
         "model": cfg["model"],
         "temperature": 0,
@@ -494,29 +570,16 @@ def answer_request(question, evidence, citation_feedback=None):
             },
             {
                 "role": "user",
-                "content": json.dumps(
-                    {
-                        "question": question,
-                        "requested_aspects": [
-                            {
-                                "aspect_id": i,
-                                "question": a,
-                                "requirement_ids": [
-                                    r["id"] for r in required if r["aspect_id"] == i
-                                ],
-                            }
-                            for i, a in enumerate(aspects, 1)
-                        ],
-                        "source_evidence": context,
-                        "obligation_checklist": checklist(question, evidence),
-                        "answer_requirements": required,
-                    }
-                ),
+                "content": json.dumps(question_payload),
             },
         ],
         "max_tokens": answer_output_tokens(aspects),
         "_ollama_schema": answer_schema(len(aspects), evidence, required, bool(previous_claims)),
     }
+    if source_plan is not None:
+        schema = payload["_ollama_schema"]
+        schema["required"].append("source_checklist_coverage")
+        schema["properties"]["source_checklist_coverage"] = coverage_schema(source_plan)
     if citation_feedback:
         payload["messages"].append(
             {
@@ -534,8 +597,11 @@ def answer_request(question, evidence, citation_feedback=None):
 
 def generate(question, evidence, citation_feedback=None):
     from .rag.obligations import reconcile
+    from .rag.omission_review import enabled as omission_enabled
+    from .rag.omission_review import validate_settings
     from .rag.subject_scope import contextual_subjects
 
+    validate_settings()
     started = time.perf_counter()
     cfg = provider_settings()
     payload, context, aspects, required, previous_claims = answer_request(
@@ -763,6 +829,10 @@ def generate(question, evidence, citation_feedback=None):
         revisions = []
         metrics["revision_validation_error"] = str(exc)
     validation_ms = round((time.perf_counter() - started) * 1000) - metrics["generation_ms"]
+    from .rag.source_checklist import build_checklist
+
+    review_plan = build_checklist(question, evidence) if omission_enabled() else None
+    pre_audit_claims = [dict(c) for c in claims]
     claims, audit_result, audit_usage = audit(
         claims,
         aspects,
@@ -772,6 +842,7 @@ def generate(question, evidence, citation_feedback=None):
         requirements=required,
         requirement_coverage=coverage["items"],
         revisions=revisions,
+        **({"source_checklist": review_plan} if review_plan is not None else {}),
     )
     metrics["validation_ms"] = max(0, validation_ms)
     metrics["review_ms"] = audit_result.get("elapsed_ms", 0)
@@ -895,5 +966,23 @@ def generate(question, evidence, citation_feedback=None):
         for i, aspect in enumerate(aspects, 1)
     ]
     metrics["claims"] = claims
+    from .rag.source_checklist import build_checklist, enabled, reconcile_checklist
+
+    if enabled():
+        metrics["source_checklist"] = reconcile_checklist(
+            build_checklist(question, evidence),
+            claims,
+            draft.get("source_checklist_coverage"),
+            draft_claims=metrics["draft_claims"],
+        )
+    if review_plan is not None:
+        from .rag.omission_review import reconcile_review
+
+        # Reviewer indices refer to pre-audit claims. Rejected claims cannot cover items.
+        for index in rejected:
+            pre_audit_claims[index] = {**pre_audit_claims[index], "status": "insufficient_evidence"}
+        metrics["omission_review"] = reconcile_review(
+            review_plan, audit_result.get("source_checklist_coverage"), pre_audit_claims, claims
+        )
     metrics["source_identity_checked"] = True
     return "\n\n".join(rendered), usage, metrics

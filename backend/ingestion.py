@@ -7,7 +7,7 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
-from . import db
+from . import db, ontology
 from .config import (
     IGNORE,
     MAX_COVERAGE_ENTRIES,
@@ -231,7 +231,9 @@ def ingest(repo_id, source):
         from .rag.chunking import repository_chunks
 
         chunks = repository_chunks(symbols, edges)
+        concepts = ontology.build(files, symbols, edges)
         with db.connection() as c:
+            ontology.save(c, repo_id, fingerprint, concepts)
             c.executemany(
                 "INSERT INTO coverage VALUES (?,?,?,?,?,?,?)",
                 [

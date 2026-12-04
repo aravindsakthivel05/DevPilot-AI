@@ -1,0 +1,2684 @@
+{
+  "method": "Conservative inventory of every repository reference in prior evaluation text; includes unscored references as seen.",
+  "scanned_files": 467,
+  "repository_names": [
+    "aiohttp",
+    "anyio",
+    "attrs",
+    "axios",
+    "boltons",
+    "celery",
+    "clap",
+    "click",
+    "commons-collections",
+    "commons-lang",
+    "distributed",
+    "django",
+    "elasticsearch-java",
+    "fastapi",
+    "flask",
+    "fluentvalidation",
+    "fmt",
+    "gin",
+    "go-json",
+    "gson",
+    "httpx",
+    "itsdangerous",
+    "jinja",
+    "junit4",
+    "marshmallow",
+    "mockito",
+    "mybatis",
+    "mybatis-3",
+    "networkx",
+    "numpy",
+    "petclinic",
+    "pluggy",
+    "pydantic",
+    "pydantic-test",
+    "pytest",
+    "pytorch",
+    "requests",
+    "resilience4j",
+    "rich",
+    "scikit-learn",
+    "scrapy",
+    "sonic",
+    "sphinx",
+    "spring-boot",
+    "spring-data-elasticsearch",
+    "spring-petclinic",
+    "sqlalchemy",
+    "tenacity",
+    "trio",
+    "urllib3",
+    "validator",
+    "werkzeug",
+    "zod"
+  ],
+  "repository_slugs": [
+    "agronholm/anyio",
+    "aio-libs/aiohttp",
+    "apache/commons-collections",
+    "apache/commons-lang",
+    "axios/axios",
+    "bytedance/sonic",
+    "celery/celery",
+    "clap-rs/clap",
+    "colinhacks/zod",
+    "dask/distributed",
+    "django/django",
+    "elastic/elasticsearch-java",
+    "encode/httpx",
+    "fastapi/fastapi",
+    "fluentvalidation/fluentvalidation",
+    "fmtlib/fmt",
+    "gin-gonic/gin",
+    "go-playground/validator",
+    "goccy/go-json",
+    "google/gson",
+    "jd/tenacity",
+    "junit-team/junit4",
+    "mahmoud/boltons",
+    "marshmallow-code/marshmallow",
+    "mockito/mockito",
+    "mybatis/mybatis-3",
+    "networkx/networkx",
+    "numpy/numpy",
+    "pallets/click",
+    "pallets/flask",
+    "pallets/itsdangerous",
+    "pallets/jinja",
+    "pallets/werkzeug",
+    "psf/requests",
+    "pytest-dev/pluggy",
+    "pytest-dev/pytest",
+    "python-attrs/attrs",
+    "python-trio/trio",
+    "pytorch/pytorch",
+    "resilience4j/resilience4j",
+    "scikit-learn/scikit-learn",
+    "scrapy/scrapy",
+    "sphinx-doc/sphinx",
+    "spring-projects/spring-boot",
+    "spring-projects/spring-data-elasticsearch",
+    "spring-projects/spring-petclinic",
+    "sqlalchemy/sqlalchemy",
+    "textualize/rich",
+    "urllib3/urllib3"
+  ],
+  "references": {
+    "evaluation/accuracy-2026-10-03/diagnostics/accuracy-v3-expanded-retrieval.json": {
+      "sha256": "a79cce825d8a64c0687e268c1bf2b9d2be642d681f2961faac73acb017f30b76",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/diagnostics/accuracy-v3-workflow-retrieval.json": {
+      "sha256": "4772e5d9f0cd1215418bd5424b32dba81292c9615cf4ac7902819baed96857ff",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/diagnostics/accuracy-v4-expanded-retrieval.json": {
+      "sha256": "9db02e084a2f87d2c43bf0832bf672310ad817006981de45310163708a62bcc5",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/diagnostics/accuracy-v4-workflow-retrieval.json": {
+      "sha256": "e10f67ad31cb073541a533d83d271803350ebfe3588ff72a693b8f9f786f9276",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/diagnostics/accuracy-v5-workflow-retrieval.json": {
+      "sha256": "d2511089f2c31705a1dbb5d41441d1ab88016aab4393379ef73fdab310975ea4",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/diagnostics/accuracy-v6-workflow-retrieval.json": {
+      "sha256": "08164d5baf2751f3167d7e4854ff5d75920f2eb713a7c935af5a733c82226a0d",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/diagnostics/grounded-training-review-pack.jsonl": {
+      "sha256": "d46e3e9399039c9458b75ca0ce4dbe6f95dcc5a590482c46aad3d06b4105a694",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/diagnostics/public-repository-tier-accuracy-v2-qwen.json": {
+      "sha256": "b13c283b9e6983afde2490c62e1604c6b4d4edf04f88e5af7f88d9dc495016f0",
+      "repository_names": [
+        "django",
+        "fastapi",
+        "pytorch"
+      ],
+      "repository_slugs": [
+        "django/django",
+        "fastapi/fastapi",
+        "pytorch/pytorch"
+      ]
+    },
+    "evaluation/accuracy-2026-10-03/diagnostics/public-repository-tier-accuracy-v2-retrieval.json": {
+      "sha256": "83483c2a83cb776cbf164826c7bf8292275379c510d346d27ced8dbed2451d2f",
+      "repository_names": [
+        "django",
+        "fastapi",
+        "pytorch"
+      ],
+      "repository_slugs": [
+        "django/django",
+        "fastapi/fastapi",
+        "pytorch/pytorch"
+      ]
+    },
+    "evaluation/accuracy-2026-10-03/diagnostics/public-repository-tier-accuracy-v4-qwen.json": {
+      "sha256": "7c76d2b8160802940639eb6ee66dcea6220faa8afa5c9ba1427e86526c0cdc2e",
+      "repository_names": [
+        "django",
+        "fastapi",
+        "pytorch"
+      ],
+      "repository_slugs": [
+        "django/django",
+        "fastapi/fastapi",
+        "pytorch/pytorch"
+      ]
+    },
+    "evaluation/accuracy-2026-10-03/diagnostics/public-repository-tier-accuracy-v6-qwen.json": {
+      "sha256": "55d125484398a87bc81d6da7a79523b96460a7bf2dbc08e41857af8db0597adb",
+      "repository_names": [
+        "django",
+        "fastapi",
+        "pytorch"
+      ],
+      "repository_slugs": [
+        "django/django",
+        "fastapi/fastapi",
+        "pytorch/pytorch"
+      ]
+    },
+    "evaluation/accuracy-2026-10-03/diagnostics/public-three-before-citation-only-audit.json": {
+      "sha256": "87882c6dc168f0464f552b24d5b2e82bac2750a0ccd614b2564b82ddfc9045b8",
+      "repository_names": [
+        "django",
+        "fastapi",
+        "pytorch"
+      ],
+      "repository_slugs": [
+        "django/django",
+        "fastapi/fastapi",
+        "pytorch/pytorch"
+      ]
+    },
+    "evaluation/accuracy-2026-10-03/diagnostics/pydantic-return-context-model-check.json": {
+      "sha256": "4d64cb31282efb58fe9b257653122847b42462aca86df3b85bd32f1b595680de",
+      "repository_names": [
+        "pydantic"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/expanded-retrieval-final.json": {
+      "sha256": "519741d361128af90bbc7d680e0e5fd7269a3b17706d12395fbbe70475c9fc57",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/grounded-training-review-pack.jsonl": {
+      "sha256": "524c40c27f367a75d01d2817638fecb1b969bf17d47f4fbdc1134e16fbf1fb78",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/new-holdout-cases.jsonl": {
+      "sha256": "f7c3aca27e0c370716ee5b24264e3c16bf41e9ec59e6c3e84176e56fa234fba7",
+      "repository_names": [
+        "gson",
+        "jinja"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/new-holdout-model-comparison-final.json": {
+      "sha256": "fe368945911f387ef0d0728b179a197a9ee2a200eca1561671217d171dc1f997",
+      "repository_names": [
+        "gson",
+        "jinja"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/new-holdout-snapshots.json": {
+      "sha256": "9ff411d3eeb48de271c50f7978d6e7f14b49c3a0255ac2420cb3a3e0dfb93e2d",
+      "repository_names": [
+        "gson",
+        "jinja"
+      ],
+      "repository_slugs": [
+        "google/gson",
+        "pallets/jinja"
+      ]
+    },
+    "evaluation/accuracy-2026-10-03/public-three-final.json": {
+      "sha256": "4bcce1a873c6751d5f97ecbc9946a946a7a07de095531cc17da95deaeaec2be2",
+      "repository_names": [
+        "django",
+        "fastapi",
+        "pytorch"
+      ],
+      "repository_slugs": [
+        "django/django",
+        "fastapi/fastapi",
+        "pytorch/pytorch"
+      ]
+    },
+    "evaluation/accuracy-2026-10-03/pydantic-context-case.jsonl": {
+      "sha256": "22052218b6ccf669292cd652f5389ed492e94055a22f612c392ae6678155e9ee",
+      "repository_names": [
+        "pydantic"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/pydantic-context-manifest.json": {
+      "sha256": "7171d8c466ca3706e521fc5e7fbabb9aa235ed11f34df80843498ea8d9204604",
+      "repository_names": [
+        "pydantic"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/pydantic-serialization-final.json": {
+      "sha256": "578c8cda0aeea213dad9409b06a40952abde7750869ae397a992dd56fc9b2757",
+      "repository_names": [
+        "pydantic"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-2026-10-03/workflow-final.json": {
+      "sha256": "5b273d9ddcc303505b8f2837b65aea7227659833f7cc948742a9c2ab42f0246e",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/accuracy-baseline-2026-10-03/public-repository-tier-questions.jsonl": {
+      "sha256": "1e181b27a0a598bf061343719590c68a1de4e88046cd10629714a9c8790f0afb",
+      "repository_names": [
+        "django",
+        "fastapi",
+        "pytorch"
+      ],
+      "repository_slugs": [
+        "django/django",
+        "fastapi/fastapi",
+        "pytorch/pytorch"
+      ]
+    },
+    "evaluation/accuracy-baseline-2026-10-03/public-repository-tier-test.json": {
+      "sha256": "f0402f6aa42dc2759c3815128c854267a2ffba450d46fb1972eb2300218bd19f",
+      "repository_names": [
+        "django",
+        "fastapi",
+        "pytorch"
+      ],
+      "repository_slugs": [
+        "django/django",
+        "fastapi/fastapi",
+        "pytorch/pytorch"
+      ]
+    },
+    "evaluation/accuracy-baseline-2026-10-03/training-repository-snapshots.json": {
+      "sha256": "f6828bcee736bfce6ad11f05cd6edf4a811618406963572efde60db38e0c1900",
+      "repository_names": [
+        "commons-lang",
+        "django",
+        "elasticsearch-java",
+        "fastapi",
+        "flask",
+        "httpx",
+        "mockito",
+        "numpy",
+        "petclinic",
+        "pytest",
+        "pytorch",
+        "requests",
+        "rich",
+        "scikit-learn",
+        "spring-data-elasticsearch",
+        "spring-petclinic"
+      ],
+      "repository_slugs": [
+        "apache/commons-lang",
+        "django/django",
+        "elastic/elasticsearch-java",
+        "encode/httpx",
+        "fastapi/fastapi",
+        "mockito/mockito",
+        "numpy/numpy",
+        "pallets/flask",
+        "psf/requests",
+        "pytest-dev/pytest",
+        "pytorch/pytorch",
+        "scikit-learn/scikit-learn",
+        "spring-projects/spring-data-elasticsearch",
+        "spring-projects/spring-petclinic",
+        "textualize/rich"
+      ]
+    },
+    "evaluation/answer-review-qwen-smoke.jsonl": {
+      "sha256": "df46180dce35d58f39cd74026e613adc469a81eb459cc64086309629a78b3e46",
+      "repository_names": [
+        "flask"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/answer-review-smoke-v3.jsonl": {
+      "sha256": "13907ed9140dcb9311629d15b45e0da2e6d7112a67783998fadb39bfa17a898d",
+      "repository_names": [
+        "flask"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/answer-review-smoke-v4.jsonl": {
+      "sha256": "db89978d26e26ae9f19d724f8a91d6a123b60e01b849a3a79f44b9047c8646fe",
+      "repository_names": [
+        "flask"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/baseline.json": {
+      "sha256": "7720daadfdc0043ece632c0ae71a41ba3833c0deb8b8b510de45bb41a15d2cc0",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/behavior-2026-10-05/comparison-cases.jsonl": {
+      "sha256": "026bae290ad903d5fbe252c6755382a004e8051bb556f95527cb867b2036fbb5",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/behavior-2026-10-05/execution.json": {
+      "sha256": "1881610d84268182b4c3aacfe04e9a01211558017f2c6e39e1079618eed16e4c",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/behavior-2026-10-05/followup/questions.json": {
+      "sha256": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/behavior-2026-10-05/followup/results.json": {
+      "sha256": "29aea33d356439c9ab9105e69074a35044b397fefe78c33042ab2c74d878379c",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/behavior-2026-10-05/followup/snapshots.json": {
+      "sha256": "cb2ead6126b9e2a01915cad6e9230c9dbf46295923ae4dd3a9a28a77b3ff9749",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": [
+        "jd/tenacity",
+        "mahmoud/boltons"
+      ]
+    },
+    "evaluation/behavior-2026-10-05/grounded-review-pack.jsonl": {
+      "sha256": "db8954741a4cafef172ee84ef6a6d4171a12e54eea88211e976bef3d880d4bb4",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/behavior-2026-10-05/model-comparison-initial-partial.json": {
+      "sha256": "914b35d2ed3b37083a2084a9a6088c34248b6ec7b15b2de2257ce02d412d342a",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/behavior-2026-10-05/model-comparison.json": {
+      "sha256": "cb54087a9af7346cfb8b6244f2e509b455d982a3a40755f2473d6a8f5aa96897",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/behavior-2026-10-05/questions.json": {
+      "sha256": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/behavior-2026-10-05/results.json": {
+      "sha256": "4c6630caa02c88b9336497ad4b6028913754cfa1a812ba4963be570b7350a467",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/behavior-2026-10-05/review-questions.jsonl": {
+      "sha256": "29c24c06dd7a4a8db4679c67096b088bf402f83fab5d4ae5e7771753e3ca466c",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/behavior-2026-10-05/snapshots.json": {
+      "sha256": "cb2ead6126b9e2a01915cad6e9230c9dbf46295923ae4dd3a9a28a77b3ff9749",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": [
+        "jd/tenacity",
+        "mahmoud/boltons"
+      ]
+    },
+    "evaluation/cases-v2-retrieval.json": {
+      "sha256": "295080589b3a361ab299a0be71d74a8100eafce4ddac731733ba04aa52bae5e0",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/cases-v2.jsonl": {
+      "sha256": "48bb45bda3dab752787ec18c97e146f0d73ef76a87bd2d24b18b3d44c45d6ff1",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/cases.jsonl": {
+      "sha256": "f020102b5b88dfbc2941853e887888fab4a3bc0ba36c92cd20adba45c5568e5f",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/checks-repair-2026-10-05/REPORT.md": {
+      "sha256": "433575ed3f0f9d6b69f7ba6a695a1c7b7c49c2f623b5865a2f968f0da89e2b1f",
+      "repository_names": [
+        "aiohttp",
+        "werkzeug"
+      ],
+      "repository_slugs": [
+        "aio-libs/aiohttp",
+        "pallets/werkzeug"
+      ]
+    },
+    "evaluation/checks-repair-2026-10-05/budget-recheck/questions.json": {
+      "sha256": "62eac3fbd01d05358ec4bd816a95959c5e6d0aec14ddfbbcb7511126686d234b",
+      "repository_names": [
+        "werkzeug"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/checks-repair-2026-10-05/budget-recheck/results.json": {
+      "sha256": "285e7fcabfe63f8a5974f2805604a8c4fea715531b1f30b99d545d9c04b97138",
+      "repository_names": [
+        "werkzeug"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/checks-repair-2026-10-05/budget-recheck/snapshots.json": {
+      "sha256": "bf9a5f2684be958cf4559e10df4a34567b7c2de545f3117d4fcabb1d09dc21e2",
+      "repository_names": [
+        "werkzeug"
+      ],
+      "repository_slugs": [
+        "pallets/werkzeug"
+      ]
+    },
+    "evaluation/checks-repair-2026-10-05/questions.json": {
+      "sha256": "1b3c97463eae99190e6901dade0193a5660e433c7332ed8a8de5fd69cc8fac17",
+      "repository_names": [
+        "aiohttp",
+        "werkzeug"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/checks-repair-2026-10-05/results.json": {
+      "sha256": "4d805e7cb38c34b48596b4bbb50ac3c57c4e2f74450be95606c1697a500c3db1",
+      "repository_names": [
+        "aiohttp",
+        "werkzeug"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/checks-repair-2026-10-05/snapshots.json": {
+      "sha256": "059fa33ef77478650868bf5bf45759b9e0f3b0754bb1c0a34255604848db5c5f",
+      "repository_names": [
+        "aiohttp",
+        "werkzeug"
+      ],
+      "repository_slugs": [
+        "aio-libs/aiohttp",
+        "pallets/werkzeug"
+      ]
+    },
+    "evaluation/clean-holdout-cases.jsonl": {
+      "sha256": "c1bc4d5db1c0a762393a8e9b74118f522110ff026b86c21fcfa70f3dcc20082b",
+      "repository_names": [
+        "click",
+        "junit4"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/clean-holdout-checkpoint-2.json": {
+      "sha256": "33ffd931ac98f9b331de63ed023499b4b37ee518b433e1704a0ddc7a9a70b08a",
+      "repository_names": [
+        "click",
+        "junit4"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/clean-holdout-indexing-v2.json": {
+      "sha256": "66b12cba35fef330ccf6a1014976070519daf563cc005ffd96ebb5d5840943c3",
+      "repository_names": [
+        "click",
+        "junit4"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/clean-holdout-result.json": {
+      "sha256": "e5e41cfb08bf0a40ac2b54068460152455750a342b1e3f755100d8f53f26d7c4",
+      "repository_names": [
+        "click",
+        "junit4"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/clean-holdout-snapshots-v1.json": {
+      "sha256": "02f757106579269ba2baab2cd19327180e63c73abac604949db0062bee6a7acb",
+      "repository_names": [
+        "click",
+        "junit4"
+      ],
+      "repository_slugs": [
+        "junit-team/junit4",
+        "pallets/click"
+      ]
+    },
+    "evaluation/clean-holdout-snapshots.json": {
+      "sha256": "38a852b26f49d2e48ee3242d3fd76e10045f48a6d9aa2d44ecdd5308efc5f9cb",
+      "repository_names": [
+        "click",
+        "junit4"
+      ],
+      "repository_slugs": [
+        "pallets/click"
+      ]
+    },
+    "evaluation/complex-five-2026-10-04/diagnostics/interrupted-before-rubric-finalization.json": {
+      "sha256": "a090f26c00c79c997c6670e1c525e0a17a554ec82e3d2a59b7bb8dd0b9b7b5ad",
+      "repository_names": [
+        "sqlalchemy"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/complex-five-2026-10-04/expected-source-evidence.json": {
+      "sha256": "a8333db015afa08d2fff6f17fa44d030b4df2426f804de915dc5564a328627d6",
+      "repository_names": [
+        "celery",
+        "mybatis-3",
+        "resilience4j",
+        "scrapy",
+        "sqlalchemy"
+      ],
+      "repository_slugs": [
+        "celery/celery",
+        "mybatis/mybatis-3",
+        "resilience4j/resilience4j",
+        "scrapy/scrapy",
+        "sqlalchemy/sqlalchemy"
+      ]
+    },
+    "evaluation/complex-five-2026-10-04/questions.jsonl": {
+      "sha256": "bddaf48f8d962d74e64d0b1d6e4389bb032316382ae22c65988ab8cfb7ebd4da",
+      "repository_names": [
+        "celery",
+        "mybatis",
+        "resilience4j",
+        "scrapy",
+        "sqlalchemy"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/complex-five-2026-10-04/report.md": {
+      "sha256": "3eac216a99fb9bf924746c5bc81542ab0e261a30321d0dea0030b496c7878f3c",
+      "repository_names": [
+        "celery",
+        "mybatis-3",
+        "resilience4j",
+        "scrapy",
+        "sqlalchemy"
+      ],
+      "repository_slugs": [
+        "celery/celery",
+        "mybatis/mybatis-3",
+        "resilience4j/resilience4j",
+        "scrapy/scrapy",
+        "sqlalchemy/sqlalchemy"
+      ]
+    },
+    "evaluation/complex-five-2026-10-04/results.json": {
+      "sha256": "dfd82b8f42705e1c32c2cf14f5fcd716be1de82dec8e1f91f7814e4913edf90a",
+      "repository_names": [
+        "celery",
+        "mybatis",
+        "resilience4j",
+        "scrapy",
+        "sphinx",
+        "sqlalchemy"
+      ],
+      "repository_slugs": [
+        "sphinx-doc/sphinx"
+      ]
+    },
+    "evaluation/complex-five-2026-10-04/reviewed-results.json": {
+      "sha256": "4dc2174eec76b9005d29fa9ecff1408052e22cf564eef1df304a50cd02e52c14",
+      "repository_names": [
+        "celery",
+        "mybatis",
+        "resilience4j",
+        "scrapy",
+        "sphinx",
+        "sqlalchemy"
+      ],
+      "repository_slugs": [
+        "sphinx-doc/sphinx"
+      ]
+    },
+    "evaluation/complex-five-2026-10-04/snapshots.json": {
+      "sha256": "01e1497fc5d1a1baf489f3ff5f4d319b8149cd71a43d84d88cfdc2cb729cab2d",
+      "repository_names": [
+        "celery",
+        "mybatis",
+        "mybatis-3",
+        "resilience4j",
+        "scrapy",
+        "sqlalchemy"
+      ],
+      "repository_slugs": [
+        "celery/celery",
+        "mybatis/mybatis-3",
+        "resilience4j/resilience4j",
+        "scrapy/scrapy",
+        "sqlalchemy/sqlalchemy"
+      ]
+    },
+    "evaluation/expanded-cases-v3.jsonl": {
+      "sha256": "e36bd7b93e2db76a54aa029eed17f21925579305aa559ee6d8c8b7b563fce8f9",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/expanded-cases.jsonl": {
+      "sha256": "62df9a9711a4f45d74ce869281861d9fc7d0d2ae7331ecb8c743a70b70df8aff",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/expanded-retrieval-v2-final.json": {
+      "sha256": "269922935bbf57b180a402082eb631ccd85c28f91fcd7fb178e8a971032cf769",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/expanded-retrieval-v2.json": {
+      "sha256": "302bdd9c022f2e3c60f6739d740737ae9aa48c85515c476e3ab051fc28238f9e",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/expanded-retrieval-v3.json": {
+      "sha256": "f65ca8c59f79b8eb2b1c3fd8233572636839be5bc8e0ee1cbe736ec6375e244a",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/expanded-retrieval.json": {
+      "sha256": "8c45713082e2f22f1cf7a6969060e8205a87ba26af0b2e61812ef4849b17a268",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/final-holdout-snapshots.json": {
+      "sha256": "a4ac56b49b42606dda707f85ff36cb94c75cea4ca0b077015fafa4ccd4a20a17",
+      "repository_names": [
+        "commons-collections",
+        "urllib3"
+      ],
+      "repository_slugs": [
+        "apache/commons-collections",
+        "urllib3/urllib3"
+      ]
+    },
+    "evaluation/langgraph-clean-holdout-checkpoint.json": {
+      "sha256": "e9e6213b7837eadd40f675a7671d9ce5314105e6029f151ac828f1116f9a0e34",
+      "repository_names": [
+        "click",
+        "junit4"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/langgraph-clean-holdout-response-checkpoint.json": {
+      "sha256": "10cc857bab236d4cabd9734a4676bda218db58642012334361c99b708249317a",
+      "repository_names": [
+        "click",
+        "junit4"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/langgraph-symbol-development-v4.json": {
+      "sha256": "f0e0314d0a44bcaecfabe94b2162efa043678909459cf883ce60b577c5fb41a7",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/langgraph-symbol-development.json": {
+      "sha256": "17b4d278ce214d4b3eea1e811de491cd757b1e3f290fda2b9a35962747d6f29f",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/langgraph-symbol-response-checkpoint.json": {
+      "sha256": "a6a3d286737fdbf10d8139325ecfe2ad91e556cb81c56beba3d0ee00b836d745",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/langgraph-workflow-development-v2.json": {
+      "sha256": "8bf9e2d4c5df7c1ef751c7a5cce5748de22a135533c5e3c28b2b4ba7f3424bd8",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/langgraph-workflow-development-v3.json": {
+      "sha256": "6e9107547574566c361b334c507750d991334348e90ca18cb76eaaf9fee02eea",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/langgraph-workflow-development-v4.json": {
+      "sha256": "786af4a0f8c631ded436a211423ba3a822efed578bc52dbbae31d0269c6196b2",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/langgraph-workflow-development.json": {
+      "sha256": "642b4195fd21aba1999b5bb71b6646441836b91747b8f9856ce8297655a7a9ae",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/langgraph-workflow-response-checkpoint.json": {
+      "sha256": "284c0b72b4abd68a58ff7d6cc26bf0809099b5bd5df710bc5d9745783295c880",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/marshmallow-2026-10-06/REPORT.md": {
+      "sha256": "00a916ec066b227a8c8047415970417fb596f6eb76832fce364236be3f6c7e8d",
+      "repository_names": [
+        "marshmallow"
+      ],
+      "repository_slugs": [
+        "marshmallow-code/marshmallow"
+      ]
+    },
+    "evaluation/marshmallow-2026-10-06/questions.json": {
+      "sha256": "1d75285b71dd36685316bab703da4be58385ae50e9fefddf090987d32a0e1279",
+      "repository_names": [
+        "marshmallow"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/marshmallow-2026-10-06/results.json": {
+      "sha256": "24cab92695785d6fd56abb8e0819a28713d9129df909723e7f6139a5827de57a",
+      "repository_names": [
+        "marshmallow"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/marshmallow-2026-10-06/snapshots.json": {
+      "sha256": "f715ca0080afdda12576aeeb685a287be3983dacae0f9b2662957266a2cb4703",
+      "repository_names": [
+        "marshmallow"
+      ],
+      "repository_slugs": [
+        "marshmallow-code/marshmallow"
+      ]
+    },
+    "evaluation/model-comparison-citation-prompt.json": {
+      "sha256": "5e961154f0d00f303d59931ef42b4c113fc835c5b631f31f4f290c1bbd3edd24",
+      "repository_names": [
+        "flask",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/model-comparison.json": {
+      "sha256": "70fcb4491621e229d7a0cf6f0424c66c9839e901f2c4cdd619bdb1513fc45cf7",
+      "repository_names": [
+        "flask",
+        "httpx",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/networkx-2026-10-06/REPORT.md": {
+      "sha256": "c408c9882d61a14e82d4692ec22d100b80e3aefc522fd9c4e0a1d3b1e8473fa1",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": [
+        "networkx/networkx"
+      ]
+    },
+    "evaluation/networkx-2026-10-06/execution.json": {
+      "sha256": "2ba7267ef085ba0165e8e191441a1907430292e3d3c12f75947646924677833e",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/networkx-2026-10-06/questions.json": {
+      "sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/networkx-2026-10-06/results.json": {
+      "sha256": "475b53a978aeb8fc0566fe928df64250616b3d9bcac078342c13a30d0dd2eb3d",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/networkx-2026-10-06/snapshots.json": {
+      "sha256": "a21d75d84ee7661aba0f1de13486bde81c8597d6cfa2e019aed852019c795bb2",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": [
+        "networkx/networkx"
+      ]
+    },
+    "evaluation/new-five-2026-10-04/REPORT.md": {
+      "sha256": "9194eb34ef7b9bdd831b44efed35a904a56855915b3dbbf5239bd7b2c29d641a",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin"
+      ],
+      "repository_slugs": [
+        "axios/axios",
+        "clap-rs/clap",
+        "fluentvalidation/fluentvalidation",
+        "fmtlib/fmt",
+        "gin-gonic/gin"
+      ]
+    },
+    "evaluation/new-five-2026-10-04/questions.json": {
+      "sha256": "5d6f913b38d8e98fa24f1db4ecd5aae17dae730ae69375e2b8ab5cd2e5c5e298",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/new-five-2026-10-04/results.json": {
+      "sha256": "1d0bc64eff89013a76f9f30769ff8f7d9ce36dae81c0c3bf28705a7575da8703",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin",
+        "validator"
+      ],
+      "repository_slugs": [
+        "axios/axios",
+        "go-playground/validator"
+      ]
+    },
+    "evaluation/new-five-2026-10-04/snapshots.json": {
+      "sha256": "ade3ba403323276dcd367345e07fb66d5168b5790f6e5b129ef869f2504a5805",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin"
+      ],
+      "repository_slugs": [
+        "axios/axios",
+        "clap-rs/clap",
+        "fluentvalidation/fluentvalidation",
+        "fmtlib/fmt",
+        "gin-gonic/gin"
+      ]
+    },
+    "evaluation/new-five-rerun-2026-10-04/REPORT.md": {
+      "sha256": "b918d03906905c9f6e18c3c5df713484113ab1e6528de69c5af9067872315843",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin"
+      ],
+      "repository_slugs": [
+        "axios/axios",
+        "clap-rs/clap",
+        "fluentvalidation/fluentvalidation",
+        "fmtlib/fmt",
+        "gin-gonic/gin"
+      ]
+    },
+    "evaluation/new-five-rerun-2026-10-04/questions.json": {
+      "sha256": "5d6f913b38d8e98fa24f1db4ecd5aae17dae730ae69375e2b8ab5cd2e5c5e298",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/new-five-rerun-2026-10-04/results.json": {
+      "sha256": "06a28c4dc266a443f5b6a09582ffaa6c607fdce1abc1d4e82a355eb7c498bf98",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin",
+        "validator"
+      ],
+      "repository_slugs": [
+        "axios/axios",
+        "go-playground/validator"
+      ]
+    },
+    "evaluation/new-five-rerun-2026-10-04/snapshots.json": {
+      "sha256": "6ac5d2daf6d441110456dbc9828b40ab72795d6b6f35ab7f60cc3ff97ec73253",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin"
+      ],
+      "repository_slugs": [
+        "axios/axios",
+        "clap-rs/clap",
+        "fluentvalidation/fluentvalidation",
+        "fmtlib/fmt",
+        "gin-gonic/gin"
+      ]
+    },
+    "evaluation/new-two-complex-2026-10-05/REPORT.md": {
+      "sha256": "b47d065762ae5c0c6645465a1beff03fadaec617786464305298098b32b47f53",
+      "repository_names": [
+        "aiohttp",
+        "werkzeug"
+      ],
+      "repository_slugs": [
+        "aio-libs/aiohttp",
+        "pallets/werkzeug"
+      ]
+    },
+    "evaluation/new-two-complex-2026-10-05/questions.json": {
+      "sha256": "1b3c97463eae99190e6901dade0193a5660e433c7332ed8a8de5fd69cc8fac17",
+      "repository_names": [
+        "aiohttp",
+        "werkzeug"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/new-two-complex-2026-10-05/results.json": {
+      "sha256": "bbb06e6dcfa7f87f4423da60b801d28972735fd88ee2b7378f54e3830700eee1",
+      "repository_names": [
+        "aiohttp",
+        "werkzeug"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/new-two-complex-2026-10-05/snapshots.json": {
+      "sha256": "059fa33ef77478650868bf5bf45759b9e0f3b0754bb1c0a34255604848db5c5f",
+      "repository_names": [
+        "aiohttp",
+        "werkzeug"
+      ],
+      "repository_slugs": [
+        "aio-libs/aiohttp",
+        "pallets/werkzeug"
+      ]
+    },
+    "evaluation/pre-improvement-baseline.json": {
+      "sha256": "df964ac971fa30be0b6d7304d16c3afccb4f51be657bff90f58fd105a82e78ff",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/public-repository-tier-questions.jsonl": {
+      "sha256": "1e181b27a0a598bf061343719590c68a1de4e88046cd10629714a9c8790f0afb",
+      "repository_names": [
+        "django",
+        "fastapi",
+        "pytorch"
+      ],
+      "repository_slugs": [
+        "django/django",
+        "fastapi/fastapi",
+        "pytorch/pytorch"
+      ]
+    },
+    "evaluation/public-repository-tier-test.json": {
+      "sha256": "f0402f6aa42dc2759c3815128c854267a2ffba450d46fb1972eb2300218bd19f",
+      "repository_names": [
+        "django",
+        "fastapi",
+        "pytorch"
+      ],
+      "repository_slugs": [
+        "django/django",
+        "fastapi/fastapi",
+        "pytorch/pytorch"
+      ]
+    },
+    "evaluation/public-repository-tier-test.md": {
+      "sha256": "55b40020a084b10243fb90df90a771938509ac86ac810a6bdd4e157e14d91002",
+      "repository_names": [
+        "django",
+        "fastapi",
+        "pytorch"
+      ],
+      "repository_slugs": [
+        "django/django",
+        "fastapi/fastapi",
+        "pytorch/pytorch"
+      ]
+    },
+    "evaluation/pydantic-test-candidates.jsonl": {
+      "sha256": "b33b1bf4e06c4aed6b20161fbd26555e5c82bb08ad0e190c554046617b5adc1c",
+      "repository_names": [
+        "pydantic-test"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/baseline-behavior/questions.json": {
+      "sha256": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/baseline-behavior/results.json": {
+      "sha256": "8fec360cdc25a9304f753376c44733d16c2c6d8bccec0b54dd3eca6de226d4cf",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/baseline-behavior/snapshots.json": {
+      "sha256": "cb2ead6126b9e2a01915cad6e9230c9dbf46295923ae4dd3a9a28a77b3ff9749",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": [
+        "jd/tenacity",
+        "mahmoud/boltons"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/baseline-networkx/questions.json": {
+      "sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/baseline-networkx/results.json": {
+      "sha256": "367d39190f86aab8daf33f98d8fa063d8e9386dc134803ec4f470de40039789f",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/baseline-networkx/snapshots.json": {
+      "sha256": "a21d75d84ee7661aba0f1de13486bde81c8597d6cfa2e019aed852019c795bb2",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": [
+        "networkx/networkx"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/combined-behavior/questions.json": {
+      "sha256": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/combined-behavior/results.json": {
+      "sha256": "b314c85365d175ad05ccb88c31cd0924cbf6fd283ee54eb2ab0040d50ec5fb48",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/combined-behavior/snapshots.json": {
+      "sha256": "cb2ead6126b9e2a01915cad6e9230c9dbf46295923ae4dd3a9a28a77b3ff9749",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": [
+        "jd/tenacity",
+        "mahmoud/boltons"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/combined-networkx/failed-sandbox-attempt.json": {
+      "sha256": "f059837628cab53eade66b8d0d001db8c7842ae35b4921b049067b6cdd8edf0f",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/combined-networkx/questions.json": {
+      "sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/combined-networkx/results.json": {
+      "sha256": "36074945086bba9ee427edb7b54e25ec5ca4959ec1e87ccdae1f931ed3dd6a7c",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/combined-networkx/snapshots.json": {
+      "sha256": "a21d75d84ee7661aba0f1de13486bde81c8597d6cfa2e019aed852019c795bb2",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": [
+        "networkx/networkx"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/crossfile-behavior/questions.json": {
+      "sha256": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/crossfile-behavior/results.json": {
+      "sha256": "9c0960eb6b94d5c345913fbb23b208425e79d12752dc8d1f98a86f2a1cd98591",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/crossfile-behavior/snapshots.json": {
+      "sha256": "cb2ead6126b9e2a01915cad6e9230c9dbf46295923ae4dd3a9a28a77b3ff9749",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": [
+        "jd/tenacity",
+        "mahmoud/boltons"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/crossfile-networkx/questions.json": {
+      "sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/crossfile-networkx/results.json": {
+      "sha256": "728dbd9c9fadf52ab2a02b5132b479309789c3aeb505962fc75c0c4c81e94887",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/crossfile-networkx/snapshots.json": {
+      "sha256": "a21d75d84ee7661aba0f1de13486bde81c8597d6cfa2e019aed852019c795bb2",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": [
+        "networkx/networkx"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/detail-plan-behavior/questions.json": {
+      "sha256": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/detail-plan-behavior/results.json": {
+      "sha256": "aa542a629e599d3d5866314983e140b01e5d1810d26d701666c6f85e8bfa1aba",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/detail-plan-behavior/snapshots.json": {
+      "sha256": "cb2ead6126b9e2a01915cad6e9230c9dbf46295923ae4dd3a9a28a77b3ff9749",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": [
+        "jd/tenacity",
+        "mahmoud/boltons"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/detail-plan-networkx/questions.json": {
+      "sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/detail-plan-networkx/results.json": {
+      "sha256": "9e64d771de9260831964503840a5751ca283bf68e2421a51f5a2a7c006ee5015",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/detail-plan-networkx/snapshots.json": {
+      "sha256": "a21d75d84ee7661aba0f1de13486bde81c8597d6cfa2e019aed852019c795bb2",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": [
+        "networkx/networkx"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/development-cases.json": {
+      "sha256": "0c094a873b793df03efcca528cf102493d6c72d7e3ee80714514c0dced6444e2",
+      "repository_names": [
+        "boltons",
+        "networkx",
+        "tenacity"
+      ],
+      "repository_slugs": [
+        "jd/tenacity",
+        "mahmoud/boltons",
+        "networkx/networkx"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/historical-cases.json": {
+      "sha256": "80014bd6151c8c64f4ba191cc22e5ea2d134437d99d2abb10801da1abf5a8e70",
+      "repository_names": [
+        "anyio",
+        "boltons",
+        "networkx",
+        "pluggy",
+        "tenacity"
+      ],
+      "repository_slugs": [
+        "agronholm/anyio",
+        "jd/tenacity",
+        "mahmoud/boltons",
+        "networkx/networkx",
+        "pytest-dev/pluggy"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/holdout/baseline/questions.json": {
+      "sha256": "6f2317cd4d06bd14a6fb92993d8086cef0710e3b175e86f1b6271c69b3d6708a",
+      "repository_names": [
+        "attrs"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/holdout/baseline/results.json": {
+      "sha256": "cc4705de1183dcf35c52f6bb345c34a3aa8c441a4a8c9aa23cbce53a07c25ee7",
+      "repository_names": [
+        "attrs"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/holdout/baseline/snapshots.json": {
+      "sha256": "2aaeaec314e908ab1d8dff6fb88712b93d8292890127e20b7d275fac1e872b26",
+      "repository_names": [
+        "attrs"
+      ],
+      "repository_slugs": [
+        "python-attrs/attrs"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/holdout/predicate-review/questions.json": {
+      "sha256": "6f2317cd4d06bd14a6fb92993d8086cef0710e3b175e86f1b6271c69b3d6708a",
+      "repository_names": [
+        "attrs"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/holdout/predicate-review/results.json": {
+      "sha256": "dedc3eb7e5fe1d4210daa6004fc3c1e66b0a12fd6a4c47d88b296963c94529e2",
+      "repository_names": [
+        "attrs"
+      ],
+      "repository_slugs": [
+        "python-attrs/attrs"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/holdout/predicate-review/snapshots.json": {
+      "sha256": "2aaeaec314e908ab1d8dff6fb88712b93d8292890127e20b7d275fac1e872b26",
+      "repository_names": [
+        "attrs"
+      ],
+      "repository_slugs": [
+        "python-attrs/attrs"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/holdout/qa-cases.json": {
+      "sha256": "ebb056774011b7c76d489b5424e75f7446072f1e3f203fec2992a1d98e820890",
+      "repository_names": [
+        "attrs"
+      ],
+      "repository_slugs": [
+        "python-attrs/attrs"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/holdout/snapshots.json": {
+      "sha256": "2aaeaec314e908ab1d8dff6fb88712b93d8292890127e20b7d275fac1e872b26",
+      "repository_names": [
+        "attrs"
+      ],
+      "repository_slugs": [
+        "python-attrs/attrs"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/oracle-behavior.json": {
+      "sha256": "ef4e8aecfe4d7758ab36ee3bfb977bfb7e9fe1ce4347357db1e5fee54ac30f5e",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/oracle-networkx.json": {
+      "sha256": "18765b425f6d1313798c65ce2c1fe73c8ca2d80228aa3a279dd5d1e87d40bf66",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/paired-baseline-behavior/questions.json": {
+      "sha256": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/paired-baseline-behavior/results.json": {
+      "sha256": "b17070219f6d22b725e8a90fa1592e4725effed521e7da6d7e4b0f8d4f78e80e",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/paired-baseline-behavior/snapshots.json": {
+      "sha256": "cb2ead6126b9e2a01915cad6e9230c9dbf46295923ae4dd3a9a28a77b3ff9749",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": [
+        "jd/tenacity",
+        "mahmoud/boltons"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/paired-baseline-networkx/questions.json": {
+      "sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/paired-baseline-networkx/results.json": {
+      "sha256": "5615a3843283e2a632d98215f062aa095406b2e4451ed7fee19e3f61c7acc1d0",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/paired-baseline-networkx/snapshots.json": {
+      "sha256": "a21d75d84ee7661aba0f1de13486bde81c8597d6cfa2e019aed852019c795bb2",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": [
+        "networkx/networkx"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/predicate-review-behavior/questions.json": {
+      "sha256": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/predicate-review-behavior/results.json": {
+      "sha256": "ac07839af07d2dc19f0a25559e99dd0a5aacc019ed3e74b84db3fe69f2d1979f",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/predicate-review-behavior/snapshots.json": {
+      "sha256": "cb2ead6126b9e2a01915cad6e9230c9dbf46295923ae4dd3a9a28a77b3ff9749",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": [
+        "jd/tenacity",
+        "mahmoud/boltons"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/predicate-review-networkx/questions.json": {
+      "sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/predicate-review-networkx/results.json": {
+      "sha256": "d00a38d386e4e2fae6fd71f042e6323dedd07c0bb5605e4d0e051d5630acc4d5",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/predicate-review-networkx/snapshots.json": {
+      "sha256": "a21d75d84ee7661aba0f1de13486bde81c8597d6cfa2e019aed852019c795bb2",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": [
+        "networkx/networkx"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/selection-off-behavior/questions.json": {
+      "sha256": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/selection-off-behavior/results.json": {
+      "sha256": "11961b3b5b3ed4698619d50bc9d8400209bd51e6eec9ccbe2cba9f2d5dc63e9a",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/selection-off-behavior/snapshots.json": {
+      "sha256": "cb2ead6126b9e2a01915cad6e9230c9dbf46295923ae4dd3a9a28a77b3ff9749",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": [
+        "jd/tenacity",
+        "mahmoud/boltons"
+      ]
+    },
+    "evaluation/qa-quality-2026-10-16/selection-off-networkx/questions.json": {
+      "sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/selection-off-networkx/results.json": {
+      "sha256": "75d9eed98eff2727b97e60f84c490318d359e6e70963720e6eaa754447abb8bd",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/qa-quality-2026-10-16/selection-off-networkx/snapshots.json": {
+      "sha256": "a21d75d84ee7661aba0f1de13486bde81c8597d6cfa2e019aed852019c795bb2",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": [
+        "networkx/networkx"
+      ]
+    },
+    "evaluation/quality-2026-10-04/diagnostics/context-preflight-snowball.json": {
+      "sha256": "42c8ba7faab2d6b4729b66295708c24355bb0e6c048e7e7f056c443110e25a13",
+      "repository_names": [
+        "go-json",
+        "sonic"
+      ],
+      "repository_slugs": [
+        "bytedance/sonic",
+        "goccy/go-json"
+      ]
+    },
+    "evaluation/quality-2026-10-04/diagnostics/initial-e2e-results.json": {
+      "sha256": "8ddc4602898289d544e949dfafb22472897746ae210e98fcd21dc5d3905288b4",
+      "repository_names": [
+        "axios",
+        "gin"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/quality-2026-10-04/diagnostics/source-coverage-docs-lexical.json": {
+      "sha256": "3518c2a37dbbc87c528dc98bfd215917a9bee572413ccddc2b6ad37892415244",
+      "repository_names": [
+        "fmt",
+        "go-json",
+        "sonic"
+      ],
+      "repository_slugs": [
+        "bytedance/sonic",
+        "fmtlib/fmt",
+        "goccy/go-json"
+      ]
+    },
+    "evaluation/quality-2026-10-04/diagnostics/source-coverage-docs-neural.json": {
+      "sha256": "ef1514c166aad5ff8372f29481ffd07e829f4ab6cd1c300828c534bd8919dc12",
+      "repository_names": [
+        "fmt",
+        "go-json",
+        "sonic",
+        "validator"
+      ],
+      "repository_slugs": [
+        "bytedance/sonic",
+        "fmtlib/fmt",
+        "go-playground/validator",
+        "goccy/go-json"
+      ]
+    },
+    "evaluation/quality-2026-10-04/diagnostics/source-coverage-final-default.json": {
+      "sha256": "76bb1bf098543f7fc2d3bf7bc2786b16b2f7d2a5b72aec20ae1dd06aa60b0b61",
+      "repository_names": [
+        "go-json",
+        "sonic"
+      ],
+      "repository_slugs": [
+        "bytedance/sonic",
+        "goccy/go-json"
+      ]
+    },
+    "evaluation/quality-2026-10-04/diagnostics/source-coverage-final-lexical.json": {
+      "sha256": "08b2950c3f91eb9b243761ca77bd7cde04ea3864e07544c02e62ed36bf11a01f",
+      "repository_names": [
+        "fmt",
+        "go-json",
+        "sonic"
+      ],
+      "repository_slugs": [
+        "bytedance/sonic",
+        "fmtlib/fmt",
+        "goccy/go-json"
+      ]
+    },
+    "evaluation/quality-2026-10-04/diagnostics/source-coverage-final.json": {
+      "sha256": "d666df546c878b3efd78049fc77577347a8da1698f8b4288bcc24726290797e0",
+      "repository_names": [
+        "fmt",
+        "go-json",
+        "sonic"
+      ],
+      "repository_slugs": [
+        "bytedance/sonic",
+        "fmtlib/fmt",
+        "goccy/go-json"
+      ]
+    },
+    "evaluation/quality-2026-10-04/diagnostics/source-coverage-lexical-selected.json": {
+      "sha256": "0e33752df1681098747eda3a28f6cd8bacb4aefd0514bed5a86102a484430696",
+      "repository_names": [
+        "fmt",
+        "go-json",
+        "sonic"
+      ],
+      "repository_slugs": [
+        "bytedance/sonic",
+        "fmtlib/fmt",
+        "goccy/go-json"
+      ]
+    },
+    "evaluation/quality-2026-10-04/diagnostics/source-coverage-neural-selected.json": {
+      "sha256": "396e918eb8a1f443a58b592bedf7ee25e5d4e9652a4a6799964c9c5d10913862",
+      "repository_names": [
+        "axios",
+        "fluentvalidation",
+        "go-json",
+        "sonic",
+        "validator"
+      ],
+      "repository_slugs": [
+        "axios/axios",
+        "bytedance/sonic",
+        "fluentvalidation/fluentvalidation",
+        "go-playground/validator",
+        "goccy/go-json"
+      ]
+    },
+    "evaluation/quality-2026-10-04/diagnostics/source-coverage-neural.json": {
+      "sha256": "20e4fa510546cd23392de0681bb0d0eb7b1d5bf2af3173583f8cb90284228692",
+      "repository_names": [
+        "fmt",
+        "go-json",
+        "sonic",
+        "validator"
+      ],
+      "repository_slugs": [
+        "bytedance/sonic",
+        "fmtlib/fmt",
+        "go-playground/validator",
+        "goccy/go-json"
+      ]
+    },
+    "evaluation/quality-2026-10-04/diagnostics/source-coverage-release.json": {
+      "sha256": "06ec9ac501a0fe7f345ae4486526240f5b0096fbdcfcfc560bf07a6a8e790752",
+      "repository_names": [
+        "go-json",
+        "sonic"
+      ],
+      "repository_slugs": [
+        "bytedance/sonic",
+        "goccy/go-json"
+      ]
+    },
+    "evaluation/quality-2026-10-04/diagnostics/source-coverage-selected.json": {
+      "sha256": "0317e4c3343af6e091deed369808d1f025b38747119676fb9834273cbc000066",
+      "repository_names": [
+        "fmt",
+        "go-json",
+        "sonic"
+      ],
+      "repository_slugs": [
+        "bytedance/sonic",
+        "fmtlib/fmt",
+        "goccy/go-json"
+      ]
+    },
+    "evaluation/quality-2026-10-04/final-corrections/questions.json": {
+      "sha256": "d5ea03c82a383566af74a89bd1f2b963d8f36edf7e5e07443ea5a7e2ad423f5d",
+      "repository_names": [
+        "fluentvalidation",
+        "fmt",
+        "gin"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/quality-2026-10-04/final-corrections/results.json": {
+      "sha256": "053a2f4f91e7cedc2f4f0ce9e6e51020ecdd94611ba7e6dc8d11434a9cafbc89",
+      "repository_names": [
+        "fluentvalidation",
+        "fmt",
+        "gin",
+        "validator"
+      ],
+      "repository_slugs": [
+        "go-playground/validator"
+      ]
+    },
+    "evaluation/quality-2026-10-04/final-corrections/snapshots.json": {
+      "sha256": "abae245914d25c05662ac10104d13230fe8f87d15ee7de34c54938da37ee43eb",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin"
+      ],
+      "repository_slugs": [
+        "axios/axios",
+        "clap-rs/clap",
+        "fluentvalidation/fluentvalidation",
+        "fmtlib/fmt",
+        "gin-gonic/gin"
+      ]
+    },
+    "evaluation/quality-2026-10-04/final-guard-validation/questions.json": {
+      "sha256": "6869ef812c45285ce9729dca1091e787ba2ef5f7a84b5178710832f97e7081b2",
+      "repository_names": [
+        "fluentvalidation",
+        "zod"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/quality-2026-10-04/final-guard-validation/results.json": {
+      "sha256": "69c490904a83238a94881caa09c581182b21b4fca8452f137c99c3cc722b808d",
+      "repository_names": [
+        "fluentvalidation",
+        "zod"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/quality-2026-10-04/final-guard-validation/snapshots.json": {
+      "sha256": "c2323c498e5a06798d82457bc2ed7a216b867b43a0b05e0771f16fb677788be4",
+      "repository_names": [
+        "fluentvalidation",
+        "zod"
+      ],
+      "repository_slugs": [
+        "colinhacks/zod",
+        "fluentvalidation/fluentvalidation"
+      ]
+    },
+    "evaluation/quality-2026-10-04/final-rechecks/questions.json": {
+      "sha256": "a63f5737a41b60bf2528807bcd87adb58be15277a928f61cf1dd323815d127ac",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/quality-2026-10-04/final-rechecks/results.json": {
+      "sha256": "91c259f2e96e2c302694102632241ef386b8ce228cc9d3cbe9a3977a79fadfd1",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin",
+        "validator"
+      ],
+      "repository_slugs": [
+        "go-playground/validator"
+      ]
+    },
+    "evaluation/quality-2026-10-04/final-rechecks/snapshots.json": {
+      "sha256": "abae245914d25c05662ac10104d13230fe8f87d15ee7de34c54938da37ee43eb",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin"
+      ],
+      "repository_slugs": [
+        "axios/axios",
+        "clap-rs/clap",
+        "fluentvalidation/fluentvalidation",
+        "fmtlib/fmt",
+        "gin-gonic/gin"
+      ]
+    },
+    "evaluation/quality-2026-10-04/questions.json": {
+      "sha256": "5d6f913b38d8e98fa24f1db4ecd5aae17dae730ae69375e2b8ab5cd2e5c5e298",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/quality-2026-10-04/results.json": {
+      "sha256": "20fdf73ff62007da1336c124022bc7bb118ec0f6ecdb4d50e323f546b9d128b1",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin",
+        "go-json",
+        "sonic",
+        "validator"
+      ],
+      "repository_slugs": [
+        "bytedance/sonic",
+        "go-playground/validator",
+        "goccy/go-json"
+      ]
+    },
+    "evaluation/quality-2026-10-04/snapshots.json": {
+      "sha256": "abae245914d25c05662ac10104d13230fe8f87d15ee7de34c54938da37ee43eb",
+      "repository_names": [
+        "axios",
+        "clap",
+        "fluentvalidation",
+        "fmt",
+        "gin"
+      ],
+      "repository_slugs": [
+        "axios/axios",
+        "clap-rs/clap",
+        "fluentvalidation/fluentvalidation",
+        "fmtlib/fmt",
+        "gin-gonic/gin"
+      ]
+    },
+    "evaluation/quality-holdout-2026-10-04/questions.json": {
+      "sha256": "62245fa77f4ebc209e2862a8bdefd562b052cce3c21c3cabe30ea0499d0bf2ad",
+      "repository_names": [
+        "itsdangerous",
+        "zod"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/quality-holdout-2026-10-04/results.json": {
+      "sha256": "20255b2e1e6638fb5afce9c0e3a5b153b99709643ef890254ff86e08259cf1e3",
+      "repository_names": [
+        "itsdangerous",
+        "zod"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/quality-holdout-2026-10-04/snapshots.json": {
+      "sha256": "910f7897f3dd6e104f07d5a428951248969d0e669efaf28934d52c5eb1d44c30",
+      "repository_names": [
+        "itsdangerous",
+        "zod"
+      ],
+      "repository_slugs": [
+        "colinhacks/zod",
+        "pallets/itsdangerous"
+      ]
+    },
+    "evaluation/reference-snapshots-v1.json": {
+      "sha256": "a4a69ab4372c5426e0a2423747b41940e5a0ee183d7344b0c623c3f2b413c6e7",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/repairs/README.md": {
+      "sha256": "99d3a02bea98c36c39a37d9a4b5423bf41f61e0ac37a7af401271e75300c54fc",
+      "repository_names": [
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/repairs/fixture-commons/result.json": {
+      "sha256": "7578dae0c7ba66382e68716b010a5d53e590d4e42aec48ebbf0dd145c538ec9b",
+      "repository_names": [
+        "commons-lang"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/repairs/fixture-commons/tasks.jsonl": {
+      "sha256": "09e4c44816812b7955407586408d22a45d7c5e33d57259351b50aa9f6d40bebc",
+      "repository_names": [
+        "commons-lang"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/behavior-final/questions.json": {
+      "sha256": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/behavior-final/results.json": {
+      "sha256": "e686629dd9f61ff83ad8501a00f9daf6017415fc447e05dec21481c9ef028103",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/behavior-final/snapshots.json": {
+      "sha256": "cb2ead6126b9e2a01915cad6e9230c9dbf46295923ae4dd3a9a28a77b3ff9749",
+      "repository_names": [
+        "boltons",
+        "tenacity"
+      ],
+      "repository_slugs": [
+        "jd/tenacity",
+        "mahmoud/boltons"
+      ]
+    },
+    "evaluation/requirements-2026-10-06/comparison-cases.jsonl": {
+      "sha256": "19ed0491d2011d5c46e7759ea1dc76cbcb978638f9737a53c02f65017a4f077b",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/holdout/execution-final.json": {
+      "sha256": "95b15a6c365a8276eb007dacc76c1782c5508000a62a1db8693ff011e9364f49",
+      "repository_names": [
+        "anyio",
+        "pluggy"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/holdout/execution-fixed.json": {
+      "sha256": "aaf1d66765d704e60d9b5bfb0f1bdf66d0e5026fbaab18958414685688a7669f",
+      "repository_names": [
+        "anyio",
+        "pluggy"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/holdout/execution-isolated.json": {
+      "sha256": "fe6b5acc776969343f70bdfeee9ec37129aa07744eeafc900c8f311ac9733642",
+      "repository_names": [
+        "anyio",
+        "pluggy"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/holdout/execution.json": {
+      "sha256": "e4bece5aa81dd92880cd720d65a790f114fa750e243ec5f5ec8fa20aa2aa464c",
+      "repository_names": [
+        "anyio",
+        "pluggy"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/holdout/pending-review-pack-final.jsonl": {
+      "sha256": "af5e495dbc800a76140a8c4baa2a5db49017e9fa7e66513dc1b79592e954c9b4",
+      "repository_names": [
+        "anyio",
+        "pluggy"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/holdout/pending-review-pack.jsonl": {
+      "sha256": "3b0d4b26684d13dadb41948e4c86f7c38cc2c5fd7742a3fa3526e1a7640f056b",
+      "repository_names": [
+        "anyio",
+        "pluggy"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/holdout/questions.json": {
+      "sha256": "5e86109ad8dab67535dfbcd6a045beb3347da4eb6efcc662346e3f3480ae7618",
+      "repository_names": [
+        "anyio",
+        "pluggy"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/holdout/results.json": {
+      "sha256": "b07e172753716377cbc3999c133cc132433c82328299fa0da8a8edba4de25dc7",
+      "repository_names": [
+        "anyio",
+        "pluggy"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/holdout/review-sources.jsonl": {
+      "sha256": "dd29581be080ab44b20e9269327c3f306ee431d887cb77b8ef73956a8871c20d",
+      "repository_names": [
+        "anyio",
+        "pluggy"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/holdout/snapshots.json": {
+      "sha256": "0d607a4c515c9725ce75bc73494fb09024075141a04ba1b74223461d00a32391",
+      "repository_names": [
+        "anyio",
+        "pluggy"
+      ],
+      "repository_slugs": [
+        "agronholm/anyio",
+        "pytest-dev/pluggy"
+      ]
+    },
+    "evaluation/requirements-2026-10-06/licenses/provenance.json": {
+      "sha256": "9f2d819886f28b9a8d166e9623e611f0c65f5c102456c5d300839cca4b31c2ca",
+      "repository_names": [
+        "anyio",
+        "boltons",
+        "networkx",
+        "pluggy",
+        "tenacity"
+      ],
+      "repository_slugs": [
+        "agronholm/anyio",
+        "jd/tenacity",
+        "mahmoud/boltons",
+        "networkx/networkx",
+        "pytest-dev/pluggy"
+      ]
+    },
+    "evaluation/requirements-2026-10-06/model-comparison.json": {
+      "sha256": "eb5156baa9813bf8e0337db67c4df4257c21fea449d9fb534e25f8486741463a",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/networkx/pending-review-pack.jsonl": {
+      "sha256": "0c265e49eab9c0607cf182c8b6e86e79385869c298dfe70a1cd3f9801e8c0056",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/networkx/questions.json": {
+      "sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/networkx/results.json": {
+      "sha256": "0ea4e2f19cbbb146fae7e2bccebf543ca19688d1cd99439eac9029130b30adbc",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/networkx/review-sources.jsonl": {
+      "sha256": "bd8385b3f552ec5e88fb98e87642c357fc2f89e955d4bc4af95651afd730b872",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/networkx/snapshots.json": {
+      "sha256": "a21d75d84ee7661aba0f1de13486bde81c8597d6cfa2e019aed852019c795bb2",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": [
+        "networkx/networkx"
+      ]
+    },
+    "evaluation/requirements-2026-10-06/networkx-final/pending-review-pack.jsonl": {
+      "sha256": "84ccff11123666a22102b6b84c8c693e31c2d22f9fd077a1b8bbe9e0cdc67ee3",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/networkx-final/questions.json": {
+      "sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/networkx-final/results.json": {
+      "sha256": "8bc4c515ce1f5b65cfd2d647c3cb3ee22af66b9d5ac1fe3cda94d1d82cc0d019",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/networkx-final/snapshots.json": {
+      "sha256": "a21d75d84ee7661aba0f1de13486bde81c8597d6cfa2e019aed852019c795bb2",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": [
+        "networkx/networkx"
+      ]
+    },
+    "evaluation/requirements-2026-10-06/networkx-initial-partial/questions.json": {
+      "sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/networkx-initial-partial/results.json": {
+      "sha256": "cb593f95fe7155028841933d6f7863e32cfdeff02be7f229fc90f11d7cdec4f8",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/requirements-2026-10-06/networkx-initial-partial/snapshots.json": {
+      "sha256": "a21d75d84ee7661aba0f1de13486bde81c8597d6cfa2e019aed852019c795bb2",
+      "repository_names": [
+        "networkx"
+      ],
+      "repository_slugs": [
+        "networkx/networkx"
+      ]
+    },
+    "evaluation/retrieval-candidate.json": {
+      "sha256": "1bc98cddd351423f4c42f1f02bf1567abe6b3e67ef77a6e23884aefbcd31b41d",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/retrieval-kind-candidate.json": {
+      "sha256": "bc616d6ed65e9be35a6eeb549a416f12e17cb0fca1343f52ffaa5272c87bf820",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/review-queue/commons-lang.jsonl": {
+      "sha256": "40ee94d39d2dc9e6ed4de5867309a660ec8a90a313feae1f48335d0b66206ff0",
+      "repository_names": [
+        "commons-lang"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/review-queue/flask.jsonl": {
+      "sha256": "78b74d1dd9dfc01b3c0a1049c0a835544c6d57a491b45ada35afc1861d220035",
+      "repository_names": [
+        "flask"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/review-queue/httpx.jsonl": {
+      "sha256": "4b0f911c9ad2b17970069ad512b9205ef52f836547e59123075906b067c7d063",
+      "repository_names": [
+        "httpx",
+        "trio"
+      ],
+      "repository_slugs": [
+        "python-trio/trio"
+      ]
+    },
+    "evaluation/review-queue/mockito.jsonl": {
+      "sha256": "87c771c46be567a6ff1e20440f949628cdc302471d0a3e3929c39fa0ad51c9e7",
+      "repository_names": [
+        "mockito"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/review-queue/petclinic.jsonl": {
+      "sha256": "2637dd1191d0efbb20405a720a282b68ff7b06976ce06b03047f031155573687",
+      "repository_names": [
+        "petclinic",
+        "spring-boot"
+      ],
+      "repository_slugs": [
+        "spring-projects/spring-boot"
+      ]
+    },
+    "evaluation/review-queue/pytest.jsonl": {
+      "sha256": "4b0b2ad88a5e276882a0a8278dde023e48b48b46e1cbe2076912f3b7e64ba1d2",
+      "repository_names": [
+        "pytest"
+      ],
+      "repository_slugs": [
+        "pytest-dev/pytest"
+      ]
+    },
+    "evaluation/review-queue/requests.jsonl": {
+      "sha256": "8470dc88d37cd667b819ac8eac3ee7c043db813ef00f41281988d42bc033655e",
+      "repository_names": [
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/review-queue/rich.jsonl": {
+      "sha256": "d1a5d7b087540442c9769333d51ae9ef507e33bceb5e8bfbbf313eacc1924990",
+      "repository_names": [
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/review-queue-testrepos/django.jsonl": {
+      "sha256": "7da9d3a7ff217fd03991496f1b5eb50abee0d55dd0b01232c8492bf1a45a3634",
+      "repository_names": [
+        "django"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/review-queue-testrepos/elasticsearch-java.jsonl": {
+      "sha256": "fd190d8581a6f6cf50228efe55c3858ea8a651f400002ef46e72c6d41664ea9d",
+      "repository_names": [
+        "elasticsearch-java"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/review-queue-testrepos/fastapi.jsonl": {
+      "sha256": "59d13cec47f1d50bb86e5d023634f5499260f8cbda3f010fa6a88d27140830ae",
+      "repository_names": [
+        "fastapi"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/review-queue-testrepos/numpy.jsonl": {
+      "sha256": "5f497d88af99ad83623fbee1d3d175729fdf878eed813414a94ddac93e75be82",
+      "repository_names": [
+        "distributed",
+        "numpy"
+      ],
+      "repository_slugs": [
+        "dask/distributed"
+      ]
+    },
+    "evaluation/review-queue-testrepos/pytorch.jsonl": {
+      "sha256": "91812e1a5263d257d9366e0b359acc701aec3762862436d5a2f3ed66f8327323",
+      "repository_names": [
+        "pytorch"
+      ],
+      "repository_slugs": [
+        "pytorch/pytorch"
+      ]
+    },
+    "evaluation/review-queue-testrepos/scikit-learn.jsonl": {
+      "sha256": "c990dd3b2c2fd345398f1d088861b3f181a8cc0be665564682a64e90b8a8f94f",
+      "repository_names": [
+        "scikit-learn"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/review-queue-testrepos/spring-data-elasticsearch.jsonl": {
+      "sha256": "84c95e6de7ee4d5412061534ccaeeb986c3fcf499f0f40edb5b5a601fd801b8c",
+      "repository_names": [
+        "spring-data-elasticsearch"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/training-repository-catalog.json": {
+      "sha256": "d67ec65ff5f856862f4398f85c4ef52830ff16aacd1c12f90b1927db6001d87d",
+      "repository_names": [
+        "commons-lang",
+        "django",
+        "elasticsearch-java",
+        "fastapi",
+        "flask",
+        "httpx",
+        "mockito",
+        "numpy",
+        "pytest",
+        "pytorch",
+        "requests",
+        "rich",
+        "scikit-learn",
+        "spring-data-elasticsearch",
+        "spring-petclinic"
+      ],
+      "repository_slugs": [
+        "apache/commons-lang",
+        "django/django",
+        "elastic/elasticsearch-java",
+        "encode/httpx",
+        "fastapi/fastapi",
+        "mockito/mockito",
+        "numpy/numpy",
+        "pallets/flask",
+        "psf/requests",
+        "pytest-dev/pytest",
+        "pytorch/pytorch",
+        "scikit-learn/scikit-learn",
+        "spring-projects/spring-data-elasticsearch",
+        "spring-projects/spring-petclinic",
+        "textualize/rich"
+      ]
+    },
+    "evaluation/training-repository-snapshots.json": {
+      "sha256": "f6828bcee736bfce6ad11f05cd6edf4a811618406963572efde60db38e0c1900",
+      "repository_names": [
+        "commons-lang",
+        "django",
+        "elasticsearch-java",
+        "fastapi",
+        "flask",
+        "httpx",
+        "mockito",
+        "numpy",
+        "petclinic",
+        "pytest",
+        "pytorch",
+        "requests",
+        "rich",
+        "scikit-learn",
+        "spring-data-elasticsearch",
+        "spring-petclinic"
+      ],
+      "repository_slugs": [
+        "apache/commons-lang",
+        "django/django",
+        "elastic/elasticsearch-java",
+        "encode/httpx",
+        "fastapi/fastapi",
+        "mockito/mockito",
+        "numpy/numpy",
+        "pallets/flask",
+        "psf/requests",
+        "pytest-dev/pytest",
+        "pytorch/pytorch",
+        "scikit-learn/scikit-learn",
+        "spring-projects/spring-data-elasticsearch",
+        "spring-projects/spring-petclinic",
+        "textualize/rich"
+      ]
+    },
+    "evaluation/transfer-training/adapter-holdout.json": {
+      "sha256": "f10d7d96c7105d58904c4f05c2d6800047c286bd2da6b2b1190be39bcef353d3",
+      "repository_names": [
+        "click",
+        "commons-collections",
+        "junit4",
+        "urllib3"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/transfer-training/adapter-step20-holdout.json": {
+      "sha256": "511fa1d9d528b0b23fb3355a3709e780c79f1e8b62d865504f25c969a9df14b5",
+      "repository_names": [
+        "click",
+        "commons-collections",
+        "junit4",
+        "urllib3"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/transfer-training/baseline-holdout.json": {
+      "sha256": "d71f629e0d74018c50c9b8eb363f067518d0117fdbe77cc0acd449a86eaef963",
+      "repository_names": [
+        "click",
+        "commons-collections",
+        "junit4",
+        "urllib3"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/unanswerable-postguard.jsonl": {
+      "sha256": "060de2acc5ba32a2010f5f8f216b67b6ae20fba3b689333286db1ab96a194544",
+      "repository_names": [
+        "commons-lang",
+        "flask",
+        "httpx",
+        "mockito",
+        "petclinic",
+        "pytest",
+        "requests",
+        "rich"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/unanswerable-smoke.jsonl": {
+      "sha256": "3cc3c01d044431af0ac29786f386207671ebbb4794ab3b512f0084806261354b",
+      "repository_names": [
+        "flask",
+        "requests"
+      ],
+      "repository_slugs": [
+        "psf/requests"
+      ]
+    },
+    "evaluation/workflow-cases.jsonl": {
+      "sha256": "45f9b4c6398e8e2633492d0f0cabe5bfb0aa606fcf48a36f071238e8bc980f12",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    },
+    "evaluation/workflow-retrieval.json": {
+      "sha256": "7fa5bae89e4ddd241e83e58fa0a0c19328e3dfb7e10a221ccc307472bd9acf5e",
+      "repository_names": [
+        "httpx",
+        "mockito",
+        "pytest",
+        "requests"
+      ],
+      "repository_slugs": []
+    }
+  }
+}

@@ -174,7 +174,9 @@ export default function LegacyVerificationPage({
           ) : (
             <Terminal size={16} />
           )}
-          Run verification
+          {patch && Object.keys(proposal?.extra_tests || {}).length
+            ? 'Run regression'
+            : 'Run verification'}
         </button>
       </div>
       <p className="muted-note">

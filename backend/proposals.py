@@ -155,6 +155,14 @@ def validate_proposal(data, repo_id, language="python", allowed_paths=None):
                 continue
             if not before.endswith("\n") or not after.endswith("\n"):
                 raise ValueError("Source edits require files ending with a newline.")
+            if detect_language(path) == "python":
+                try:
+                    ast.parse(after, filename=path)
+                except SyntaxError as exc:
+                    raise ValueError(
+                        f"Source edit creates invalid Python in {path}:{exc.lineno}: {exc.msg}. "
+                        "Preserve the indentation of the full edited file."
+                    ) from exc
             lines = list(
                 difflib.unified_diff(
                     before.splitlines(keepends=True),
@@ -323,7 +331,13 @@ def propose(repo_id, request_text, test_only=False):
                     )
                     + "For a code change, use edits: copy each old snippet EXACTLY from an existing "
                     "cited source file in the evidence list and provide its replacement as new. "
-                    "Do not invent a file path. The old snippet must "
+                    + (
+                        "For Python, copy complete lines including leading spaces in old. In new, "
+                        "preserve the file's indentation on every line, including the first. "
+                        if language == "python"
+                        else ""
+                    )
+                    + "Do not invent a file path. The old snippet must "
                     "occur exactly once in that file. DevPilot will construct the git diff. "
                     "Use the repository's existing test conventions and license header if shown. "
                     + (

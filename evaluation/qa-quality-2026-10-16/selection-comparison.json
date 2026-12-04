@@ -1,0 +1,1341 @@
+{
+  "baseline": "evaluation/qa-quality-2026-10-16/crossfile-summary.json",
+  "candidate": "evaluation/qa-quality-2026-10-16/selection-off-summary.json",
+  "baseline_backend_hashes": {
+    "networkx": {
+      "model": "qwen2.5-coder:14b",
+      "embedding_model": "nomic-embed-text:latest",
+      "questions_sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "backend_hashes_sha256": "c27dd8019af03008a9f9abe11c780f9da5101dace5ebdbca16d381d256171fea",
+      "repeats": 1,
+      "backend_unchanged": true
+    },
+    "behavior": {
+      "model": "qwen2.5-coder:14b",
+      "embedding_model": "nomic-embed-text:latest",
+      "questions_sha256": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+      "backend_hashes_sha256": "c27dd8019af03008a9f9abe11c780f9da5101dace5ebdbca16d381d256171fea",
+      "repeats": 1,
+      "backend_unchanged": true
+    }
+  },
+  "candidate_backend_hashes": {
+    "networkx": {
+      "model": "qwen2.5-coder:14b",
+      "embedding_model": "nomic-embed-text:latest",
+      "questions_sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "backend_hashes_sha256": "c27dd8019af03008a9f9abe11c780f9da5101dace5ebdbca16d381d256171fea",
+      "repeats": 1,
+      "backend_unchanged": true
+    },
+    "behavior": {
+      "model": "qwen2.5-coder:14b",
+      "embedding_model": "nomic-embed-text:latest",
+      "questions_sha256": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+      "backend_hashes_sha256": "c27dd8019af03008a9f9abe11c780f9da5101dace5ebdbca16d381d256171fea",
+      "repeats": 1,
+      "backend_unchanged": true
+    }
+  },
+  "baseline_aggregate": {
+    "scheduled": 10,
+    "completed": 10,
+    "failed_or_missing": [],
+    "unavailable": [],
+    "missing_reviews": [],
+    "answerable_denominator": 7,
+    "reviewed_answerable": 7,
+    "unanswerable_denominator": 3,
+    "required_evidence": {
+      "indexed": {
+        "hits": 51,
+        "denominator": 51,
+        "recall": 1.0,
+        "all_required_cases": 7,
+        "case_denominator": 7
+      },
+      "retrieved": {
+        "hits": 49,
+        "denominator": 51,
+        "recall": 0.9608,
+        "all_required_cases": 6,
+        "case_denominator": 7
+      },
+      "selected": {
+        "hits": 49,
+        "denominator": 51,
+        "recall": 0.9608,
+        "all_required_cases": 6,
+        "case_denominator": 7
+      },
+      "read": {
+        "hits": 49,
+        "denominator": 51,
+        "recall": 0.9608,
+        "all_required_cases": 6,
+        "case_denominator": 7
+      },
+      "context": {
+        "hits": 42,
+        "denominator": 51,
+        "recall": 0.8235,
+        "all_required_cases": 2,
+        "case_denominator": 7
+      },
+      "cited": {
+        "hits": 25,
+        "denominator": 51,
+        "recall": 0.4902,
+        "all_required_cases": 0,
+        "case_denominator": 7
+      }
+    },
+    "covered_details": {
+      "count": 27,
+      "denominator": 43,
+      "rate": 0.6279
+    },
+    "fully_adequate": {
+      "count": 1,
+      "denominator": 7,
+      "rate": 0.1429
+    },
+    "unsupported_claims": {
+      "count": 4,
+      "reviewed_claim_denominator": 36,
+      "rate": 0.1111,
+      "answers_with_any": 3,
+      "answer_denominator": 7
+    },
+    "abstention": {
+      "correct": 3,
+      "unanswerable_denominator": 3,
+      "correct_rate": 1.0,
+      "false": 0,
+      "answerable_denominator": 7,
+      "false_rate": 0.0
+    },
+    "latency": {
+      "answerable_end_to_end_ms": {
+        "count": 7,
+        "p50": 129276,
+        "p95": 324053.8
+      },
+      "end_to_end_ms": {
+        "count": 10,
+        "p50": 112783.0,
+        "p95": 319911.7
+      },
+      "generation_ms": {
+        "count": 7,
+        "p50": 80367,
+        "p95": 218876.2
+      },
+      "initial_retrieval_ms": {
+        "count": 7,
+        "p50": 547,
+        "p95": 1853.8
+      },
+      "review_ms": {
+        "count": 7,
+        "p50": 47324,
+        "p95": 108951.2
+      },
+      "source_reading_ms": {
+        "count": 7,
+        "p50": 1565,
+        "p95": 3935.7
+      },
+      "validation_ms": {
+        "count": 7,
+        "p50": 9,
+        "p95": 20.0
+      }
+    },
+    "cases": [
+      {
+        "case_id": "networkx-easy",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 3,
+        "required_details": 4,
+        "unsupported_claims": 0,
+        "fully_adequate": false,
+        "correct": true
+      },
+      {
+        "case_id": "networkx-medium",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 2,
+        "required_details": 5,
+        "unsupported_claims": 2,
+        "fully_adequate": false,
+        "correct": false
+      },
+      {
+        "case_id": "networkx-hard",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 4,
+        "required_details": 8,
+        "unsupported_claims": 0,
+        "fully_adequate": false,
+        "correct": true
+      },
+      {
+        "case_id": "networkx-guard",
+        "status": "completed",
+        "answerable": false,
+        "abstained": true,
+        "abstention_correct": true
+      },
+      {
+        "case_id": "tenacity-result",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 5,
+        "required_details": 5,
+        "unsupported_claims": 0,
+        "fully_adequate": true,
+        "correct": true
+      },
+      {
+        "case_id": "tenacity-cause",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 6,
+        "required_details": 7,
+        "unsupported_claims": 1,
+        "fully_adequate": false,
+        "correct": false
+      },
+      {
+        "case_id": "boltons-path",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 4,
+        "required_details": 7,
+        "unsupported_claims": 1,
+        "fully_adequate": false,
+        "correct": false
+      },
+      {
+        "case_id": "boltons-cache",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 3,
+        "required_details": 7,
+        "unsupported_claims": 0,
+        "fully_adequate": false,
+        "correct": true
+      },
+      {
+        "case_id": "tenacity-guard",
+        "status": "completed",
+        "answerable": false,
+        "abstained": true,
+        "abstention_correct": true
+      },
+      {
+        "case_id": "boltons-guard",
+        "status": "completed",
+        "answerable": false,
+        "abstained": true,
+        "abstention_correct": true
+      }
+    ]
+  },
+  "candidate_aggregate": {
+    "scheduled": 10,
+    "completed": 10,
+    "failed_or_missing": [],
+    "unavailable": [],
+    "missing_reviews": [],
+    "answerable_denominator": 7,
+    "reviewed_answerable": 7,
+    "unanswerable_denominator": 3,
+    "required_evidence": {
+      "indexed": {
+        "hits": 51,
+        "denominator": 51,
+        "recall": 1.0,
+        "all_required_cases": 7,
+        "case_denominator": 7
+      },
+      "retrieved": {
+        "hits": 49,
+        "denominator": 51,
+        "recall": 0.9608,
+        "all_required_cases": 6,
+        "case_denominator": 7
+      },
+      "selected": {
+        "hits": 49,
+        "denominator": 51,
+        "recall": 0.9608,
+        "all_required_cases": 6,
+        "case_denominator": 7
+      },
+      "read": {
+        "hits": 49,
+        "denominator": 51,
+        "recall": 0.9608,
+        "all_required_cases": 6,
+        "case_denominator": 7
+      },
+      "context": {
+        "hits": 42,
+        "denominator": 51,
+        "recall": 0.8235,
+        "all_required_cases": 2,
+        "case_denominator": 7
+      },
+      "cited": {
+        "hits": 24,
+        "denominator": 51,
+        "recall": 0.4706,
+        "all_required_cases": 0,
+        "case_denominator": 7
+      }
+    },
+    "covered_details": {
+      "count": 27,
+      "denominator": 43,
+      "rate": 0.6279
+    },
+    "fully_adequate": {
+      "count": 1,
+      "denominator": 7,
+      "rate": 0.1429
+    },
+    "unsupported_claims": {
+      "count": 5,
+      "reviewed_claim_denominator": 36,
+      "rate": 0.1389,
+      "answers_with_any": 3,
+      "answer_denominator": 7
+    },
+    "abstention": {
+      "correct": 3,
+      "unanswerable_denominator": 3,
+      "correct_rate": 1.0,
+      "false": 0,
+      "answerable_denominator": 7,
+      "false_rate": 0.0
+    },
+    "latency": {
+      "answerable_end_to_end_ms": {
+        "count": 7,
+        "p50": 144404,
+        "p95": 339051.7
+      },
+      "end_to_end_ms": {
+        "count": 10,
+        "p50": 134873.0,
+        "p95": 334737.55
+      },
+      "generation_ms": {
+        "count": 7,
+        "p50": 96474,
+        "p95": 236738.6
+      },
+      "initial_retrieval_ms": {
+        "count": 7,
+        "p50": 405,
+        "p95": 1738.0
+      },
+      "review_ms": {
+        "count": 7,
+        "p50": 47621,
+        "p95": 105603.5
+      },
+      "source_reading_ms": {
+        "count": 7,
+        "p50": 87,
+        "p95": 222.5
+      },
+      "validation_ms": {
+        "count": 7,
+        "p50": 13,
+        "p95": 23.1
+      }
+    },
+    "cases": [
+      {
+        "case_id": "networkx-easy",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 3,
+        "required_details": 4,
+        "unsupported_claims": 0,
+        "fully_adequate": false,
+        "correct": true
+      },
+      {
+        "case_id": "networkx-medium",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 2,
+        "required_details": 5,
+        "unsupported_claims": 2,
+        "fully_adequate": false,
+        "correct": false
+      },
+      {
+        "case_id": "networkx-hard",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 4,
+        "required_details": 8,
+        "unsupported_claims": 0,
+        "fully_adequate": false,
+        "correct": true
+      },
+      {
+        "case_id": "networkx-guard",
+        "status": "completed",
+        "answerable": false,
+        "abstained": true,
+        "abstention_correct": true
+      },
+      {
+        "case_id": "tenacity-result",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 5,
+        "required_details": 5,
+        "unsupported_claims": 0,
+        "fully_adequate": true,
+        "correct": true
+      },
+      {
+        "case_id": "tenacity-cause",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 6,
+        "required_details": 7,
+        "unsupported_claims": 2,
+        "fully_adequate": false,
+        "correct": false
+      },
+      {
+        "case_id": "boltons-path",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 4,
+        "required_details": 7,
+        "unsupported_claims": 1,
+        "fully_adequate": false,
+        "correct": false
+      },
+      {
+        "case_id": "boltons-cache",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 3,
+        "required_details": 7,
+        "unsupported_claims": 0,
+        "fully_adequate": false,
+        "correct": true
+      },
+      {
+        "case_id": "tenacity-guard",
+        "status": "completed",
+        "answerable": false,
+        "abstained": true,
+        "abstention_correct": true
+      },
+      {
+        "case_id": "boltons-guard",
+        "status": "completed",
+        "answerable": false,
+        "abstained": true,
+        "abstention_correct": true
+      }
+    ]
+  },
+  "paired_cases": [
+    {
+      "case_id": "networkx-easy",
+      "status": [
+        "completed",
+        "completed"
+      ],
+      "required_evidence": 5,
+      "stage_hits": {
+        "indexed": {
+          "baseline": 5,
+          "candidate": 5
+        },
+        "retrieved": {
+          "baseline": 5,
+          "candidate": 5
+        },
+        "selected": {
+          "baseline": 5,
+          "candidate": 5
+        },
+        "read": {
+          "baseline": 5,
+          "candidate": 5
+        },
+        "context": {
+          "baseline": 4,
+          "candidate": 4
+        }
+      },
+      "selected_required_evidence": {
+        "baseline": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3",
+            "evidence-4",
+            "evidence-5"
+          ],
+          "dropped": []
+        },
+        "candidate": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3",
+            "evidence-4",
+            "evidence-5"
+          ],
+          "dropped": []
+        }
+      },
+      "covered_details": [
+        3,
+        3
+      ],
+      "fully_adequate": [
+        false,
+        false
+      ],
+      "unsupported_claims": [
+        0,
+        0
+      ],
+      "abstained": [
+        false,
+        false
+      ],
+      "elapsed_ms": [
+        304724,
+        318919
+      ],
+      "prompt_tokens": [
+        15784,
+        15784
+      ],
+      "completion_tokens": [
+        2597,
+        2597
+      ],
+      "total_tokens": [
+        18381,
+        18381
+      ]
+    },
+    {
+      "case_id": "networkx-medium",
+      "status": [
+        "completed",
+        "completed"
+      ],
+      "required_evidence": 7,
+      "stage_hits": {
+        "indexed": {
+          "baseline": 7,
+          "candidate": 7
+        },
+        "retrieved": {
+          "baseline": 7,
+          "candidate": 7
+        },
+        "selected": {
+          "baseline": 7,
+          "candidate": 7
+        },
+        "read": {
+          "baseline": 7,
+          "candidate": 7
+        },
+        "context": {
+          "baseline": 7,
+          "candidate": 7
+        }
+      },
+      "selected_required_evidence": {
+        "baseline": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3",
+            "evidence-4",
+            "evidence-5",
+            "evidence-6",
+            "evidence-7"
+          ],
+          "dropped": []
+        },
+        "candidate": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3",
+            "evidence-4",
+            "evidence-5",
+            "evidence-6",
+            "evidence-7"
+          ],
+          "dropped": []
+        }
+      },
+      "covered_details": [
+        2,
+        2
+      ],
+      "fully_adequate": [
+        false,
+        false
+      ],
+      "unsupported_claims": [
+        2,
+        2
+      ],
+      "abstained": [
+        false,
+        false
+      ],
+      "elapsed_ms": [
+        129276,
+        139053
+      ],
+      "prompt_tokens": [
+        7836,
+        7836
+      ],
+      "completion_tokens": [
+        926,
+        926
+      ],
+      "total_tokens": [
+        8762,
+        8762
+      ]
+    },
+    {
+      "case_id": "networkx-hard",
+      "status": [
+        "completed",
+        "completed"
+      ],
+      "required_evidence": 9,
+      "stage_hits": {
+        "indexed": {
+          "baseline": 9,
+          "candidate": 9
+        },
+        "retrieved": {
+          "baseline": 9,
+          "candidate": 9
+        },
+        "selected": {
+          "baseline": 9,
+          "candidate": 9
+        },
+        "read": {
+          "baseline": 9,
+          "candidate": 9
+        },
+        "context": {
+          "baseline": 7,
+          "candidate": 7
+        }
+      },
+      "selected_required_evidence": {
+        "baseline": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3",
+            "evidence-4",
+            "evidence-5",
+            "evidence-6",
+            "evidence-7",
+            "evidence-8",
+            "evidence-9"
+          ],
+          "dropped": []
+        },
+        "candidate": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3",
+            "evidence-4",
+            "evidence-5",
+            "evidence-6",
+            "evidence-7",
+            "evidence-8",
+            "evidence-9"
+          ],
+          "dropped": []
+        }
+      },
+      "covered_details": [
+        4,
+        4
+      ],
+      "fully_adequate": [
+        false,
+        false
+      ],
+      "unsupported_claims": [
+        0,
+        0
+      ],
+      "abstained": [
+        false,
+        false
+      ],
+      "elapsed_ms": [
+        190086,
+        193901
+      ],
+      "prompt_tokens": [
+        12401,
+        8628
+      ],
+      "completion_tokens": [
+        1436,
+        1436
+      ],
+      "total_tokens": [
+        13837,
+        10064
+      ]
+    },
+    {
+      "case_id": "networkx-guard",
+      "status": [
+        "completed",
+        "completed"
+      ],
+      "required_evidence": 0,
+      "stage_hits": {
+        "indexed": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "retrieved": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "selected": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "read": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "context": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      "selected_required_evidence": {
+        "baseline": {
+          "retained": [],
+          "dropped": []
+        },
+        "candidate": {
+          "retained": [],
+          "dropped": []
+        }
+      },
+      "covered_details": [
+        null,
+        null
+      ],
+      "fully_adequate": [
+        null,
+        null
+      ],
+      "unsupported_claims": [
+        null,
+        null
+      ],
+      "abstained": [
+        true,
+        true
+      ],
+      "elapsed_ms": [
+        0,
+        0
+      ],
+      "prompt_tokens": [
+        null,
+        null
+      ],
+      "completion_tokens": [
+        null,
+        null
+      ],
+      "total_tokens": [
+        null,
+        null
+      ]
+    },
+    {
+      "case_id": "tenacity-result",
+      "status": [
+        "completed",
+        "completed"
+      ],
+      "required_evidence": 6,
+      "stage_hits": {
+        "indexed": {
+          "baseline": 6,
+          "candidate": 6
+        },
+        "retrieved": {
+          "baseline": 6,
+          "candidate": 6
+        },
+        "selected": {
+          "baseline": 6,
+          "candidate": 6
+        },
+        "read": {
+          "baseline": 6,
+          "candidate": 6
+        },
+        "context": {
+          "baseline": 6,
+          "candidate": 6
+        }
+      },
+      "selected_required_evidence": {
+        "baseline": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3",
+            "evidence-4",
+            "evidence-5",
+            "evidence-6"
+          ],
+          "dropped": []
+        },
+        "candidate": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3",
+            "evidence-4",
+            "evidence-5",
+            "evidence-6"
+          ],
+          "dropped": []
+        }
+      },
+      "covered_details": [
+        5,
+        5
+      ],
+      "fully_adequate": [
+        true,
+        true
+      ],
+      "unsupported_claims": [
+        0,
+        0
+      ],
+      "abstained": [
+        false,
+        false
+      ],
+      "elapsed_ms": [
+        91358,
+        115538
+      ],
+      "prompt_tokens": [
+        5418,
+        6056
+      ],
+      "completion_tokens": [
+        996,
+        932
+      ],
+      "total_tokens": [
+        6414,
+        6988
+      ]
+    },
+    {
+      "case_id": "tenacity-cause",
+      "status": [
+        "completed",
+        "completed"
+      ],
+      "required_evidence": 7,
+      "stage_hits": {
+        "indexed": {
+          "baseline": 7,
+          "candidate": 7
+        },
+        "retrieved": {
+          "baseline": 7,
+          "candidate": 7
+        },
+        "selected": {
+          "baseline": 7,
+          "candidate": 7
+        },
+        "read": {
+          "baseline": 7,
+          "candidate": 7
+        },
+        "context": {
+          "baseline": 4,
+          "candidate": 4
+        }
+      },
+      "selected_required_evidence": {
+        "baseline": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3",
+            "evidence-4",
+            "evidence-5",
+            "evidence-6",
+            "evidence-7"
+          ],
+          "dropped": []
+        },
+        "candidate": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3",
+            "evidence-4",
+            "evidence-5",
+            "evidence-6",
+            "evidence-7"
+          ],
+          "dropped": []
+        }
+      },
+      "covered_details": [
+        6,
+        6
+      ],
+      "fully_adequate": [
+        false,
+        false
+      ],
+      "unsupported_claims": [
+        1,
+        2
+      ],
+      "abstained": [
+        false,
+        false
+      ],
+      "elapsed_ms": [
+        118830,
+        144404
+      ],
+      "prompt_tokens": [
+        7866,
+        7701
+      ],
+      "completion_tokens": [
+        1086,
+        1108
+      ],
+      "total_tokens": [
+        8952,
+        8809
+      ]
+    },
+    {
+      "case_id": "boltons-path",
+      "status": [
+        "completed",
+        "completed"
+      ],
+      "required_evidence": 8,
+      "stage_hits": {
+        "indexed": {
+          "baseline": 8,
+          "candidate": 8
+        },
+        "retrieved": {
+          "baseline": 8,
+          "candidate": 8
+        },
+        "selected": {
+          "baseline": 8,
+          "candidate": 8
+        },
+        "read": {
+          "baseline": 8,
+          "candidate": 8
+        },
+        "context": {
+          "baseline": 7,
+          "candidate": 7
+        }
+      },
+      "selected_required_evidence": {
+        "baseline": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3",
+            "evidence-4",
+            "evidence-5",
+            "evidence-6",
+            "evidence-7",
+            "evidence-8"
+          ],
+          "dropped": []
+        },
+        "candidate": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3",
+            "evidence-4",
+            "evidence-5",
+            "evidence-6",
+            "evidence-7",
+            "evidence-8"
+          ],
+          "dropped": []
+        }
+      },
+      "covered_details": [
+        4,
+        4
+      ],
+      "fully_adequate": [
+        false,
+        false
+      ],
+      "unsupported_claims": [
+        1,
+        1
+      ],
+      "abstained": [
+        false,
+        false
+      ],
+      "elapsed_ms": [
+        332338,
+        347680
+      ],
+      "prompt_tokens": [
+        16553,
+        16553
+      ],
+      "completion_tokens": [
+        2740,
+        2740
+      ],
+      "total_tokens": [
+        19293,
+        19293
+      ]
+    },
+    {
+      "case_id": "boltons-cache",
+      "status": [
+        "completed",
+        "completed"
+      ],
+      "required_evidence": 9,
+      "stage_hits": {
+        "indexed": {
+          "baseline": 9,
+          "candidate": 9
+        },
+        "retrieved": {
+          "baseline": 7,
+          "candidate": 7
+        },
+        "selected": {
+          "baseline": 7,
+          "candidate": 7
+        },
+        "read": {
+          "baseline": 7,
+          "candidate": 7
+        },
+        "context": {
+          "baseline": 7,
+          "candidate": 7
+        }
+      },
+      "selected_required_evidence": {
+        "baseline": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-4",
+            "evidence-5",
+            "evidence-6",
+            "evidence-7",
+            "evidence-9"
+          ],
+          "dropped": [
+            {
+              "evidence_id": "evidence-3",
+              "path": "boltons/cacheutils.py",
+              "start_line": 170,
+              "end_line": 183,
+              "last_exclusion_reason": "not_retrieved"
+            },
+            {
+              "evidence_id": "evidence-8",
+              "path": "boltons/cacheutils.py",
+              "start_line": 225,
+              "end_line": 231,
+              "last_exclusion_reason": "not_retrieved"
+            }
+          ]
+        },
+        "candidate": {
+          "retained": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-4",
+            "evidence-5",
+            "evidence-6",
+            "evidence-7",
+            "evidence-9"
+          ],
+          "dropped": [
+            {
+              "evidence_id": "evidence-3",
+              "path": "boltons/cacheutils.py",
+              "start_line": 170,
+              "end_line": 183,
+              "last_exclusion_reason": "not_retrieved"
+            },
+            {
+              "evidence_id": "evidence-8",
+              "path": "boltons/cacheutils.py",
+              "start_line": 225,
+              "end_line": 231,
+              "last_exclusion_reason": "not_retrieved"
+            }
+          ]
+        }
+      },
+      "covered_details": [
+        3,
+        3
+      ],
+      "fully_adequate": [
+        false,
+        false
+      ],
+      "unsupported_claims": [
+        0,
+        0
+      ],
+      "abstained": [
+        false,
+        false
+      ],
+      "elapsed_ms": [
+        106736,
+        130693
+      ],
+      "prompt_tokens": [
+        6281,
+        6562
+      ],
+      "completion_tokens": [
+        1017,
+        1012
+      ],
+      "total_tokens": [
+        7298,
+        7574
+      ]
+    },
+    {
+      "case_id": "tenacity-guard",
+      "status": [
+        "completed",
+        "completed"
+      ],
+      "required_evidence": 0,
+      "stage_hits": {
+        "indexed": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "retrieved": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "selected": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "read": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "context": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      "selected_required_evidence": {
+        "baseline": {
+          "retained": [],
+          "dropped": []
+        },
+        "candidate": {
+          "retained": [],
+          "dropped": []
+        }
+      },
+      "covered_details": [
+        null,
+        null
+      ],
+      "fully_adequate": [
+        null,
+        null
+      ],
+      "unsupported_claims": [
+        null,
+        null
+      ],
+      "abstained": [
+        true,
+        true
+      ],
+      "elapsed_ms": [
+        0,
+        0
+      ],
+      "prompt_tokens": [
+        null,
+        null
+      ],
+      "completion_tokens": [
+        null,
+        null
+      ],
+      "total_tokens": [
+        null,
+        null
+      ]
+    },
+    {
+      "case_id": "boltons-guard",
+      "status": [
+        "completed",
+        "completed"
+      ],
+      "required_evidence": 0,
+      "stage_hits": {
+        "indexed": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "retrieved": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "selected": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "read": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "context": {
+          "baseline": 0,
+          "candidate": 0
+        }
+      },
+      "selected_required_evidence": {
+        "baseline": {
+          "retained": [],
+          "dropped": []
+        },
+        "candidate": {
+          "retained": [],
+          "dropped": []
+        }
+      },
+      "covered_details": [
+        null,
+        null
+      ],
+      "fully_adequate": [
+        null,
+        null
+      ],
+      "unsupported_claims": [
+        null,
+        null
+      ],
+      "abstained": [
+        true,
+        true
+      ],
+      "elapsed_ms": [
+        0,
+        0
+      ],
+      "prompt_tokens": [
+        null,
+        null
+      ],
+      "completion_tokens": [
+        null,
+        null
+      ],
+      "total_tokens": [
+        null,
+        null
+      ]
+    }
+  ],
+  "limitations": [
+    "These published development questions are not an unseen validation set.",
+    "One run per case cannot distinguish model sampling noise from a small effect.",
+    "Source reviews are manual Codex judgments without an independent human grader."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "reviewer": "Codex direct source review against frozen development details",
+  "independent_human_review": false,
+  "cases": [
+    {
+      "case_id": "networkx-easy",
+      "correct": true,
+      "required_detail_coverage": [true, true, true, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Explains the component, skip check, and helper traversal, but omits that the caller updates global seen before yielding."
+    },
+    {
+      "case_id": "networkx-medium",
+      "correct": false,
+      "required_detail_coverage": [true, true, false, false, false],
+      "unsupported_claims": [
+        "Generalizes all graph mutation to RuntimeError without the missing-node or child-map KeyError triggers.",
+        "Generalizes cycle or mutation to NetworkXUnfeasible without the remaining nonempty in-degree map predicate."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "The exact selection toggle does not repair broad exception conditions."
+    },
+    {
+      "case_id": "networkx-hard",
+      "correct": true,
+      "required_detail_coverage": [false, false, false, true, true, true, true, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Names the algorithm calls and path reversal but omits validation order, weight=None mode, copy=False, and mapping keys."
+    },
+    {
+      "case_id": "networkx-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    },
+    {
+      "case_id": "tenacity-result",
+      "correct": true,
+      "required_detail_coverage": [true, true, true, true, true],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Covers all five frozen details, including the failed-outcome predicate bypass."
+    },
+    {
+      "case_id": "tenacity-cause",
+      "correct": false,
+      "required_detail_coverage": [true, true, true, true, true, false, true],
+      "unsupported_claims": [
+        "Claims a successful outcome returns True; the implementation falls through to return False.",
+        "Invents a RuntimeError when a failed outcome has no exception; the loop is skipped and the method returns False."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "Disabling selection retained more material but generated two wrong outcomes despite the correct source being available."
+    },
+    {
+      "case_id": "boltons-path",
+      "correct": false,
+      "required_detail_coverage": [true, false, false, true, true, true, false],
+      "unsupported_claims": [
+        "Says TypeError is wrapped on nested access generally, omitting the successful integer conversion and retry path."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "The answer still loses the exact fallback predicates and omits the successful final return."
+    },
+    {
+      "case_id": "boltons-cache",
+      "correct": true,
+      "required_detail_coverage": [false, false, true, true, true, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Counts and callback outcomes are present, but lock, recency move, and negative hit/insertion facts remain omitted."
+    },
+    {
+      "case_id": "tenacity-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    },
+    {
+      "case_id": "boltons-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    }
+  ]
+}

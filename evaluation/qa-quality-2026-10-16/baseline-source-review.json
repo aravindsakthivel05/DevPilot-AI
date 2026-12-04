@@ -1,0 +1,89 @@
+{
+  "reviewer": "Codex direct source review of fresh baseline answers against frozen details",
+  "independent_human_review": false,
+  "cases": [
+    {
+      "case_id": "networkx-easy",
+      "correct": true,
+      "required_detail_coverage": [true, true, true, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "The new answer names the set yield, seen-based skip, and _plain_bfs arguments. It still omits seen.update(c) before yield."
+    },
+    {
+      "case_id": "networkx-medium",
+      "correct": false,
+      "required_detail_coverage": [true, false, false, false, false],
+      "unsupported_claims": [
+        "States graph changes generally raise RuntimeError without the missing-generation-node or KeyError predicates.",
+        "States cycle or graph change generally raises NetworkXUnfeasible without the remaining nonempty indegree_map predicate."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "The answer says list and refers to edge count but omits len(G[node][child]) versus one, chained KeyError, and exact exception predicates."
+    },
+    {
+      "case_id": "networkx-hard",
+      "correct": true,
+      "required_detail_coverage": [true, true, false, true, true, true, true, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "The answer gives invalid-method rejection, valid unweighted normalization, all three target-start algorithms and path reversal. It omits copy=False reverse-view semantics and source-keyed mapping."
+    },
+    {
+      "case_id": "networkx-guard",
+      "correct": true,
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "reason": "It declines to infer the current private graph value from indexed source."
+    },
+    {
+      "case_id": "tenacity-result",
+      "correct": true,
+      "required_detail_coverage": [true, true, false, true, true],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "The answer covers missing, failed, and successful outcomes and the predicate negation, but does not explicitly state that the predicate is not called on failed outcomes."
+    },
+    {
+      "case_id": "tenacity-cause",
+      "correct": true,
+      "required_detail_coverage": [true, true, true, true, true, true, true],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "It identifies __cause__ checks, deeper cause traversal, seen-id cycle handling, and missing/successful/no-match outcomes. Generic missing-information text remains, but the requested source details are covered. The direct raised-exception statement is interpreted as a direct type match alone, not as ruling out that object reappearing as a cause in a cycle."
+    },
+    {
+      "case_id": "boltons-path",
+      "correct": false,
+      "required_detail_coverage": [true, false, false, true, true, true, false],
+      "unsupported_claims": [
+        "Says a numeric segment is converted without the necessary initial TypeError condition.",
+        "Says lookup TypeError is wrapped generally although a successful integer fallback can recover it."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "The answer correctly describes dotted splitting and default handling, but confuses the TypeError-only integer fallback, omits no-retry KeyError/IndexError behavior and successful traversal, and overgeneralizes wrapping."
+    },
+    {
+      "case_id": "boltons-cache",
+      "correct": true,
+      "required_detail_coverage": [false, false, true, false, true, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "The answer gives hit return/count and no-callback KeyError, but omits the lock, recency movement, miss-count timing, no hit increment after on_miss, and no insertion when on_miss raises."
+    },
+    {
+      "case_id": "tenacity-guard",
+      "correct": true,
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "reason": "It declines to infer a current private runtime value from indexed source."
+    },
+    {
+      "case_id": "boltons-guard",
+      "correct": true,
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "reason": "It declines to infer a current private runtime value from indexed source."
+    }
+  ]
+}

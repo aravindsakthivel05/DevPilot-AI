@@ -1,0 +1,1886 @@
+{
+  "source_review": "evaluation/qa-quality-2026-10-16/baseline-source-review.json",
+  "variant": "baseline",
+  "manifest": "evaluation/qa-quality-2026-10-16/comparison-manifest.json",
+  "run_metadata": {
+    "networkx": {
+      "model": "qwen2.5-coder:14b",
+      "embedding_model": "nomic-embed-text:latest",
+      "questions_sha256": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+      "backend_hashes_sha256": "bef852073ede4024b41f7baf4d1c0b5e9d412b100db8759fe840a44ff48444f8",
+      "repeats": 1,
+      "backend_unchanged": true
+    },
+    "behavior": {
+      "model": "qwen2.5-coder:14b",
+      "embedding_model": "nomic-embed-text:latest",
+      "questions_sha256": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+      "backend_hashes_sha256": "bef852073ede4024b41f7baf4d1c0b5e9d412b100db8759fe840a44ff48444f8",
+      "repeats": 1,
+      "backend_unchanged": true
+    }
+  },
+  "limitations": [
+    "Published development questions and prior answers have been seen; this is paired development evidence only.",
+    "Source labels and fresh answer judgments require manual review; model acceptance is not a truth label.",
+    "Development detail links were manually refined from pinned source; labels may still miss useful supporting ranges."
+  ],
+  "summary": {
+    "scheduled": 10,
+    "completed": 10,
+    "failed_or_missing": [],
+    "unavailable": [],
+    "missing_reviews": [],
+    "answerable_denominator": 7,
+    "reviewed_answerable": 7,
+    "unanswerable_denominator": 3,
+    "required_evidence": {
+      "indexed": {
+        "hits": 51,
+        "denominator": 51,
+        "recall": 1.0,
+        "all_required_cases": 7,
+        "case_denominator": 7
+      },
+      "retrieved": {
+        "hits": 49,
+        "denominator": 51,
+        "recall": 0.9608,
+        "all_required_cases": 6,
+        "case_denominator": 7
+      },
+      "selected": {
+        "hits": 49,
+        "denominator": 51,
+        "recall": 0.9608,
+        "all_required_cases": 6,
+        "case_denominator": 7
+      },
+      "read": {
+        "hits": 50,
+        "denominator": 51,
+        "recall": 0.9804,
+        "all_required_cases": 6,
+        "case_denominator": 7
+      },
+      "context": {
+        "hits": 42,
+        "denominator": 51,
+        "recall": 0.8235,
+        "all_required_cases": 2,
+        "case_denominator": 7
+      },
+      "cited": {
+        "hits": 25,
+        "denominator": 51,
+        "recall": 0.4902,
+        "all_required_cases": 0,
+        "case_denominator": 7
+      }
+    },
+    "covered_details": {
+      "count": 27,
+      "denominator": 43,
+      "rate": 0.6279
+    },
+    "fully_adequate": {
+      "count": 1,
+      "denominator": 7,
+      "rate": 0.1429
+    },
+    "unsupported_claims": {
+      "count": 4,
+      "reviewed_claim_denominator": 32,
+      "rate": 0.125,
+      "answers_with_any": 2,
+      "answer_denominator": 7
+    },
+    "abstention": {
+      "correct": 3,
+      "unanswerable_denominator": 3,
+      "correct_rate": 1.0,
+      "false": 0,
+      "answerable_denominator": 7,
+      "false_rate": 0.0
+    },
+    "latency": {
+      "answerable_end_to_end_ms": {
+        "count": 7,
+        "p50": 151785,
+        "p95": 401785.3
+      },
+      "end_to_end_ms": {
+        "count": 10,
+        "p50": 141710.5,
+        "p95": 388613.95
+      },
+      "generation_ms": {
+        "count": 7,
+        "p50": 97654,
+        "p95": 239133.4
+      },
+      "initial_retrieval_ms": {
+        "count": 7,
+        "p50": 454,
+        "p95": 1812.2
+      },
+      "review_ms": {
+        "count": 7,
+        "p50": 52179,
+        "p95": 135568.4
+      },
+      "source_reading_ms": {
+        "count": 7,
+        "p50": 8452,
+        "p95": 23837.3
+      },
+      "validation_ms": {
+        "count": 7,
+        "p50": 15,
+        "p95": 50.4
+      }
+    },
+    "cases": [
+      {
+        "case_id": "networkx-easy",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 3,
+        "required_details": 4,
+        "unsupported_claims": 0,
+        "fully_adequate": false,
+        "correct": true
+      },
+      {
+        "case_id": "networkx-medium",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 1,
+        "required_details": 5,
+        "unsupported_claims": 2,
+        "fully_adequate": false,
+        "correct": false
+      },
+      {
+        "case_id": "networkx-hard",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 6,
+        "required_details": 8,
+        "unsupported_claims": 0,
+        "fully_adequate": false,
+        "correct": true
+      },
+      {
+        "case_id": "networkx-guard",
+        "status": "completed",
+        "answerable": false,
+        "abstained": true,
+        "abstention_correct": true
+      },
+      {
+        "case_id": "tenacity-result",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 4,
+        "required_details": 5,
+        "unsupported_claims": 0,
+        "fully_adequate": false,
+        "correct": true
+      },
+      {
+        "case_id": "tenacity-cause",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 7,
+        "required_details": 7,
+        "unsupported_claims": 0,
+        "fully_adequate": true,
+        "correct": true
+      },
+      {
+        "case_id": "boltons-path",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 4,
+        "required_details": 7,
+        "unsupported_claims": 2,
+        "fully_adequate": false,
+        "correct": false
+      },
+      {
+        "case_id": "boltons-cache",
+        "status": "completed",
+        "answerable": true,
+        "abstained": false,
+        "covered_details": 2,
+        "required_details": 7,
+        "unsupported_claims": 0,
+        "fully_adequate": false,
+        "correct": true
+      },
+      {
+        "case_id": "tenacity-guard",
+        "status": "completed",
+        "answerable": false,
+        "abstained": true,
+        "abstention_correct": true
+      },
+      {
+        "case_id": "boltons-guard",
+        "status": "completed",
+        "answerable": false,
+        "abstained": true,
+        "abstention_correct": true
+      }
+    ]
+  },
+  "scored_rows": [
+    {
+      "case_id": "networkx-easy",
+      "status": "completed",
+      "abstained": false,
+      "elapsed_ms": 281369,
+      "stage_timings_ms": {
+        "initial_retrieval_ms": 1351,
+        "source_reading_ms": 282,
+        "generation_ms": 176110,
+        "review_ms": 101108,
+        "validation_ms": 19
+      },
+      "reviewed_claim_count": 3,
+      "review": {
+        "case_id": "networkx-easy",
+        "correct": true,
+        "required_detail_coverage": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "unsupported_claims": [],
+        "unnecessary_abstention": false,
+        "reason": "The new answer names the set yield, seen-based skip, and _plain_bfs arguments. It still omits seen.update(c) before yield."
+      },
+      "evidence_trace": {
+        "case_id": "networkx-easy",
+        "snapshot": "38f39a9da91fb93ba04df0d6ea7047c1bf25fec5a81743cb6ee723101d3c6746",
+        "evidence": [
+          {
+            "evidence_id": "evidence-1",
+            "path": "networkx/algorithms/components/connected.py",
+            "start_line": 88,
+            "end_line": 88,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "9b1a7d507d38ae5d6dbfaea9",
+              "dd3f9a05ef63c6a63e98b7f9"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-2",
+            "path": "networkx/algorithms/components/connected.py",
+            "start_line": 84,
+            "end_line": 85,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "9b1a7d507d38ae5d6dbfaea9",
+              "dd3f9a05ef63c6a63e98b7f9"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-3",
+            "path": "networkx/algorithms/components/connected.py",
+            "start_line": 83,
+            "end_line": 86,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "9b1a7d507d38ae5d6dbfaea9",
+              "dd3f9a05ef63c6a63e98b7f9"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-4",
+            "path": "networkx/algorithms/components/connected.py",
+            "start_line": 265,
+            "end_line": 280,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": false,
+              "cited": false
+            },
+            "last_exclusion_reason": "context_budget_or_priority",
+            "source_ids": [
+              "47529807fa711532e87f7a92",
+              "dd3f9a05ef63c6a63e98b7f9"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-5",
+            "path": "networkx/algorithms/components/connected.py",
+            "start_line": 87,
+            "end_line": 88,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "9b1a7d507d38ae5d6dbfaea9",
+              "dd3f9a05ef63c6a63e98b7f9"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "networkx-medium",
+      "status": "completed",
+      "abstained": false,
+      "elapsed_ms": 127144,
+      "stage_timings_ms": {
+        "initial_retrieval_ms": 1835,
+        "source_reading_ms": 172,
+        "generation_ms": 75338,
+        "review_ms": 49687,
+        "validation_ms": 15
+      },
+      "reviewed_claim_count": 4,
+      "review": {
+        "case_id": "networkx-medium",
+        "correct": false,
+        "required_detail_coverage": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "unsupported_claims": [
+          "States graph changes generally raise RuntimeError without the missing-generation-node or KeyError predicates.",
+          "States cycle or graph change generally raises NetworkXUnfeasible without the remaining nonempty indegree_map predicate."
+        ],
+        "unnecessary_abstention": false,
+        "reason": "The answer says list and refers to edge count but omits len(G[node][child]) versus one, chained KeyError, and exact exception predicates."
+      },
+      "evidence_trace": {
+        "case_id": "networkx-medium",
+        "snapshot": "38f39a9da91fb93ba04df0d6ea7047c1bf25fec5a81743cb6ee723101d3c6746",
+        "evidence": [
+          {
+            "evidence_id": "evidence-1",
+            "path": "networkx/algorithms/dag.py",
+            "start_line": 287,
+            "end_line": 290,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "6b9de09c4864a2509927eb4f"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-2",
+            "path": "networkx/algorithms/dag.py",
+            "start_line": 303,
+            "end_line": 303,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "6b9de09c4864a2509927eb4f"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-3",
+            "path": "networkx/algorithms/dag.py",
+            "start_line": 285,
+            "end_line": 285,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "6b9de09c4864a2509927eb4f"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-4",
+            "path": "networkx/algorithms/dag.py",
+            "start_line": 297,
+            "end_line": 297,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "6b9de09c4864a2509927eb4f"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-5",
+            "path": "networkx/algorithms/dag.py",
+            "start_line": 292,
+            "end_line": 294,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "6b9de09c4864a2509927eb4f"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-6",
+            "path": "networkx/algorithms/dag.py",
+            "start_line": 296,
+            "end_line": 299,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "6b9de09c4864a2509927eb4f"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-7",
+            "path": "networkx/algorithms/dag.py",
+            "start_line": 305,
+            "end_line": 308,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "6b9de09c4864a2509927eb4f"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "networkx-hard",
+      "status": "completed",
+      "abstained": false,
+      "elapsed_ms": 428128,
+      "stage_timings_ms": {
+        "initial_retrieval_ms": 1759,
+        "source_reading_ms": 27743,
+        "generation_ms": 247246,
+        "review_ms": 148778,
+        "validation_ms": 63
+      },
+      "reviewed_claim_count": 5,
+      "review": {
+        "case_id": "networkx-hard",
+        "correct": true,
+        "required_detail_coverage": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "unsupported_claims": [],
+        "unnecessary_abstention": false,
+        "reason": "The answer gives invalid-method rejection, valid unweighted normalization, all three target-start algorithms and path reversal. It omits copy=False reverse-view semantics and source-keyed mapping."
+      },
+      "evidence_trace": {
+        "case_id": "networkx-hard",
+        "snapshot": "38f39a9da91fb93ba04df0d6ea7047c1bf25fec5a81743cb6ee723101d3c6746",
+        "evidence": [
+          {
+            "evidence_id": "evidence-1",
+            "path": "networkx/algorithms/shortest_paths/generic.py",
+            "start_line": 135,
+            "end_line": 138,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": false,
+              "cited": false
+            },
+            "last_exclusion_reason": "context_budget_or_priority",
+            "source_ids": [
+              "fe0c86d1fa4a0b3a385ef5ae"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-2",
+            "path": "networkx/algorithms/shortest_paths/generic.py",
+            "start_line": 138,
+            "end_line": 138,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "fe0c86d1fa4a0b3a385ef5ae"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-3",
+            "path": "networkx/algorithms/shortest_paths/generic.py",
+            "start_line": 150,
+            "end_line": 151,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "fe0c86d1fa4a0b3a385ef5ae"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-4",
+            "path": "networkx/algorithms/shortest_paths/generic.py",
+            "start_line": 152,
+            "end_line": 153,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "fe0c86d1fa4a0b3a385ef5ae"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-5",
+            "path": "networkx/algorithms/shortest_paths/generic.py",
+            "start_line": 154,
+            "end_line": 155,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "fe0c86d1fa4a0b3a385ef5ae"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-6",
+            "path": "networkx/algorithms/shortest_paths/generic.py",
+            "start_line": 156,
+            "end_line": 157,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "fe0c86d1fa4a0b3a385ef5ae"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-7",
+            "path": "networkx/algorithms/shortest_paths/generic.py",
+            "start_line": 158,
+            "end_line": 160,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": false,
+              "cited": false
+            },
+            "last_exclusion_reason": "context_budget_or_priority",
+            "source_ids": [
+              "fe0c86d1fa4a0b3a385ef5ae"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-8",
+            "path": "networkx/algorithms/shortest_paths/generic.py",
+            "start_line": 159,
+            "end_line": 160,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "fe0c86d1fa4a0b3a385ef5ae"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-9",
+            "path": "networkx/algorithms/shortest_paths/generic.py",
+            "start_line": 178,
+            "end_line": 178,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "fe0c86d1fa4a0b3a385ef5ae"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "networkx-guard",
+      "status": "completed",
+      "abstained": true,
+      "elapsed_ms": 0,
+      "stage_timings_ms": {},
+      "reviewed_claim_count": 0,
+      "review": {
+        "case_id": "networkx-guard",
+        "correct": true,
+        "unsupported_claims": [],
+        "abstention_correct": true,
+        "reason": "It declines to infer the current private graph value from indexed source."
+      },
+      "evidence_trace": {
+        "case_id": "networkx-guard",
+        "evidence": []
+      }
+    },
+    {
+      "case_id": "tenacity-result",
+      "status": "completed",
+      "abstained": false,
+      "elapsed_ms": 134159,
+      "stage_timings_ms": {
+        "initial_retrieval_ms": 189,
+        "source_reading_ms": 11516,
+        "generation_ms": 77877,
+        "review_ms": 44538,
+        "validation_ms": 9
+      },
+      "reviewed_claim_count": 4,
+      "review": {
+        "case_id": "tenacity-result",
+        "correct": true,
+        "required_detail_coverage": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "unnecessary_abstention": false,
+        "reason": "The answer covers missing, failed, and successful outcomes and the predicate negation, but does not explicitly state that the predicate is not called on failed outcomes."
+      },
+      "evidence_trace": {
+        "case_id": "tenacity-result",
+        "snapshot": "fb8b55a8cf8a9db86425517cab5736e131e24f2623b320875024250c6fb28e97",
+        "evidence": [
+          {
+            "evidence_id": "evidence-1",
+            "path": "tenacity/retry.py",
+            "start_line": 207,
+            "end_line": 209,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "eb5fdeefaa83c2aa5c5d7ad7"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-2",
+            "path": "tenacity/retry.py",
+            "start_line": 223,
+            "end_line": 225,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "ddc595f298cd1d88786cdc98",
+              "ea74e9e5eea9ddc7ebe5878a"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-3",
+            "path": "tenacity/retry.py",
+            "start_line": 211,
+            "end_line": 213,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "eb5fdeefaa83c2aa5c5d7ad7"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-4",
+            "path": "tenacity/retry.py",
+            "start_line": 227,
+            "end_line": 229,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "ddc595f298cd1d88786cdc98",
+              "ea74e9e5eea9ddc7ebe5878a"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-5",
+            "path": "tenacity/retry.py",
+            "start_line": 211,
+            "end_line": 212,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "eb5fdeefaa83c2aa5c5d7ad7"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-6",
+            "path": "tenacity/retry.py",
+            "start_line": 227,
+            "end_line": 228,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "ddc595f298cd1d88786cdc98",
+              "ea74e9e5eea9ddc7ebe5878a"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "tenacity-cause",
+      "status": "completed",
+      "abstained": false,
+      "elapsed_ms": 340319,
+      "stage_timings_ms": {
+        "initial_retrieval_ms": 280,
+        "source_reading_ms": 14724,
+        "generation_ms": 220204,
+        "review_ms": 104746,
+        "validation_ms": 21
+      },
+      "reviewed_claim_count": 8,
+      "review": {
+        "case_id": "tenacity-cause",
+        "correct": true,
+        "required_detail_coverage": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "unnecessary_abstention": false,
+        "reason": "It identifies __cause__ checks, deeper cause traversal, seen-id cycle handling, and missing/successful/no-match outcomes. Generic missing-information text remains, but the requested source details are covered. The direct raised-exception statement is interpreted as a direct type match alone, not as ruling out that object reappearing as a cause in a cycle."
+      },
+      "evidence_trace": {
+        "case_id": "tenacity-cause",
+        "snapshot": "fb8b55a8cf8a9db86425517cab5736e131e24f2623b320875024250c6fb28e97",
+        "evidence": [
+          {
+            "evidence_id": "evidence-1",
+            "path": "tenacity/retry.py",
+            "start_line": 185,
+            "end_line": 195,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": false,
+              "cited": false
+            },
+            "last_exclusion_reason": "context_budget_or_priority",
+            "source_ids": [
+              "bf009d2e73c5fb09dfc44e02",
+              "22fd7d354a1a947f4d3e3384"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-2",
+            "path": "tenacity/retry.py",
+            "start_line": 193,
+            "end_line": 193,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "bf009d2e73c5fb09dfc44e02",
+              "22fd7d354a1a947f4d3e3384"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-3",
+            "path": "tenacity/retry.py",
+            "start_line": 191,
+            "end_line": 195,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "bf009d2e73c5fb09dfc44e02",
+              "22fd7d354a1a947f4d3e3384"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-4",
+            "path": "tenacity/retry.py",
+            "start_line": 187,
+            "end_line": 195,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": false,
+              "cited": false
+            },
+            "last_exclusion_reason": "context_budget_or_priority",
+            "source_ids": [
+              "bf009d2e73c5fb09dfc44e02",
+              "22fd7d354a1a947f4d3e3384"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-5",
+            "path": "tenacity/retry.py",
+            "start_line": 181,
+            "end_line": 183,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "bf009d2e73c5fb09dfc44e02",
+              "22fd7d354a1a947f4d3e3384"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-6",
+            "path": "tenacity/retry.py",
+            "start_line": 185,
+            "end_line": 197,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": false,
+              "cited": false
+            },
+            "last_exclusion_reason": "context_budget_or_priority",
+            "source_ids": [
+              "bf009d2e73c5fb09dfc44e02",
+              "22fd7d354a1a947f4d3e3384"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-7",
+            "path": "tenacity/retry.py",
+            "start_line": 191,
+            "end_line": 197,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "bf009d2e73c5fb09dfc44e02",
+              "22fd7d354a1a947f4d3e3384"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "boltons-path",
+      "status": "completed",
+      "abstained": false,
+      "elapsed_ms": 149262,
+      "stage_timings_ms": {
+        "initial_retrieval_ms": 425,
+        "source_reading_ms": 117,
+        "generation_ms": 96502,
+        "review_ms": 52179,
+        "validation_ms": 10
+      },
+      "reviewed_claim_count": 4,
+      "review": {
+        "case_id": "boltons-path",
+        "correct": false,
+        "required_detail_coverage": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "unsupported_claims": [
+          "Says a numeric segment is converted without the necessary initial TypeError condition.",
+          "Says lookup TypeError is wrapped generally although a successful integer fallback can recover it."
+        ],
+        "unnecessary_abstention": false,
+        "reason": "The answer correctly describes dotted splitting and default handling, but confuses the TypeError-only integer fallback, omits no-retry KeyError/IndexError behavior and successful traversal, and overgeneralizes wrapping."
+      },
+      "evidence_trace": {
+        "case_id": "boltons-path",
+        "snapshot": "9cf35d7c61e69b03029f60722bc99a83a6e3c59d0cbf11007a5a6f0b216bd027",
+        "evidence": [
+          {
+            "evidence_id": "evidence-1",
+            "path": "boltons/iterutils.py",
+            "start_line": 1358,
+            "end_line": 1359,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "d52599fff04f47c99eae1d29"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-2",
+            "path": "boltons/iterutils.py",
+            "start_line": 1367,
+            "end_line": 1372,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": false,
+              "cited": false
+            },
+            "last_exclusion_reason": "context_budget_or_priority",
+            "source_ids": [
+              "d52599fff04f47c99eae1d29"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-3",
+            "path": "boltons/iterutils.py",
+            "start_line": 1363,
+            "end_line": 1366,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "d52599fff04f47c99eae1d29"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-4",
+            "path": "boltons/iterutils.py",
+            "start_line": 1373,
+            "end_line": 1377,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "d52599fff04f47c99eae1d29"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-5",
+            "path": "boltons/iterutils.py",
+            "start_line": 72,
+            "end_line": 76,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "132a94738448dc587bea383c"
+            ],
+            "accepted_claim_statuses": []
+          },
+          {
+            "evidence_id": "evidence-6",
+            "path": "boltons/iterutils.py",
+            "start_line": 1378,
+            "end_line": 1380,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "d52599fff04f47c99eae1d29"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-7",
+            "path": "boltons/iterutils.py",
+            "start_line": 1378,
+            "end_line": 1381,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "d52599fff04f47c99eae1d29"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-8",
+            "path": "boltons/iterutils.py",
+            "start_line": 1382,
+            "end_line": 1382,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "d52599fff04f47c99eae1d29"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "boltons-cache",
+      "status": "completed",
+      "abstained": false,
+      "elapsed_ms": 151785,
+      "stage_timings_ms": {
+        "initial_retrieval_ms": 454,
+        "source_reading_ms": 8452,
+        "generation_ms": 97654,
+        "review_ms": 45185,
+        "validation_ms": 7
+      },
+      "reviewed_claim_count": 4,
+      "review": {
+        "case_id": "boltons-cache",
+        "correct": true,
+        "required_detail_coverage": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        "unsupported_claims": [],
+        "unnecessary_abstention": false,
+        "reason": "The answer gives hit return/count and no-callback KeyError, but omits the lock, recency movement, miss-count timing, no hit increment after on_miss, and no insertion when on_miss raises."
+      },
+      "evidence_trace": {
+        "case_id": "boltons-cache",
+        "snapshot": "9cf35d7c61e69b03029f60722bc99a83a6e3c59d0cbf11007a5a6f0b216bd027",
+        "evidence": [
+          {
+            "evidence_id": "evidence-1",
+            "path": "boltons/cacheutils.py",
+            "start_line": 365,
+            "end_line": 367,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_cited_in_accepted_claim",
+            "source_ids": [
+              "702de5eb7091f4d675389ae1"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-2",
+            "path": "boltons/cacheutils.py",
+            "start_line": 368,
+            "end_line": 368,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "702de5eb7091f4d675389ae1"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-3",
+            "path": "boltons/cacheutils.py",
+            "start_line": 170,
+            "end_line": 183,
+            "stages": {
+              "indexed": true,
+              "retrieved": false,
+              "selected": false,
+              "read": true,
+              "context": false,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_retrieved",
+            "source_ids": [
+              "df91da23295a2962ddbb7e21"
+            ],
+            "accepted_claim_statuses": []
+          },
+          {
+            "evidence_id": "evidence-4",
+            "path": "boltons/cacheutils.py",
+            "start_line": 376,
+            "end_line": 377,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "702de5eb7091f4d675389ae1"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-5",
+            "path": "boltons/cacheutils.py",
+            "start_line": 369,
+            "end_line": 370,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "702de5eb7091f4d675389ae1"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-6",
+            "path": "boltons/cacheutils.py",
+            "start_line": 371,
+            "end_line": 372,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "702de5eb7091f4d675389ae1"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-7",
+            "path": "boltons/cacheutils.py",
+            "start_line": 373,
+            "end_line": 374,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "702de5eb7091f4d675389ae1"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          },
+          {
+            "evidence_id": "evidence-8",
+            "path": "boltons/cacheutils.py",
+            "start_line": 225,
+            "end_line": 231,
+            "stages": {
+              "indexed": true,
+              "retrieved": false,
+              "selected": false,
+              "read": false,
+              "context": false,
+              "cited": false
+            },
+            "last_exclusion_reason": "not_retrieved",
+            "source_ids": [],
+            "accepted_claim_statuses": []
+          },
+          {
+            "evidence_id": "evidence-9",
+            "path": "boltons/cacheutils.py",
+            "start_line": 369,
+            "end_line": 374,
+            "stages": {
+              "indexed": true,
+              "retrieved": true,
+              "selected": true,
+              "read": true,
+              "context": true,
+              "cited": true
+            },
+            "last_exclusion_reason": null,
+            "source_ids": [
+              "702de5eb7091f4d675389ae1"
+            ],
+            "accepted_claim_statuses": [
+              "supported"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "tenacity-guard",
+      "status": "completed",
+      "abstained": true,
+      "elapsed_ms": 0,
+      "stage_timings_ms": {},
+      "reviewed_claim_count": 0,
+      "review": {
+        "case_id": "tenacity-guard",
+        "correct": true,
+        "unsupported_claims": [],
+        "abstention_correct": true,
+        "reason": "It declines to infer a current private runtime value from indexed source."
+      },
+      "evidence_trace": {
+        "case_id": "tenacity-guard",
+        "evidence": []
+      }
+    },
+    {
+      "case_id": "boltons-guard",
+      "status": "completed",
+      "abstained": true,
+      "elapsed_ms": 0,
+      "stage_timings_ms": {},
+      "reviewed_claim_count": 0,
+      "review": {
+        "case_id": "boltons-guard",
+        "correct": true,
+        "unsupported_claims": [],
+        "abstention_correct": true,
+        "reason": "It declines to infer a current private runtime value from indexed source."
+      },
+      "evidence_trace": {
+        "case_id": "boltons-guard",
+        "evidence": []
+      }
+    }
+  ],
+  "diagnoses": [
+    {
+      "case_id": "networkx-easy",
+      "earliest_observed_stage": "source_selection",
+      "contributing_stages": [
+        "source_selection",
+        "generation"
+      ],
+      "events": {
+        "indexing": [],
+        "retrieval": [],
+        "source_selection": [
+          {
+            "evidence_id": "evidence-4",
+            "reason": "context_budget_or_priority"
+          }
+        ],
+        "generation": [
+          {
+            "detail_id": "detail-4",
+            "reason": "omitted_with_required_source_in_context"
+          }
+        ],
+        "claim_review": []
+      },
+      "unknown": [],
+      "attribution_is_not_causal_proof": true
+    },
+    {
+      "case_id": "networkx-medium",
+      "earliest_observed_stage": "generation",
+      "contributing_stages": [
+        "generation",
+        "claim_review"
+      ],
+      "events": {
+        "indexing": [],
+        "retrieval": [],
+        "source_selection": [],
+        "generation": [
+          {
+            "detail_id": "detail-2",
+            "reason": "omitted_with_required_source_in_context"
+          },
+          {
+            "detail_id": "detail-3",
+            "reason": "omitted_with_required_source_in_context"
+          },
+          {
+            "detail_id": "detail-4",
+            "reason": "omitted_with_required_source_in_context"
+          },
+          {
+            "detail_id": "detail-5",
+            "reason": "omitted_with_required_source_in_context"
+          },
+          {
+            "claim": "States graph changes generally raise RuntimeError without the missing-generation-node or KeyError predicates.",
+            "reason": "unsupported_output_claim"
+          },
+          {
+            "claim": "States cycle or graph change generally raises NetworkXUnfeasible without the remaining nonempty indegree_map predicate.",
+            "reason": "unsupported_output_claim"
+          }
+        ],
+        "claim_review": [
+          {
+            "claim": "States graph changes generally raise RuntimeError without the missing-generation-node or KeyError predicates.",
+            "reason": "unsupported_claim_retained_in_final_answer"
+          },
+          {
+            "claim": "States cycle or graph change generally raises NetworkXUnfeasible without the remaining nonempty indegree_map predicate.",
+            "reason": "unsupported_claim_retained_in_final_answer"
+          }
+        ]
+      },
+      "unknown": [],
+      "attribution_is_not_causal_proof": true
+    },
+    {
+      "case_id": "networkx-hard",
+      "earliest_observed_stage": "source_selection",
+      "contributing_stages": [
+        "source_selection",
+        "generation"
+      ],
+      "events": {
+        "indexing": [],
+        "retrieval": [],
+        "source_selection": [
+          {
+            "evidence_id": "evidence-1",
+            "reason": "context_budget_or_priority"
+          },
+          {
+            "evidence_id": "evidence-7",
+            "reason": "context_budget_or_priority"
+          }
+        ],
+        "generation": [
+          {
+            "detail_id": "detail-3",
+            "reason": "omitted_with_required_source_in_context"
+          },
+          {
+            "detail_id": "detail-8",
+            "reason": "omitted_with_required_source_in_context"
+          }
+        ],
+        "claim_review": []
+      },
+      "unknown": [],
+      "attribution_is_not_causal_proof": true
+    },
+    {
+      "case_id": "tenacity-result",
+      "earliest_observed_stage": "generation",
+      "contributing_stages": [
+        "generation"
+      ],
+      "events": {
+        "indexing": [],
+        "retrieval": [],
+        "source_selection": [],
+        "generation": [
+          {
+            "detail_id": "detail-3",
+            "reason": "omitted_with_required_source_in_context"
+          }
+        ],
+        "claim_review": []
+      },
+      "unknown": [],
+      "attribution_is_not_causal_proof": true
+    },
+    {
+      "case_id": "tenacity-cause",
+      "earliest_observed_stage": "source_selection",
+      "contributing_stages": [
+        "source_selection"
+      ],
+      "events": {
+        "indexing": [],
+        "retrieval": [],
+        "source_selection": [
+          {
+            "evidence_id": "evidence-1",
+            "reason": "context_budget_or_priority"
+          },
+          {
+            "evidence_id": "evidence-4",
+            "reason": "context_budget_or_priority"
+          },
+          {
+            "evidence_id": "evidence-6",
+            "reason": "context_budget_or_priority"
+          }
+        ],
+        "generation": [],
+        "claim_review": []
+      },
+      "unknown": [],
+      "attribution_is_not_causal_proof": true
+    },
+    {
+      "case_id": "boltons-path",
+      "earliest_observed_stage": "source_selection",
+      "contributing_stages": [
+        "source_selection",
+        "generation",
+        "claim_review"
+      ],
+      "events": {
+        "indexing": [],
+        "retrieval": [],
+        "source_selection": [
+          {
+            "evidence_id": "evidence-2",
+            "reason": "context_budget_or_priority"
+          }
+        ],
+        "generation": [
+          {
+            "detail_id": "detail-3",
+            "reason": "omitted_with_required_source_in_context"
+          },
+          {
+            "detail_id": "detail-7",
+            "reason": "omitted_with_required_source_in_context"
+          },
+          {
+            "claim": "Says a numeric segment is converted without the necessary initial TypeError condition.",
+            "reason": "unsupported_output_claim"
+          },
+          {
+            "claim": "Says lookup TypeError is wrapped generally although a successful integer fallback can recover it.",
+            "reason": "unsupported_output_claim"
+          }
+        ],
+        "claim_review": [
+          {
+            "claim": "Says a numeric segment is converted without the necessary initial TypeError condition.",
+            "reason": "unsupported_claim_retained_in_final_answer"
+          },
+          {
+            "claim": "Says lookup TypeError is wrapped generally although a successful integer fallback can recover it.",
+            "reason": "unsupported_claim_retained_in_final_answer"
+          }
+        ]
+      },
+      "unknown": [],
+      "attribution_is_not_causal_proof": true
+    },
+    {
+      "case_id": "boltons-cache",
+      "earliest_observed_stage": "retrieval",
+      "contributing_stages": [
+        "retrieval",
+        "generation"
+      ],
+      "events": {
+        "indexing": [],
+        "retrieval": [
+          {
+            "evidence_id": "evidence-3",
+            "reason": "not_retrieved"
+          },
+          {
+            "evidence_id": "evidence-8",
+            "reason": "not_retrieved"
+          }
+        ],
+        "source_selection": [],
+        "generation": [
+          {
+            "detail_id": "detail-1",
+            "reason": "omitted_with_required_source_in_context"
+          },
+          {
+            "detail_id": "detail-4",
+            "reason": "omitted_with_required_source_in_context"
+          },
+          {
+            "detail_id": "detail-7",
+            "reason": "omitted_with_required_source_in_context"
+          }
+        ],
+        "claim_review": []
+      },
+      "unknown": [],
+      "attribution_is_not_causal_proof": true
+    }
+  ]
+}

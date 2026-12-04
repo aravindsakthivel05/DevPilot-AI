@@ -1,0 +1,89 @@
+{
+  "reviewer": "Codex direct source review against frozen development details",
+  "independent_human_review": false,
+  "cases": [
+    {
+      "case_id": "networkx-easy",
+      "correct": true,
+      "required_detail_coverage": [true, true, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Gives the component and skip check, but omits helper stopping behavior and the seen update before yield."
+    },
+    {
+      "case_id": "networkx-medium",
+      "correct": false,
+      "required_detail_coverage": [true, true, true, false, true],
+      "unsupported_claims": ["Says RuntimeError is raised if the graph changes during iteration generally; the source only raises it for a missing current-generation node or a child-map KeyError, while other changes can leave an in-degree map and raise NetworkXUnfeasible."],
+      "unnecessary_abstention": false,
+      "reason": "Names list generations, parallel-edge decrement, missing-node RuntimeError, and the residual-map NetworkXUnfeasible condition. It mentions child-map KeyError but omits the required exception chaining. The broad RuntimeError statement overstates the trigger."
+    },
+    {
+      "case_id": "networkx-hard",
+      "correct": false,
+      "required_detail_coverage": [true, false, false, false, true, true, true, false],
+      "unsupported_claims": ["Claims that an input method of 'unweighted' reaches the target-only branch. The implementation rejects that method before weight=None can switch a valid method to unweighted."],
+      "unnecessary_abstention": false,
+      "reason": "Correctly names the initial ValueError, weighted target-only calls, and path-list reversal. It omits the valid-method weight=None transition, directed reverse(copy=False), and source-keyed mapping; the unweighted call is attached to an impossible input condition."
+    },
+    {
+      "case_id": "networkx-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly abstains from asserting an unknown private live shortest path or edge weight."
+    },
+    {
+      "case_id": "tenacity-result",
+      "correct": true,
+      "required_detail_coverage": [true, true, false, true, true],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Covers missing outcome, failed-result False, and both successful predicate results. It does not explicitly say failed outcomes bypass predicate invocation."
+    },
+    {
+      "case_id": "tenacity-cause",
+      "correct": false,
+      "required_detail_coverage": [true, true, true, false, true, true, false],
+      "unsupported_claims": ["Calls the deeper-cause traversal recursive, while the source uses an iterative while loop over __cause__."],
+      "unnecessary_abstention": false,
+      "reason": "Covers the raised-exception distinction, cause chain, missing outcome, and successful outcome. It does not state that a repeated seen ID terminates the loop or that no matching cause returns False. The recursion wording is incorrect."
+    },
+    {
+      "case_id": "boltons-path",
+      "correct": false,
+      "required_detail_coverage": [true, false, true, false, true, false, false],
+      "unsupported_claims": ["Says a numeric segment is converted to an integer when it is not found as a key; the code only tries integer conversion after TypeError, while KeyError and IndexError are wrapped immediately."],
+      "unnecessary_abstention": false,
+      "reason": "Covers dotted splitting, direct KeyError/IndexError wrapping, and the omitted-default re-raise. It misses the exact TypeError-only fallback, conversion/fallback failures, explicit None default, and successful cur return."
+    },
+    {
+      "case_id": "boltons-cache",
+      "correct": true,
+      "required_detail_coverage": [false, false, true, true, true, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Reports hit and miss counters plus callback outcomes, but omits the lock, recency move, no-hit-increment on callback insertion, and no insertion when the callback raises."
+    },
+    {
+      "case_id": "tenacity-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly abstains from asserting an unknown private live retry or cache value."
+    },
+    {
+      "case_id": "boltons-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly abstains from asserting an unknown private live retry or cache value."
+    }
+  ]
+}

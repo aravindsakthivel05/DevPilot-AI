@@ -1,0 +1,2634 @@
+{
+  "click": {
+    "id": "77bbad2c6ca54370aca017ad7aea2a7e",
+    "url": "https://github.com/pallets/click",
+    "commit": "2247b35ea1c47c727d7a06e51fa280e12a863ff6",
+    "fingerprint": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+    "status": "ready",
+    "error": null,
+    "index_wall_seconds": 45.127,
+    "stats": {
+      "files": 155,
+      "python_files": 91,
+      "java_files": 0,
+      "languages": {
+        "text": 64,
+        "python": 91
+      },
+      "symbols": 5633,
+      "edges": 7241,
+      "parse_errors": [],
+      "unresolved_count": 6022,
+      "unresolved": [
+        {
+          "source": "42952b801e35dbd7ec60184c",
+          "label": "pallets_sphinx_themes.get_version",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "42952b801e35dbd7ec60184c",
+          "label": "pallets_sphinx_themes.ProjectLink",
+          "kind": "imports",
+          "line": 2
+        },
+        {
+          "source": "42952b801e35dbd7ec60184c",
+          "label": "get_version",
+          "kind": "calls",
+          "line": 9
+        },
+        {
+          "source": "42952b801e35dbd7ec60184c",
+          "label": "ProjectLink",
+          "kind": "calls",
+          "line": 43
+        },
+        {
+          "source": "42952b801e35dbd7ec60184c",
+          "label": "ProjectLink",
+          "kind": "calls",
+          "line": 44
+        },
+        {
+          "source": "42952b801e35dbd7ec60184c",
+          "label": "ProjectLink",
+          "kind": "calls",
+          "line": 45
+        },
+        {
+          "source": "42952b801e35dbd7ec60184c",
+          "label": "ProjectLink",
+          "kind": "calls",
+          "line": 46
+        },
+        {
+          "source": "42952b801e35dbd7ec60184c",
+          "label": "ProjectLink",
+          "kind": "calls",
+          "line": 47
+        },
+        {
+          "source": "df6a1de1c06ac51b3859e6d1",
+          "label": "configparser",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "df6a1de1c06ac51b3859e6d1",
+          "label": "os",
+          "kind": "imports",
+          "line": 2
+        },
+        {
+          "source": "cd36ffc7f0a6bd34131ebfec",
+          "label": "os.getcwd",
+          "kind": "calls",
+          "line": 11
+        },
+        {
+          "source": "ca7ff0a5a02ee94eef8680ec",
+          "label": "self.aliases.update",
+          "kind": "calls",
+          "line": 15
+        },
+        {
+          "source": "3974a661cdbbb1598f9742e2",
+          "label": "configparser.RawConfigParser",
+          "kind": "calls",
+          "line": 18
+        },
+        {
+          "source": "3974a661cdbbb1598f9742e2",
+          "label": "parser.read",
+          "kind": "calls",
+          "line": 19
+        },
+        {
+          "source": "3974a661cdbbb1598f9742e2",
+          "label": "self.aliases.update",
+          "kind": "calls",
+          "line": 21
+        },
+        {
+          "source": "3974a661cdbbb1598f9742e2",
+          "label": "parser.items",
+          "kind": "calls",
+          "line": 21
+        },
+        {
+          "source": "5c99fda965ba5e3c2483934d",
+          "label": "configparser.RawConfigParser",
+          "kind": "calls",
+          "line": 26
+        },
+        {
+          "source": "5c99fda965ba5e3c2483934d",
+          "label": "parser.add_section",
+          "kind": "calls",
+          "line": 27
+        },
+        {
+          "source": "5c99fda965ba5e3c2483934d",
+          "label": "self.aliases.items",
+          "kind": "calls",
+          "line": 28
+        },
+        {
+          "source": "5c99fda965ba5e3c2483934d",
+          "label": "parser.set",
+          "kind": "calls",
+          "line": 29
+        },
+        {
+          "source": "5c99fda965ba5e3c2483934d",
+          "label": "open",
+          "kind": "calls",
+          "line": 30
+        },
+        {
+          "source": "5c99fda965ba5e3c2483934d",
+          "label": "parser.write",
+          "kind": "calls",
+          "line": 31
+        },
+        {
+          "source": "df6a1de1c06ac51b3859e6d1",
+          "label": "click.make_pass_decorator",
+          "kind": "calls",
+          "line": 34
+        },
+        {
+          "source": "0407c77de4ea885415f4b24b",
+          "label": "click.Group",
+          "kind": "inherits",
+          "line": 37
+        },
+        {
+          "source": "d3612033caf96a510165187c",
+          "label": "click.Group.get_command",
+          "kind": "calls",
+          "line": 44
+        },
+        {
+          "source": "d3612033caf96a510165187c",
+          "label": "ctx.ensure_object",
+          "kind": "calls",
+          "line": 50
+        },
+        {
+          "source": "d3612033caf96a510165187c",
+          "label": "click.Group.get_command",
+          "kind": "calls",
+          "line": 55
+        },
+        {
+          "source": "d3612033caf96a510165187c",
+          "label": "self.list_commands",
+          "kind": "calls",
+          "line": 62
+        },
+        {
+          "source": "d3612033caf96a510165187c",
+          "label": "x.lower",
+          "kind": "calls",
+          "line": 62
+        },
+        {
+          "source": "d3612033caf96a510165187c",
+          "label": "cmd_name.lower",
+          "kind": "calls",
+          "line": 62
+        },
+        {
+          "source": "d3612033caf96a510165187c",
+          "label": "len",
+          "kind": "calls",
+          "line": 66
+        },
+        {
+          "source": "d3612033caf96a510165187c",
+          "label": "click.Group.get_command",
+          "kind": "calls",
+          "line": 67
+        },
+        {
+          "source": "d3612033caf96a510165187c",
+          "label": "ctx.fail",
+          "kind": "calls",
+          "line": 68
+        },
+        {
+          "source": "d3612033caf96a510165187c",
+          "label": "sorted",
+          "kind": "calls",
+          "line": 68
+        },
+        {
+          "source": "0a6b8dc78cf42f9770052230",
+          "label": "super",
+          "kind": "calls",
+          "line": 72
+        },
+        {
+          "source": "c15f15634be9bef70f670701",
+          "label": "ctx.ensure_object",
+          "kind": "calls",
+          "line": 82
+        },
+        {
+          "source": "c15f15634be9bef70f670701",
+          "label": "os.path.join",
+          "kind": "calls",
+          "line": 84
+        },
+        {
+          "source": "c15f15634be9bef70f670701",
+          "label": "os.path.dirname",
+          "kind": "calls",
+          "line": 84
+        },
+        {
+          "source": "c15f15634be9bef70f670701",
+          "label": "cfg.read_config",
+          "kind": "calls",
+          "line": 85
+        },
+        {
+          "source": "a2402648de303830817fc3e8",
+          "label": "click.command",
+          "kind": "decorated_by",
+          "line": 89
+        },
+        {
+          "source": "a2402648de303830817fc3e8",
+          "label": "click.option",
+          "kind": "decorated_by",
+          "line": 90
+        },
+        {
+          "source": "289caa66b8d1e23f8fb935b8",
+          "label": "cli.command",
+          "kind": "decorated_by",
+          "line": 101
+        },
+        {
+          "source": "289caa66b8d1e23f8fb935b8",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 104
+        },
+        {
+          "source": "630f195a7ec3255af1d0bb0e",
+          "label": "cli.command",
+          "kind": "decorated_by",
+          "line": 107
+        },
+        {
+          "source": "630f195a7ec3255af1d0bb0e",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 110
+        },
+        {
+          "source": "81e1ceb0c7296e418c52e4be",
+          "label": "cli.command",
+          "kind": "decorated_by",
+          "line": 113
+        },
+        {
+          "source": "81e1ceb0c7296e418c52e4be",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 116
+        },
+        {
+          "source": "207fbb1b5f07d93bfc3eefe9",
+          "label": "cli.command",
+          "kind": "decorated_by",
+          "line": 119
+        },
+        {
+          "source": "207fbb1b5f07d93bfc3eefe9",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 122
+        },
+        {
+          "source": "638acc8c1218f5d427e3b727",
+          "label": "cli.command",
+          "kind": "decorated_by",
+          "line": 125
+        },
+        {
+          "source": "638acc8c1218f5d427e3b727",
+          "label": "pass_config",
+          "kind": "decorated_by",
+          "line": 126
+        },
+        {
+          "source": "638acc8c1218f5d427e3b727",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 129
+        },
+        {
+          "source": "c2ee5da9855bdf1241c71ed2",
+          "label": "cli.command",
+          "kind": "decorated_by",
+          "line": 132
+        },
+        {
+          "source": "c2ee5da9855bdf1241c71ed2",
+          "label": "pass_config",
+          "kind": "decorated_by",
+          "line": 133
+        },
+        {
+          "source": "c2ee5da9855bdf1241c71ed2",
+          "label": "click.argument",
+          "kind": "decorated_by",
+          "line": 134
+        },
+        {
+          "source": "c2ee5da9855bdf1241c71ed2",
+          "label": "click.argument",
+          "kind": "decorated_by",
+          "line": 135
+        },
+        {
+          "source": "c2ee5da9855bdf1241c71ed2",
+          "label": "click.option",
+          "kind": "decorated_by",
+          "line": 136
+        },
+        {
+          "source": "c2ee5da9855bdf1241c71ed2",
+          "label": "config.add_alias",
+          "kind": "calls",
+          "line": 141
+        },
+        {
+          "source": "c2ee5da9855bdf1241c71ed2",
+          "label": "config.write_config",
+          "kind": "calls",
+          "line": 142
+        },
+        {
+          "source": "c2ee5da9855bdf1241c71ed2",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 143
+        },
+        {
+          "source": "39ec5923629ea25ecf644ea2",
+          "label": "click.command",
+          "kind": "decorated_by",
+          "line": 24
+        },
+        {
+          "source": "39ec5923629ea25ecf644ea2",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 32
+        },
+        {
+          "source": "39ec5923629ea25ecf644ea2",
+          "label": "click.style",
+          "kind": "calls",
+          "line": 32
+        },
+        {
+          "source": "39ec5923629ea25ecf644ea2",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 34
+        },
+        {
+          "source": "39ec5923629ea25ecf644ea2",
+          "label": "click.style",
+          "kind": "calls",
+          "line": 34
+        },
+        {
+          "source": "39ec5923629ea25ecf644ea2",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 36
+        },
+        {
+          "source": "39ec5923629ea25ecf644ea2",
+          "label": "click.style",
+          "kind": "calls",
+          "line": 36
+        },
+        {
+          "source": "39ec5923629ea25ecf644ea2",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 38
+        },
+        {
+          "source": "39ec5923629ea25ecf644ea2",
+          "label": "click.style",
+          "kind": "calls",
+          "line": 38
+        },
+        {
+          "source": "39ec5923629ea25ecf644ea2",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 39
+        },
+        {
+          "source": "39ec5923629ea25ecf644ea2",
+          "label": "click.style",
+          "kind": "calls",
+          "line": 39
+        },
+        {
+          "source": "2326392b543ddd2b6eee2b28",
+          "label": "os",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "6fee168da9be85877f9f5842",
+          "label": "click.group",
+          "kind": "decorated_by",
+          "line": 7
+        },
+        {
+          "source": "d36b53b07ee2f8907fa0d880",
+          "label": "cli.command",
+          "kind": "decorated_by",
+          "line": 12
+        },
+        {
+          "source": "d36b53b07ee2f8907fa0d880",
+          "label": "click.option",
+          "kind": "decorated_by",
+          "line": 13
+        },
+        {
+          "source": "d36b53b07ee2f8907fa0d880",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 15
+        },
+        {
+          "source": "d36b53b07ee2f8907fa0d880",
+          "label": "os.listdir",
+          "kind": "calls",
+          "line": 15
+        },
+        {
+          "source": "733f44784947fe36e01fe80b",
+          "label": "cli.command",
+          "kind": "decorated_by",
+          "line": 24
+        },
+        {
+          "source": "733f44784947fe36e01fe80b",
+          "label": "click.argument",
+          "kind": "decorated_by",
+          "line": 25
+        },
+        {
+          "source": "733f44784947fe36e01fe80b",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 27
+        },
+        {
+          "source": "733f44784947fe36e01fe80b",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 28
+        },
+        {
+          "source": "ef860e54a9b5764418704f62",
+          "label": "cli.group",
+          "kind": "decorated_by",
+          "line": 31
+        },
+        {
+          "source": "08b1107f4be407502d259ebf",
+          "label": "out.append",
+          "kind": "calls",
+          "line": 45
+        },
+        {
+          "source": "7449d36118de3b01b437f4e7",
+          "label": "group.command",
+          "kind": "decorated_by",
+          "line": 50
+        },
+        {
+          "source": "7449d36118de3b01b437f4e7",
+          "label": "click.argument",
+          "kind": "decorated_by",
+          "line": 51
+        },
+        {
+          "source": "7449d36118de3b01b437f4e7",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 53
+        },
+        {
+          "source": "2326392b543ddd2b6eee2b28",
+          "label": "cli.add_command",
+          "kind": "calls",
+          "line": 56
+        },
+        {
+          "source": "137101a9601dcda96bb767a8",
+          "label": "os",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "137101a9601dcda96bb767a8",
+          "label": "sys",
+          "kind": "imports",
+          "line": 2
+        },
+        {
+          "source": "137101a9601dcda96bb767a8",
+          "label": "dict",
+          "kind": "calls",
+          "line": 7
+        },
+        {
+          "source": "f989294627822e9f203f0915",
+          "label": "os.getcwd",
+          "kind": "calls",
+          "line": 13
+        },
+        {
+          "source": "355719b1076956a986620321",
+          "label": "click.echo",
+          "kind": "calls",
+          "line": 19
+        },
+        {
+          "source": "137101a9601dcda96bb767a8",
+          "label": "click.make_pass_decorator",
+          "kind": "calls",
+          "line": 27
+        },
+        {
+          "source": "137101a9601dcda96bb767a8",
+          "label": "os.path.abspath",
+          "kind": "calls",
+          "line": 28
+        },
+        {
+          "source": "137101a9601dcda96bb767a8",
+          "label": "os.path.join",
+          "kind": "calls",
+          "line": 28
+        },
+        {
+          "source": "137101a9601dcda96bb767a8",
+          "label": "os.path.dirname",
+          "kind": "calls",
+          "line": 28
+        },
+        {
+          "source": "446231e8c9983c12f9a7cef9",
+          "label": "click.Group",
+          "kind": "inherits",
+          "line": 31
+        },
+        {
+          "source": "7dc2a167d68f5357ff248ef6",
+          "label": "os.listdir",
+          "kind": "calls",
+          "line": 34
+        },
+        {
+          "source": "7dc2a167d68f5357ff248ef6",
+          "label": "filename.endswith",
+          "kind": "calls",
+          "line": 35
+        },
+        {
+          "source": "7dc2a167d68f5357ff248ef6",
+          "label": "filename.startswith",
+          "kind": "calls",
+          "line": 35
+        }
+      ],
+      "skipped_files": 21,
+      "coverage": {
+        "indexed_files": 155,
+        "skipped_files": 21,
+        "ignored_directories": 2,
+        "reason_counts": {
+          "hidden_directory": 1,
+          "ignored_directory": 1,
+          "lockfile": 1,
+          "unsupported_extension": 20
+        },
+        "indexed_extensions": {
+          ".ini": 1,
+          ".md": 42,
+          ".py": 91,
+          ".toml": 11,
+          ".txt": 1,
+          ".yaml": 8,
+          ".yml": 1
+        },
+        "recorded_entries": 178,
+        "entries_capped": false,
+        "ignored_directory_contents_scanned": false
+      },
+      "embedding_status": "ready",
+      "index_version": "2026-10-04-language-adapters-v4",
+      "timings_ms": {
+        "read_and_snapshot": 49.925,
+        "analysis_and_graph": 1141.506,
+        "chunks_and_storage": 615.69,
+        "embeddings": 43314.503,
+        "total_index": 45121.629
+      }
+    },
+    "split": "development",
+    "lexical_warmup_seconds": 0.319,
+    "index_status": {
+      "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+      "index_version": "2026-10-04-language-adapters-v4",
+      "symbols": 5633,
+      "embedded_symbols": 2300,
+      "embedding_eligible_symbols": 2300,
+      "embedding_coverage": 1.0,
+      "semantic_ready": true,
+      "lexical_ready": true,
+      "unresolved_references_stored": 6022,
+      "derived_index_current": true,
+      "analysis_scope": [
+        {
+          "language": "python",
+          "extensions": [
+            ".py"
+          ],
+          "parser": "Tree-sitter + Python AST scope/import resolver",
+          "relationships": "existing tested static relationships",
+          "limitations": [
+            "No runtime dispatch, reflection or complete compiler typing"
+          ]
+        },
+        {
+          "language": "java",
+          "extensions": [
+            ".java"
+          ],
+          "parser": "Tree-sitter + Java declared receiver/import resolver",
+          "relationships": "existing tested static relationships",
+          "limitations": [
+            "No runtime dispatch, reflection or complete compiler typing"
+          ]
+        },
+        {
+          "language": "javascript",
+          "extensions": [
+            ".js",
+            ".jsx",
+            ".mjs",
+            ".cjs"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "class",
+            "function",
+            "method",
+            "variable"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "typescript",
+          "extensions": [
+            ".ts",
+            ".tsx"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "class",
+            "enum",
+            "function",
+            "interface",
+            "method",
+            "type",
+            "variable"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "c",
+          "extensions": [
+            ".c",
+            ".h"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "enum",
+            "function",
+            "macro",
+            "struct"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "cpp",
+          "extensions": [
+            ".cpp",
+            ".cc",
+            ".cxx",
+            ".hpp",
+            ".hh",
+            ".hxx"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "class",
+            "enum",
+            "function",
+            "macro",
+            "namespace",
+            "struct"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "go",
+          "extensions": [
+            ".go"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "constant",
+            "function",
+            "method",
+            "type",
+            "variable"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "rust",
+          "extensions": [
+            ".rs"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "constant",
+            "enum",
+            "function",
+            "interface",
+            "module",
+            "struct",
+            "variable"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "csharp",
+          "extensions": [
+            ".cs"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "class",
+            "constructor",
+            "enum",
+            "interface",
+            "method",
+            "namespace",
+            "property",
+            "struct"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        }
+      ],
+      "coverage": {
+        "indexed_files": 155,
+        "skipped_files": 21,
+        "ignored_directories": 2,
+        "reason_counts": {
+          "hidden_directory": 1,
+          "ignored_directory": 1,
+          "lockfile": 1,
+          "unsupported_extension": 20
+        },
+        "indexed_extensions": {
+          ".ini": 1,
+          ".md": 42,
+          ".py": 91,
+          ".toml": 11,
+          ".txt": 1,
+          ".yaml": 8,
+          ".yml": 1
+        },
+        "recorded_entries": 178,
+        "entries_capped": false,
+        "ignored_directory_contents_scanned": false
+      }
+    },
+    "static_analysis_seconds": 0.512,
+    "static_candidate_count": 28,
+    "static_candidate_types": {
+      "duplicate_definition": 25,
+      "unreachable_statement": 1,
+      "circular_dependency": 2
+    }
+  },
+  "werkzeug": {
+    "id": "59b87535832d428ab75e07ba35b9fe70",
+    "url": "https://github.com/pallets/werkzeug",
+    "commit": "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+    "fingerprint": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+    "status": "ready",
+    "error": null,
+    "index_wall_seconds": 55.978,
+    "stats": {
+      "files": 255,
+      "python_files": 142,
+      "java_files": 0,
+      "languages": {
+        "text": 112,
+        "python": 142,
+        "javascript": 1
+      },
+      "symbols": 6780,
+      "edges": 10045,
+      "parse_errors": [],
+      "unresolved_count": 7482,
+      "unresolved": [
+        {
+          "source": "b6088c5ff5165cfd01b3d8f3",
+          "label": "pallets_sphinx_themes.get_version",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "b6088c5ff5165cfd01b3d8f3",
+          "label": "pallets_sphinx_themes.ProjectLink",
+          "kind": "imports",
+          "line": 2
+        },
+        {
+          "source": "b6088c5ff5165cfd01b3d8f3",
+          "label": "get_version",
+          "kind": "calls",
+          "line": 9
+        },
+        {
+          "source": "b6088c5ff5165cfd01b3d8f3",
+          "label": "ProjectLink",
+          "kind": "calls",
+          "line": 44
+        },
+        {
+          "source": "b6088c5ff5165cfd01b3d8f3",
+          "label": "ProjectLink",
+          "kind": "calls",
+          "line": 45
+        },
+        {
+          "source": "b6088c5ff5165cfd01b3d8f3",
+          "label": "ProjectLink",
+          "kind": "calls",
+          "line": 46
+        },
+        {
+          "source": "b6088c5ff5165cfd01b3d8f3",
+          "label": "ProjectLink",
+          "kind": "calls",
+          "line": 47
+        },
+        {
+          "source": "b6088c5ff5165cfd01b3d8f3",
+          "label": "ProjectLink",
+          "kind": "calls",
+          "line": 48
+        },
+        {
+          "source": "0cf789f666b9f3ece8121c0e",
+          "label": "os.listdir",
+          "kind": "imports",
+          "line": 7
+        },
+        {
+          "source": "0cf789f666b9f3ece8121c0e",
+          "label": "os.path",
+          "kind": "imports",
+          "line": 8
+        },
+        {
+          "source": "e73706521edc8d1c56c13897",
+          "label": "listdir",
+          "kind": "calls",
+          "line": 29
+        },
+        {
+          "source": "e73706521edc8d1c56c13897",
+          "label": "path.join",
+          "kind": "calls",
+          "line": 29
+        },
+        {
+          "source": "e73706521edc8d1c56c13897",
+          "label": "path.dirname",
+          "kind": "calls",
+          "line": 29
+        },
+        {
+          "source": "e73706521edc8d1c56c13897",
+          "label": "fn.endswith",
+          "kind": "calls",
+          "line": 30
+        },
+        {
+          "source": "e73706521edc8d1c56c13897",
+          "label": "__import__",
+          "kind": "calls",
+          "line": 31
+        },
+        {
+          "source": "e73706521edc8d1c56c13897",
+          "label": "coolmagic.utils.exported_views",
+          "kind": "imports",
+          "line": 33
+        },
+        {
+          "source": "e73706521edc8d1c56c13897",
+          "label": "Rule",
+          "kind": "calls",
+          "line": 39
+        },
+        {
+          "source": "e73706521edc8d1c56c13897",
+          "label": "exported_views.items",
+          "kind": "calls",
+          "line": 42
+        },
+        {
+          "source": "e73706521edc8d1c56c13897",
+          "label": "rules.append",
+          "kind": "calls",
+          "line": 44
+        },
+        {
+          "source": "e73706521edc8d1c56c13897",
+          "label": "Rule",
+          "kind": "calls",
+          "line": 44
+        },
+        {
+          "source": "e73706521edc8d1c56c13897",
+          "label": "Map",
+          "kind": "calls",
+          "line": 46
+        },
+        {
+          "source": "0e3c010ec9f882fdf66536cd",
+          "label": "self.url_map.bind_to_environ",
+          "kind": "calls",
+          "line": 49
+        },
+        {
+          "source": "0e3c010ec9f882fdf66536cd",
+          "label": "urls.match",
+          "kind": "calls",
+          "line": 52
+        },
+        {
+          "source": "0e3c010ec9f882fdf66536cd",
+          "label": "resp",
+          "kind": "calls",
+          "line": 58
+        },
+        {
+          "source": "b31823e60f2c276a525223be",
+          "label": "path.join",
+          "kind": "calls",
+          "line": 71
+        },
+        {
+          "source": "b31823e60f2c276a525223be",
+          "label": "path.dirname",
+          "kind": "calls",
+          "line": 71
+        },
+        {
+          "source": "b31823e60f2c276a525223be",
+          "label": "local_manager.make_middleware",
+          "kind": "calls",
+          "line": 75
+        },
+        {
+          "source": "209ef0c377adb29dfa28db54",
+          "label": "os.path.dirname",
+          "kind": "imports",
+          "line": 5
+        },
+        {
+          "source": "209ef0c377adb29dfa28db54",
+          "label": "os.path.join",
+          "kind": "imports",
+          "line": 6
+        },
+        {
+          "source": "209ef0c377adb29dfa28db54",
+          "label": "jinja2.Environment",
+          "kind": "imports",
+          "line": 8
+        },
+        {
+          "source": "209ef0c377adb29dfa28db54",
+          "label": "jinja2.FileSystemLoader",
+          "kind": "imports",
+          "line": 9
+        },
+        {
+          "source": "209ef0c377adb29dfa28db54",
+          "label": "Environment",
+          "kind": "calls",
+          "line": 18
+        },
+        {
+          "source": "209ef0c377adb29dfa28db54",
+          "label": "FileSystemLoader",
+          "kind": "calls",
+          "line": 19
+        },
+        {
+          "source": "209ef0c377adb29dfa28db54",
+          "label": "join",
+          "kind": "calls",
+          "line": 19
+        },
+        {
+          "source": "209ef0c377adb29dfa28db54",
+          "label": "dirname",
+          "kind": "calls",
+          "line": 19
+        },
+        {
+          "source": "8ba26becdc9ec2324c376711",
+          "label": "old_f",
+          "kind": "calls",
+          "line": 36
+        },
+        {
+          "source": "8ba26becdc9ec2324c376711",
+          "label": "isinstance",
+          "kind": "calls",
+          "line": 37
+        },
+        {
+          "source": "b1ae0b0d65e2aa3c005c5f79",
+          "label": "local.request.url_adapter.build",
+          "kind": "calls",
+          "line": 53
+        },
+        {
+          "source": "d5535b6ce2657ed2429b3071",
+          "label": "BaseRequest",
+          "kind": "inherits",
+          "line": 56
+        },
+        {
+          "source": "76c7cfbd5c538f306f5d1645",
+          "label": "super",
+          "kind": "calls",
+          "line": 65
+        },
+        {
+          "source": "3c05178cca4cbd3038e9b514",
+          "label": "dir",
+          "kind": "calls",
+          "line": 78
+        },
+        {
+          "source": "3c05178cca4cbd3038e9b514",
+          "label": "x.startswith",
+          "kind": "calls",
+          "line": 78
+        },
+        {
+          "source": "3c05178cca4cbd3038e9b514",
+          "label": "getattr",
+          "kind": "calls",
+          "line": 79
+        },
+        {
+          "source": "5d7c7da092de24c367920d9a",
+          "label": "setattr",
+          "kind": "calls",
+          "line": 82
+        },
+        {
+          "source": "2073e731fbfd909ca4d7a6e3",
+          "label": "BaseResponse",
+          "kind": "inherits",
+          "line": 85
+        },
+        {
+          "source": "6cf9bf71f5dd1bc69b4df094",
+          "label": "coolmagic.helpers",
+          "kind": "imports",
+          "line": 100
+        },
+        {
+          "source": "6cf9bf71f5dd1bc69b4df094",
+          "label": "values.update",
+          "kind": "calls",
+          "line": 102
+        },
+        {
+          "source": "6cf9bf71f5dd1bc69b4df094",
+          "label": "template_env.get_template",
+          "kind": "calls",
+          "line": 103
+        },
+        {
+          "source": "6cf9bf71f5dd1bc69b4df094",
+          "label": "Response.__init__",
+          "kind": "calls",
+          "line": 104
+        },
+        {
+          "source": "6cf9bf71f5dd1bc69b4df094",
+          "label": "template.render",
+          "kind": "calls",
+          "line": 104
+        },
+        {
+          "source": "c501f185a2d94edf193145e3",
+          "label": "coolmagic.utils.export",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "02a0eff569c218bd47fb22ad",
+          "label": "export",
+          "kind": "decorated_by",
+          "line": 4
+        },
+        {
+          "source": "1c55a2bd0692a9901b91c411",
+          "label": "export",
+          "kind": "decorated_by",
+          "line": 9
+        },
+        {
+          "source": "70dbb3d1fe49a558efbf94d3",
+          "label": "export",
+          "kind": "decorated_by",
+          "line": 14
+        },
+        {
+          "source": "70dbb3d1fe49a558efbf94d3",
+          "label": "RuntimeError",
+          "kind": "calls",
+          "line": 16
+        },
+        {
+          "source": "2747602683f08393affe2b3f",
+          "label": "export",
+          "kind": "decorated_by",
+          "line": 19
+        },
+        {
+          "source": "09b2ca74134db618b3c160e9",
+          "label": "couchdb.client.Server",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "1016b8ea7f8eefb12859db76",
+          "label": "Server",
+          "kind": "calls",
+          "line": 20
+        },
+        {
+          "source": "1016b8ea7f8eefb12859db76",
+          "label": "server.create",
+          "kind": "calls",
+          "line": 22
+        },
+        {
+          "source": "5e56df4956891210f93e84f9",
+          "label": "Request",
+          "kind": "calls",
+          "line": 31
+        },
+        {
+          "source": "5e56df4956891210f93e84f9",
+          "label": "url_map.bind_to_environ",
+          "kind": "calls",
+          "line": 32
+        },
+        {
+          "source": "5e56df4956891210f93e84f9",
+          "label": "adapter.match",
+          "kind": "calls",
+          "line": 34
+        },
+        {
+          "source": "5e56df4956891210f93e84f9",
+          "label": "getattr",
+          "kind": "calls",
+          "line": 35
+        },
+        {
+          "source": "5e56df4956891210f93e84f9",
+          "label": "handler",
+          "kind": "calls",
+          "line": 36
+        },
+        {
+          "source": "5e56df4956891210f93e84f9",
+          "label": "response",
+          "kind": "calls",
+          "line": 43
+        },
+        {
+          "source": "a3b0d92a12a9f9cfb44ea501",
+          "label": "datetime.datetime",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "a3b0d92a12a9f9cfb44ea501",
+          "label": "couchdb.mapping.BooleanField",
+          "kind": "imports",
+          "line": 3
+        },
+        {
+          "source": "a3b0d92a12a9f9cfb44ea501",
+          "label": "couchdb.mapping.DateTimeField",
+          "kind": "imports",
+          "line": 4
+        },
+        {
+          "source": "a3b0d92a12a9f9cfb44ea501",
+          "label": "couchdb.mapping.Document",
+          "kind": "imports",
+          "line": 5
+        },
+        {
+          "source": "a3b0d92a12a9f9cfb44ea501",
+          "label": "couchdb.mapping.TextField",
+          "kind": "imports",
+          "line": 6
+        },
+        {
+          "source": "a576f4464c8a9fef2ecffa1b",
+          "label": "Document",
+          "kind": "inherits",
+          "line": 12
+        },
+        {
+          "source": "a576f4464c8a9fef2ecffa1b",
+          "label": "TextField",
+          "kind": "calls",
+          "line": 13
+        },
+        {
+          "source": "a576f4464c8a9fef2ecffa1b",
+          "label": "BooleanField",
+          "kind": "calls",
+          "line": 14
+        },
+        {
+          "source": "a576f4464c8a9fef2ecffa1b",
+          "label": "DateTimeField",
+          "kind": "calls",
+          "line": 15
+        },
+        {
+          "source": "a576f4464c8a9fef2ecffa1b",
+          "label": "datetime.utcnow",
+          "kind": "calls",
+          "line": 15
+        },
+        {
+          "source": "a576f4464c8a9fef2ecffa1b",
+          "label": "TextField",
+          "kind": "calls",
+          "line": 16
+        },
+        {
+          "source": "a123458f2dfea6b2a9ef0dec",
+          "label": "classmethod",
+          "kind": "decorated_by",
+          "line": 19
+        },
+        {
+          "source": "a123458f2dfea6b2a9ef0dec",
+          "label": "super",
+          "kind": "calls",
+          "line": 21
+        },
+        {
+          "source": "3ea1bc6aa94dfd8db2175765",
+          "label": "classmethod",
+          "kind": "decorated_by",
+          "line": 23
+        },
+        {
+          "source": "3ea1bc6aa94dfd8db2175765",
+          "label": "URL.db.query",
+          "kind": "calls",
+          "line": 25
+        },
+        {
+          "source": "f4cd9dbf930011e81fb20ed5",
+          "label": "getattr",
+          "kind": "calls",
+          "line": 28
+        },
+        {
+          "source": "f4cd9dbf930011e81fb20ed5",
+          "label": "URL.db.resource.put",
+          "kind": "calls",
+          "line": 33
+        },
+        {
+          "source": "f4cd9dbf930011e81fb20ed5",
+          "label": "URL.db.get",
+          "kind": "calls",
+          "line": 40
+        },
+        {
+          "source": "f4cd9dbf930011e81fb20ed5",
+          "label": "super",
+          "kind": "calls",
+          "line": 42
+        },
+        {
+          "source": "28fca12bae109b2e8eb6e660",
+          "label": "property",
+          "kind": "decorated_by",
+          "line": 45
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "os.path",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "random.randrange",
+          "kind": "imports",
+          "line": 2
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "random.sample",
+          "kind": "imports",
+          "line": 3
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "urllib.parse.urlsplit",
+          "kind": "imports",
+          "line": 4
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "jinja2.Environment",
+          "kind": "imports",
+          "line": 6
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "jinja2.FileSystemLoader",
+          "kind": "imports",
+          "line": 7
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "path.join",
+          "kind": "calls",
+          "line": 15
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "path.dirname",
+          "kind": "calls",
+          "line": 15
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "path.join",
+          "kind": "calls",
+          "line": 16
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "path.dirname",
+          "kind": "calls",
+          "line": 16
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "frozenset",
+          "kind": "calls",
+          "line": 17
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "local",
+          "kind": "calls",
+          "line": 22
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "Map",
+          "kind": "calls",
+          "line": 24
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "Rule",
+          "kind": "calls",
+          "line": 24
+        },
+        {
+          "source": "2aaa0d82fc7c65ecaa33479a",
+          "label": "Environment",
+          "kind": "calls",
+          "line": 26
+        }
+      ],
+      "skipped_files": 38,
+      "coverage": {
+        "indexed_files": 255,
+        "skipped_files": 38,
+        "ignored_directories": 2,
+        "reason_counts": {
+          "hidden_directory": 1,
+          "ignored_directory": 1,
+          "lockfile": 1,
+          "unsupported_extension": 37
+        },
+        "indexed_extensions": {
+          ".css": 8,
+          ".html": 41,
+          ".js": 1,
+          ".md": 5,
+          ".py": 142,
+          ".rst": 40,
+          ".toml": 1,
+          ".txt": 7,
+          ".xml": 1,
+          ".yaml": 7,
+          ".yml": 1,
+          "[none]": 1
+        },
+        "recorded_entries": 295,
+        "entries_capped": false,
+        "ignored_directory_contents_scanned": false
+      },
+      "embedding_status": "ready",
+      "index_version": "2026-10-04-language-adapters-v4",
+      "timings_ms": {
+        "read_and_snapshot": 56.537,
+        "analysis_and_graph": 1464.444,
+        "chunks_and_storage": 743.67,
+        "embeddings": 53707.782,
+        "total_index": 55972.439
+      }
+    },
+    "split": "development",
+    "lexical_warmup_seconds": 0.357,
+    "index_status": {
+      "snapshot": "12951ae30500a469a192a780c8a733168cb704ef51413d8b424a8ec03de9bf2f",
+      "index_version": "2026-10-04-language-adapters-v4",
+      "symbols": 6780,
+      "embedded_symbols": 2829,
+      "embedding_eligible_symbols": 2829,
+      "embedding_coverage": 1.0,
+      "semantic_ready": true,
+      "lexical_ready": true,
+      "unresolved_references_stored": 7482,
+      "derived_index_current": true,
+      "analysis_scope": [
+        {
+          "language": "python",
+          "extensions": [
+            ".py"
+          ],
+          "parser": "Tree-sitter + Python AST scope/import resolver",
+          "relationships": "existing tested static relationships",
+          "limitations": [
+            "No runtime dispatch, reflection or complete compiler typing"
+          ]
+        },
+        {
+          "language": "java",
+          "extensions": [
+            ".java"
+          ],
+          "parser": "Tree-sitter + Java declared receiver/import resolver",
+          "relationships": "existing tested static relationships",
+          "limitations": [
+            "No runtime dispatch, reflection or complete compiler typing"
+          ]
+        },
+        {
+          "language": "javascript",
+          "extensions": [
+            ".js",
+            ".jsx",
+            ".mjs",
+            ".cjs"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "class",
+            "function",
+            "method",
+            "variable"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "typescript",
+          "extensions": [
+            ".ts",
+            ".tsx"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "class",
+            "enum",
+            "function",
+            "interface",
+            "method",
+            "type",
+            "variable"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "c",
+          "extensions": [
+            ".c",
+            ".h"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "enum",
+            "function",
+            "macro",
+            "struct"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "cpp",
+          "extensions": [
+            ".cpp",
+            ".cc",
+            ".cxx",
+            ".hpp",
+            ".hh",
+            ".hxx"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "class",
+            "enum",
+            "function",
+            "macro",
+            "namespace",
+            "struct"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "go",
+          "extensions": [
+            ".go"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "constant",
+            "function",
+            "method",
+            "type",
+            "variable"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "rust",
+          "extensions": [
+            ".rs"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "constant",
+            "enum",
+            "function",
+            "interface",
+            "module",
+            "struct",
+            "variable"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "csharp",
+          "extensions": [
+            ".cs"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "class",
+            "constructor",
+            "enum",
+            "interface",
+            "method",
+            "namespace",
+            "property",
+            "struct"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        }
+      ],
+      "coverage": {
+        "indexed_files": 255,
+        "skipped_files": 38,
+        "ignored_directories": 2,
+        "reason_counts": {
+          "hidden_directory": 1,
+          "ignored_directory": 1,
+          "lockfile": 1,
+          "unsupported_extension": 37
+        },
+        "indexed_extensions": {
+          ".css": 8,
+          ".html": 41,
+          ".js": 1,
+          ".md": 5,
+          ".py": 142,
+          ".rst": 40,
+          ".toml": 1,
+          ".txt": 7,
+          ".xml": 1,
+          ".yaml": 7,
+          ".yml": 1,
+          "[none]": 1
+        },
+        "recorded_entries": 295,
+        "entries_capped": false,
+        "ignored_directory_contents_scanned": false
+      }
+    },
+    "static_analysis_seconds": 0.595,
+    "static_candidate_count": 11,
+    "static_candidate_types": {
+      "duplicate_definition": 8,
+      "circular_dependency": 3
+    }
+  },
+  "pluggy": {
+    "id": "5719e69ba4494f6ab3797c4b3d08bcdb",
+    "url": "https://github.com/pytest-dev/pluggy",
+    "commit": "60b15251ee18560f781c557b6b9ef3de4d786bee",
+    "fingerprint": "0947d08ccfbd4c2559b3f178f547c84730c947df8bcef72017cf5468581d490c",
+    "status": "ready",
+    "error": null,
+    "index_wall_seconds": 16.267,
+    "stats": {
+      "files": 88,
+      "python_files": 36,
+      "java_files": 0,
+      "languages": {
+        "text": 52,
+        "python": 36
+      },
+      "symbols": 2078,
+      "edges": 2423,
+      "parse_errors": [],
+      "unresolved_count": 1833,
+      "unresolved": [
+        {
+          "source": "ee361cd616d031bfee7cd468",
+          "label": "importlib.metadata",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "ee361cd616d031bfee7cd468",
+          "label": "typing.TYPE_CHECKING",
+          "kind": "imports",
+          "line": 2
+        },
+        {
+          "source": "ee361cd616d031bfee7cd468",
+          "label": "sphinx.application",
+          "kind": "imports",
+          "line": 6
+        },
+        {
+          "source": "ee361cd616d031bfee7cd468",
+          "label": "metadata.version",
+          "kind": "calls",
+          "line": 31
+        },
+        {
+          "source": "ee361cd616d031bfee7cd468",
+          "label": "release.split",
+          "kind": "calls",
+          "line": 33
+        },
+        {
+          "source": "dfb1fbeb8603101178e9302f",
+          "label": "logging",
+          "kind": "imports",
+          "line": 116
+        },
+        {
+          "source": "dfb1fbeb8603101178e9302f",
+          "label": "sphinx.util.logging",
+          "kind": "imports",
+          "line": 118
+        },
+        {
+          "source": "ee68e532181210eb338f1b87",
+          "label": "logging.Filter",
+          "kind": "inherits",
+          "line": 120
+        },
+        {
+          "source": "d43ea06904c31bd0ea068391",
+          "label": "record.msg.startswith",
+          "kind": "calls",
+          "line": 126
+        },
+        {
+          "source": "dfb1fbeb8603101178e9302f",
+          "label": "logging.getLogger",
+          "kind": "calls",
+          "line": 130
+        },
+        {
+          "source": "dfb1fbeb8603101178e9302f",
+          "label": "len",
+          "kind": "calls",
+          "line": 132
+        },
+        {
+          "source": "dfb1fbeb8603101178e9302f",
+          "label": "WarnLogFilter",
+          "kind": "calls",
+          "line": 133
+        },
+        {
+          "source": "95bc00cf29909d8064af7cd5",
+          "label": "eggsample",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "d1ed038b72857c7814d89d05",
+          "label": "eggsample.hookimpl",
+          "kind": "decorated_by",
+          "line": 4
+        },
+        {
+          "source": "bab12db624aff6056ca2396d",
+          "label": "eggsample.hookimpl",
+          "kind": "decorated_by",
+          "line": 14
+        },
+        {
+          "source": "2f97b197d12b3fbec381cf2b",
+          "label": "setuptools.setup",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "2f97b197d12b3fbec381cf2b",
+          "label": "setup",
+          "kind": "calls",
+          "line": 4
+        },
+        {
+          "source": "503c9699773b3bf8fd524437",
+          "label": "pluggy.HookimplMarker",
+          "kind": "calls",
+          "line": 4
+        },
+        {
+          "source": "f8fcdeac1b4ab089c6048418",
+          "label": "pluggy.HookspecMarker",
+          "kind": "calls",
+          "line": 4
+        },
+        {
+          "source": "12ef03e938cd10fef6ef514d",
+          "label": "hookspec",
+          "kind": "decorated_by",
+          "line": 7
+        },
+        {
+          "source": "3c24bbe4047c50fa31816dbb",
+          "label": "hookspec",
+          "kind": "decorated_by",
+          "line": 16
+        },
+        {
+          "source": "f7c14e272cfbdfb74641df94",
+          "label": "itertools",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "f7c14e272cfbdfb74641df94",
+          "label": "random",
+          "kind": "imports",
+          "line": 2
+        },
+        {
+          "source": "f7c14e272cfbdfb74641df94",
+          "label": "eggsample.hookspecs",
+          "kind": "imports",
+          "line": 4
+        },
+        {
+          "source": "f7c14e272cfbdfb74641df94",
+          "label": "eggsample.lib",
+          "kind": "imports",
+          "line": 5
+        },
+        {
+          "source": "6bff3c5a1eb3a1f40dded63c",
+          "label": "cook.add_ingredients",
+          "kind": "calls",
+          "line": 16
+        },
+        {
+          "source": "6bff3c5a1eb3a1f40dded63c",
+          "label": "cook.prepare_the_food",
+          "kind": "calls",
+          "line": 17
+        },
+        {
+          "source": "6bff3c5a1eb3a1f40dded63c",
+          "label": "cook.serve_the_food",
+          "kind": "calls",
+          "line": 18
+        },
+        {
+          "source": "4c61bac64bf5589ec83664b5",
+          "label": "pluggy.PluginManager",
+          "kind": "calls",
+          "line": 22
+        },
+        {
+          "source": "4c61bac64bf5589ec83664b5",
+          "label": "pm.add_hookspecs",
+          "kind": "calls",
+          "line": 23
+        },
+        {
+          "source": "4c61bac64bf5589ec83664b5",
+          "label": "pm.load_setuptools_entrypoints",
+          "kind": "calls",
+          "line": 24
+        },
+        {
+          "source": "4c61bac64bf5589ec83664b5",
+          "label": "pm.register",
+          "kind": "calls",
+          "line": 25
+        },
+        {
+          "source": "78c7d5c84fad5f847e596e56",
+          "label": "self.hook.eggsample_add_ingredients",
+          "kind": "calls",
+          "line": 37
+        },
+        {
+          "source": "78c7d5c84fad5f847e596e56",
+          "label": "list",
+          "kind": "calls",
+          "line": 40
+        },
+        {
+          "source": "78c7d5c84fad5f847e596e56",
+          "label": "list",
+          "kind": "calls",
+          "line": 42
+        },
+        {
+          "source": "78c7d5c84fad5f847e596e56",
+          "label": "itertools.chain",
+          "kind": "calls",
+          "line": 42
+        },
+        {
+          "source": "e4591edbee41da0b7657d8f1",
+          "label": "random.shuffle",
+          "kind": "calls",
+          "line": 46
+        },
+        {
+          "source": "f7faf038db796450c968acc0",
+          "label": "self.hook.eggsample_prep_condiments",
+          "kind": "calls",
+          "line": 49
+        },
+        {
+          "source": "f7faf038db796450c968acc0",
+          "label": "print",
+          "kind": "calls",
+          "line": 52
+        },
+        {
+          "source": "f7faf038db796450c968acc0",
+          "label": "print",
+          "kind": "calls",
+          "line": 53
+        },
+        {
+          "source": "f7faf038db796450c968acc0",
+          "label": "condiments_tray.keys",
+          "kind": "calls",
+          "line": 53
+        },
+        {
+          "source": "f7faf038db796450c968acc0",
+          "label": "any",
+          "kind": "calls",
+          "line": 54
+        },
+        {
+          "source": "f7faf038db796450c968acc0",
+          "label": "print",
+          "kind": "calls",
+          "line": 55
+        },
+        {
+          "source": "8e444e05edc98976ac84eca5",
+          "label": "eggsample",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "b8cc02e84f85fcb75bbbedd0",
+          "label": "eggsample.hookimpl",
+          "kind": "decorated_by",
+          "line": 4
+        },
+        {
+          "source": "5bc3a2160bb884dfe967414e",
+          "label": "eggsample.hookimpl",
+          "kind": "decorated_by",
+          "line": 12
+        },
+        {
+          "source": "427a36c2f43c9cd0e52f01d8",
+          "label": "setuptools.find_packages",
+          "kind": "imports",
+          "line": 1
+        },
+        {
+          "source": "427a36c2f43c9cd0e52f01d8",
+          "label": "setuptools.setup",
+          "kind": "imports",
+          "line": 2
+        },
+        {
+          "source": "427a36c2f43c9cd0e52f01d8",
+          "label": "setup",
+          "kind": "calls",
+          "line": 5
+        },
+        {
+          "source": "427a36c2f43c9cd0e52f01d8",
+          "label": "find_packages",
+          "kind": "calls",
+          "line": 9
+        },
+        {
+          "source": "4c77d49d501c3aeebc1d5410",
+          "label": "pluggy.HookspecMarker",
+          "kind": "calls",
+          "line": 4
+        },
+        {
+          "source": "4c77d49d501c3aeebc1d5410",
+          "label": "pluggy.HookimplMarker",
+          "kind": "calls",
+          "line": 5
+        },
+        {
+          "source": "1b78a5e23e43748af8d3c8ce",
+          "label": "hookspec",
+          "kind": "decorated_by",
+          "line": 11
+        },
+        {
+          "source": "5ddd77aa75754694d4a74df6",
+          "label": "hookimpl",
+          "kind": "decorated_by",
+          "line": 19
+        },
+        {
+          "source": "5ddd77aa75754694d4a74df6",
+          "label": "print",
+          "kind": "calls",
+          "line": 21
+        },
+        {
+          "source": "646f248616bfa9be3b003ddc",
+          "label": "hookimpl",
+          "kind": "decorated_by",
+          "line": 28
+        },
+        {
+          "source": "646f248616bfa9be3b003ddc",
+          "label": "print",
+          "kind": "calls",
+          "line": 30
+        },
+        {
+          "source": "4c77d49d501c3aeebc1d5410",
+          "label": "pluggy.PluginManager",
+          "kind": "calls",
+          "line": 35
+        },
+        {
+          "source": "4c77d49d501c3aeebc1d5410",
+          "label": "pm.add_hookspecs",
+          "kind": "calls",
+          "line": 36
+        },
+        {
+          "source": "4c77d49d501c3aeebc1d5410",
+          "label": "pm.register",
+          "kind": "calls",
+          "line": 38
+        },
+        {
+          "source": "4c77d49d501c3aeebc1d5410",
+          "label": "pm.register",
+          "kind": "calls",
+          "line": 39
+        },
+        {
+          "source": "4c77d49d501c3aeebc1d5410",
+          "label": "pm.hook.myhook",
+          "kind": "calls",
+          "line": 41
+        },
+        {
+          "source": "4c77d49d501c3aeebc1d5410",
+          "label": "print",
+          "kind": "calls",
+          "line": 42
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "__future__.annotations",
+          "kind": "imports",
+          "line": 7
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "argparse",
+          "kind": "imports",
+          "line": 9
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "collections.abc.Mapping",
+          "kind": "imports",
+          "line": 10
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "collections.abc.Sequence",
+          "kind": "imports",
+          "line": 11
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "os",
+          "kind": "imports",
+          "line": 12
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "pathlib.Path",
+          "kind": "imports",
+          "line": 13
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "shlex",
+          "kind": "imports",
+          "line": 14
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "subprocess",
+          "kind": "imports",
+          "line": 15
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "sys",
+          "kind": "imports",
+          "line": 16
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "typing.Annotated",
+          "kind": "imports",
+          "line": 17
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "pydantic.BaseModel",
+          "kind": "imports",
+          "line": 19
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "pydantic.ConfigDict",
+          "kind": "imports",
+          "line": 20
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "pydantic.Field",
+          "kind": "imports",
+          "line": 21
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "pydantic.field_validator",
+          "kind": "imports",
+          "line": 22
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "pydantic.model_validator",
+          "kind": "imports",
+          "line": 23
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "pydantic.ValidationError",
+          "kind": "imports",
+          "line": 24
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "tomllib",
+          "kind": "imports",
+          "line": 25
+        },
+        {
+          "source": "c98954ea383fd3890a00a370",
+          "label": "BaseModel",
+          "kind": "inherits",
+          "line": 28
+        },
+        {
+          "source": "c98954ea383fd3890a00a370",
+          "label": "ConfigDict",
+          "kind": "calls",
+          "line": 29
+        },
+        {
+          "source": "8bbb0be782412192a4b697ce",
+          "label": "BaseModel",
+          "kind": "inherits",
+          "line": 36
+        },
+        {
+          "source": "8bbb0be782412192a4b697ce",
+          "label": "ConfigDict",
+          "kind": "calls",
+          "line": 39
+        },
+        {
+          "source": "8bbb0be782412192a4b697ce",
+          "label": "Field",
+          "kind": "calls",
+          "line": 41
+        },
+        {
+          "source": "8bbb0be782412192a4b697ce",
+          "label": "Field",
+          "kind": "calls",
+          "line": 42
+        },
+        {
+          "source": "8bbb0be782412192a4b697ce",
+          "label": "Field",
+          "kind": "calls",
+          "line": 43
+        },
+        {
+          "source": "eee049463eb0c75bc4883c47",
+          "label": "field_validator",
+          "kind": "decorated_by",
+          "line": 45
+        },
+        {
+          "source": "eee049463eb0c75bc4883c47",
+          "label": "classmethod",
+          "kind": "decorated_by",
+          "line": 46
+        },
+        {
+          "source": "eee049463eb0c75bc4883c47",
+          "label": "enumerate",
+          "kind": "calls",
+          "line": 48
+        },
+        {
+          "source": "eee049463eb0c75bc4883c47",
+          "label": "s.strip",
+          "kind": "calls",
+          "line": 49
+        },
+        {
+          "source": "eee049463eb0c75bc4883c47",
+          "label": "ValueError",
+          "kind": "calls",
+          "line": 51
+        },
+        {
+          "source": "d9372d6a3eeeaca151a88f97",
+          "label": "BaseModel",
+          "kind": "inherits",
+          "line": 55
+        },
+        {
+          "source": "d9372d6a3eeeaca151a88f97",
+          "label": "ConfigDict",
+          "kind": "calls",
+          "line": 58
+        },
+        {
+          "source": "e5ee72eab15d9933485deb85",
+          "label": "Field",
+          "kind": "calls",
+          "line": 65
+        },
+        {
+          "source": "93efa264f47feee5facbdd69",
+          "label": "BaseModel",
+          "kind": "inherits",
+          "line": 69
+        },
+        {
+          "source": "93efa264f47feee5facbdd69",
+          "label": "ConfigDict",
+          "kind": "calls",
+          "line": 70
+        },
+        {
+          "source": "93efa264f47feee5facbdd69",
+          "label": "Field",
+          "kind": "calls",
+          "line": 72
+        },
+        {
+          "source": "93efa264f47feee5facbdd69",
+          "label": "Field",
+          "kind": "calls",
+          "line": 73
+        },
+        {
+          "source": "a1b1c0b12d0e93dc2e5625fc",
+          "label": "BaseModel",
+          "kind": "inherits",
+          "line": 76
+        }
+      ],
+      "skipped_files": 9,
+      "coverage": {
+        "indexed_files": 88,
+        "skipped_files": 9,
+        "ignored_directories": 2,
+        "reason_counts": {
+          "hidden_directory": 1,
+          "ignored_directory": 1,
+          "lockfile": 1,
+          "unsupported_extension": 8
+        },
+        "indexed_extensions": {
+          ".in": 1,
+          ".ini": 1,
+          ".md": 4,
+          ".py": 36,
+          ".rst": 28,
+          ".toml": 8,
+          ".txt": 2,
+          ".yaml": 1,
+          ".yml": 7
+        },
+        "recorded_entries": 99,
+        "entries_capped": false,
+        "ignored_directory_contents_scanned": false
+      },
+      "embedding_status": "ready",
+      "index_version": "2026-10-04-language-adapters-v4",
+      "timings_ms": {
+        "read_and_snapshot": 27.504,
+        "analysis_and_graph": 273.962,
+        "chunks_and_storage": 213.54,
+        "embeddings": 15748.485,
+        "total_index": 16263.497
+      }
+    },
+    "split": "development",
+    "lexical_warmup_seconds": 0.101,
+    "index_status": {
+      "snapshot": "0947d08ccfbd4c2559b3f178f547c84730c947df8bcef72017cf5468581d490c",
+      "index_version": "2026-10-04-language-adapters-v4",
+      "symbols": 2078,
+      "embedded_symbols": 1042,
+      "embedding_eligible_symbols": 1042,
+      "embedding_coverage": 1.0,
+      "semantic_ready": true,
+      "lexical_ready": true,
+      "unresolved_references_stored": 1833,
+      "derived_index_current": true,
+      "analysis_scope": [
+        {
+          "language": "python",
+          "extensions": [
+            ".py"
+          ],
+          "parser": "Tree-sitter + Python AST scope/import resolver",
+          "relationships": "existing tested static relationships",
+          "limitations": [
+            "No runtime dispatch, reflection or complete compiler typing"
+          ]
+        },
+        {
+          "language": "java",
+          "extensions": [
+            ".java"
+          ],
+          "parser": "Tree-sitter + Java declared receiver/import resolver",
+          "relationships": "existing tested static relationships",
+          "limitations": [
+            "No runtime dispatch, reflection or complete compiler typing"
+          ]
+        },
+        {
+          "language": "javascript",
+          "extensions": [
+            ".js",
+            ".jsx",
+            ".mjs",
+            ".cjs"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "class",
+            "function",
+            "method",
+            "variable"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "typescript",
+          "extensions": [
+            ".ts",
+            ".tsx"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "class",
+            "enum",
+            "function",
+            "interface",
+            "method",
+            "type",
+            "variable"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "c",
+          "extensions": [
+            ".c",
+            ".h"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "enum",
+            "function",
+            "macro",
+            "struct"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "cpp",
+          "extensions": [
+            ".cpp",
+            ".cc",
+            ".cxx",
+            ".hpp",
+            ".hh",
+            ".hxx"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "class",
+            "enum",
+            "function",
+            "macro",
+            "namespace",
+            "struct"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "go",
+          "extensions": [
+            ".go"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "constant",
+            "function",
+            "method",
+            "type",
+            "variable"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "rust",
+          "extensions": [
+            ".rs"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "constant",
+            "enum",
+            "function",
+            "interface",
+            "module",
+            "struct",
+            "variable"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        },
+        {
+          "language": "csharp",
+          "extensions": [
+            ".cs"
+          ],
+          "parser": "Tree-sitter",
+          "symbols": [
+            "class",
+            "constructor",
+            "enum",
+            "interface",
+            "method",
+            "namespace",
+            "property",
+            "struct"
+          ],
+          "relationships": "containment, literal imports, uniquely resolved lexical/static calls, syntactic parameter/return/raise references",
+          "limitations": [
+            "No compiler type checking or runtime dispatch",
+            "Overloads, computed imports, macro expansion and ambiguous receivers remain unresolved"
+          ]
+        }
+      ],
+      "coverage": {
+        "indexed_files": 88,
+        "skipped_files": 9,
+        "ignored_directories": 2,
+        "reason_counts": {
+          "hidden_directory": 1,
+          "ignored_directory": 1,
+          "lockfile": 1,
+          "unsupported_extension": 8
+        },
+        "indexed_extensions": {
+          ".in": 1,
+          ".ini": 1,
+          ".md": 4,
+          ".py": 36,
+          ".rst": 28,
+          ".toml": 8,
+          ".txt": 2,
+          ".yaml": 1,
+          ".yml": 7
+        },
+        "recorded_entries": 99,
+        "entries_capped": false,
+        "ignored_directory_contents_scanned": false
+      }
+    },
+    "static_analysis_seconds": 0.136,
+    "static_candidate_count": 0,
+    "static_candidate_types": {}
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "pytest": {
+    "passed": 347,
+    "skipped": 1,
+    "failed": 0,
+    "command": ".venv/bin/python -m pytest -q"
+  },
+  "lint": {
+    "status": "passed",
+    "command": ".venv/bin/ruff check backend scripts tests"
+  },
+  "formatting": {
+    "status": "passed",
+    "phase_3_files_checked": 6
+  },
+  "openspec": {
+    "status": "passed",
+    "command": "openspec validate improve-compositional-qa-coverage --strict"
+  },
+  "benchmark": {
+    "status": "passed",
+    "command": ".venv/bin/python -m scripts.validate_compositional_benchmark"
+  },
+  "examples": {
+    "status": "passed",
+    "count": 3,
+    "synthetic_only": true,
+    "model_calls": 0,
+    "command": ".venv/bin/python -m scripts.check_source_checklist_examples"
+  },
+  "integration": {
+    "disabled_payload_identical": true,
+    "generator_calls_in_fixture": 1,
+    "extra_checklist_provider_calls": 0,
+    "source_and_checklist_tokens_max": 4096,
+    "context_tokens": 8192,
+    "max_items": 24,
+    "max_source_candidates": 2,
+    "prompt_plan_estimated_tokens_max": 1024,
+    "evaluation_files_not_read_by_inference": true
+  },
+  "phase_2_outputs_unchanged": true,
+  "historical_inputs_unchanged": true,
+  "qa_answer_trials_run": 0,
+  "holdout_answers_generated": 0
+}

@@ -25,6 +25,19 @@ def feedback(metrics):
         for r in metrics.get("requirement_coverage", {}).get("items", [])
         if r["status"] == "missing"
     ]
+    from .omission_review import enabled, repair_items
+
+    omissions = repair_items(metrics) if enabled() else []
+    if enabled():
+        # In this variant generic missing-details prose cannot authorize guessing.
+        # Existing rejected claims can still be repaired against their own citations.
+        reasons = list(
+            dict.fromkeys(
+                [f["reason"] for f in metrics.get("claim_validation_failures", [])]
+                + [d["reason"] for d in audit.get("decisions", []) if d["verdict"] != "supported"]
+                + [r["requested_detail"] for r in omissions]
+            )
+        )
     if not reasons:
         return None
     return json.dumps(
@@ -33,7 +46,27 @@ def feedback(metrics):
             "retained_claims": [
                 {"claim_index": i, **c} for i, c in enumerate(claims) if c["status"] == "supported"
             ],
-            "review_reasons": [r[:160] for r in reasons[:6]],
+            "review_reasons": list(dict.fromkeys(r[:160] for r in reasons))[:6],
+            **(
+                {
+                    "source_supported_omissions": [
+                        {
+                            k: r[k]
+                            for k in (
+                                "id",
+                                "aspect_id",
+                                "dimension",
+                                "requested_detail",
+                                "alternative",
+                                "basis",
+                            )
+                        }
+                        for r in omissions
+                    ]
+                }
+                if enabled()
+                else {}
+            ),
             "missing_aspects": sorted(
                 {c["aspect_id"] for c in claims if c["status"] != "supported"}
             ),

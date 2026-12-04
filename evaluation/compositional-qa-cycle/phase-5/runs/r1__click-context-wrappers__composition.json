@@ -1,0 +1,3437 @@
+{
+  "id": "r1/click-context-wrappers/composition",
+  "repeat": 1,
+  "case_id": "click-context-wrappers",
+  "variant": "composition",
+  "answerable": true,
+  "split": "development",
+  "repository": "click",
+  "question": "Compare pass_context and pass_obj: what is prepended to the callback arguments, what is returned, and what happens when no current context exists? Include get_current_context(silent=True).",
+  "status": "interrupted",
+  "started_at": "2026-10-20T17:38:03.109256+00:00",
+  "identity_sha256": "bea0c377b35aaa939df000d4d9f47a4c978b7d6a543fbd048e41fe42f400e9e7",
+  "effective_environment": {
+    "DEVPILOT_DATA": ".devpilot/compositional-qa-data",
+    "DEVPILOT_EMBEDDING_BASE_URL": "http://127.0.0.1:11434/v1",
+    "DEVPILOT_EMBEDDING_MODEL": "nomic-embed-text:latest",
+    "DEVPILOT_EMBEDDING_REVISION": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "DEVPILOT_EXACT_BOOST": "50",
+    "DEVPILOT_GRAPH_WEIGHT": "0.5",
+    "DEVPILOT_LANGGRAPH_ENABLED": "0",
+    "DEVPILOT_LEGACY_EXECUTION": "0",
+    "DEVPILOT_LEXICAL_WEIGHT": "2",
+    "DEVPILOT_LLM_BASE_URL": "http://127.0.0.1:11434/v1",
+    "DEVPILOT_LLM_MODEL": "qwen2.5-coder:14b",
+    "DEVPILOT_MODEL_SOURCE_SELECTION": "1",
+    "DEVPILOT_NEURAL_RERANKER": "",
+    "DEVPILOT_OLLAMA_KEEP_ALIVE": "10m",
+    "DEVPILOT_OLLAMA_NATIVE_API": "auto",
+    "DEVPILOT_OLLAMA_NUM_CTX": "8192",
+    "DEVPILOT_OLLAMA_THINK": "0",
+    "DEVPILOT_PROVIDER_TIMEOUT_SECONDS": "180",
+    "DEVPILOT_QA_COMPOSITION_READS": "1",
+    "DEVPILOT_QA_CROSSFILE_READS": "0",
+    "DEVPILOT_QA_DETAIL_PLAN": "0",
+    "DEVPILOT_QA_OMISSION_REVIEW": "0",
+    "DEVPILOT_QA_PREDICATE_REVIEW": "0",
+    "DEVPILOT_QA_SOURCE_CHECKLIST": "0",
+    "DEVPILOT_REPAIR_REJECTED_CLAIMS": "1",
+    "DEVPILOT_RERANK": "1",
+    "DEVPILOT_RETRIEVAL_CACHE": "1",
+    "DEVPILOT_SEMANTIC_WEIGHT": "0.5",
+    "DEVPILOT_SOURCE_TOKEN_BUDGET": "4096",
+    "DEVPILOT_STRUCTURAL_WEIGHT": "0.002",
+    "DEVPILOT_VERIFY_CLAIMS": "1",
+    "DEVPILOT_VERIFY_MODEL": "qwen2.5-coder:14b"
+  },
+  "runtime_before": {
+    "at": "2026-10-20T17:38:03.109344+00:00",
+    "hardware": {
+      "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "cpu_count": 11
+    },
+    "loaded_models": {
+      "models": [
+        {
+          "name": "qwen2.5-coder:14b",
+          "model": "qwen2.5-coder:14b",
+          "size": 9524708637,
+          "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "14.8B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-10-20T23:18:00.544846+05:30",
+          "size_vram": 9524708637,
+          "context_length": 8192
+        }
+      ]
+    },
+    "provider_available": true
+  },
+  "stages": {
+    "retrieved": [
+      {
+        "id": "1864fc78c1601484796bbd85",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/globals.py",
+        "name": "get_current_context",
+        "qualified": "click.globals.get_current_context",
+        "kind": "function",
+        "start_line": 20,
+        "end_line": 41,
+        "source": "def get_current_context(silent: bool = False) -> Context | None:\n    \"\"\"Returns the current click context.  This can be used as a way to\n    access the current context object from anywhere.  This is a more implicit\n    alternative to the :func:`pass_context` decorator.  This function is\n    primarily useful for helpers such as :func:`echo` which might be\n    interested in changing its behavior based on the current context.\n\n    To push the current context, :meth:`Context.scope` can be used.\n\n    .. versionadded:: 5.0\n\n    :param silent: if set to `True` the return value is `None` if no context\n                   is available.  The default behavior is to raise a\n                   :exc:`RuntimeError`.\n    \"\"\"\n    try:\n        return t.cast(\"Context\", _local.stack[-1])\n    except (AttributeError, IndexError) as e:\n        if not silent:\n            raise RuntimeError(\"There is no active click context.\") from e\n\n    return None",
+        "docstring": "Returns the current click context.  This can be used as a way to\naccess the current context object from anywhere.  This is a more implicit\nalternative to the :func:`pass_context` decorator.  This function is\nprimarily useful for helpers such as :func:`echo` which might be\ninterested in changing its behavior based on the current context.\n\nTo push the current context, :meth:`Context.scope` can be used.\n\n.. versionadded:: 5.0\n\n:param silent: if set to `True` the return value is `None` if no context\n               is available.  The default behavior is to raise a\n               :exc:`RuntimeError`.",
+        "parent_id": "5571a25b3108c4b93becc8e0",
+        "file_id": "db69f8c474138d52fd6731f93b2044b7",
+        "language": "python",
+        "signature": "def get_current_context(silent: bool = False) -> Context | None:",
+        "role": "source",
+        "public_aliases": [],
+        "score": 0.14098,
+        "component_scores": {
+          "lexical": 86.43553450113276,
+          "semantic": 0.8287214040756226,
+          "graph": 0,
+          "structural": 5,
+          "final": 0.15098360655737708
+        },
+        "retrieval_sources": [
+          "lexical",
+          "semantic"
+        ],
+        "reason": "symbol / text match",
+        "traversal": [],
+        "truncated": false
+      },
+      {
+        "id": "f8d7ceb378c00a8711ac7000",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "pass_context",
+        "qualified": "click.decorators.pass_context",
+        "kind": "function",
+        "start_line": 28,
+        "end_line": 36,
+        "source": "def pass_context(f: t.Callable[te.Concatenate[Context, P], R]) -> t.Callable[P, R]:\n    \"\"\"Marks a callback as wanting to receive the current context\n    object as first argument.\n    \"\"\"\n\n    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:\n        return f(get_current_context(), *args, **kwargs)\n\n    return update_wrapper(new_func, f)",
+        "docstring": "Marks a callback as wanting to receive the current context\nobject as first argument.",
+        "parent_id": "df6a642b2b7dc98aa6b59aba",
+        "file_id": "4c2aab67d70ec06ca68dc83a7d9a4f12",
+        "language": "python",
+        "signature": "def pass_context(f: t.Callable[te.Concatenate[Context, P], R]) -> t.Callable[P, R]:",
+        "role": "source",
+        "public_aliases": [
+          "click.decorators.pass_context",
+          "click.pass_context"
+        ],
+        "score": 0.13983,
+        "component_scores": {
+          "lexical": 83.03914187857139,
+          "semantic": 0.7831234931945801,
+          "graph": 0,
+          "structural": 5,
+          "final": 0.14983382209188661
+        },
+        "retrieval_sources": [
+          "lexical",
+          "semantic"
+        ],
+        "reason": "symbol / text match",
+        "traversal": [],
+        "truncated": false
+      },
+      {
+        "id": "a2c4dabf7cba3e9abdffe904",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "pass_obj",
+        "qualified": "click.decorators.pass_obj",
+        "kind": "function",
+        "start_line": 39,
+        "end_line": 48,
+        "source": "def pass_obj(f: t.Callable[te.Concatenate[T, P], R]) -> t.Callable[P, R]:\n    \"\"\"Similar to :func:`pass_context`, but only pass the object on the\n    context onwards (:attr:`Context.obj`).  This is useful if that object\n    represents the state of a nested system.\n    \"\"\"\n\n    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:\n        return f(get_current_context().obj, *args, **kwargs)\n\n    return update_wrapper(new_func, f)",
+        "docstring": "Similar to :func:`pass_context`, but only pass the object on the\ncontext onwards (:attr:`Context.obj`).  This is useful if that object\nrepresents the state of a nested system.",
+        "parent_id": "df6a642b2b7dc98aa6b59aba",
+        "file_id": "4c2aab67d70ec06ca68dc83a7d9a4f12",
+        "language": "python",
+        "signature": "def pass_obj(f: t.Callable[te.Concatenate[T, P], R]) -> t.Callable[P, R]:",
+        "role": "source",
+        "public_aliases": [
+          "click.decorators.pass_obj",
+          "click.pass_obj"
+        ],
+        "score": 0.13981,
+        "component_scores": {
+          "lexical": 79.77550944316071,
+          "semantic": 0.8181841969490051,
+          "graph": 0,
+          "structural": 5,
+          "final": 0.149810547875064
+        },
+        "retrieval_sources": [
+          "lexical",
+          "semantic"
+        ],
+        "reason": "symbol / text match",
+        "traversal": [],
+        "truncated": false
+      },
+      {
+        "id": "275153f63d67c6740fbf26dd",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/globals.py",
+        "name": "get_current_context",
+        "qualified": "click.globals.get_current_context",
+        "kind": "function",
+        "start_line": 16,
+        "end_line": 17,
+        "source": "@t.overload\ndef get_current_context(silent: bool = ...) -> Context | None: ...",
+        "docstring": "",
+        "parent_id": "5571a25b3108c4b93becc8e0",
+        "file_id": "db69f8c474138d52fd6731f93b2044b7",
+        "language": "python",
+        "signature": "def get_current_context(silent: bool = ...) -> Context | None: ...",
+        "role": "source",
+        "public_aliases": [],
+        "score": 0.13894,
+        "component_scores": {
+          "lexical": 78.23181864501097,
+          "semantic": 0.7858357429504395,
+          "graph": 0,
+          "structural": 5,
+          "final": 0.1489423076923077
+        },
+        "retrieval_sources": [
+          "lexical",
+          "semantic"
+        ],
+        "reason": "symbol / text match",
+        "traversal": [],
+        "truncated": false
+      },
+      {
+        "id": "4a42a7e6f54ef38d101a8c3e",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/globals.py",
+        "name": "get_current_context",
+        "qualified": "click.globals.get_current_context",
+        "kind": "function",
+        "start_line": 12,
+        "end_line": 13,
+        "source": "@t.overload\ndef get_current_context(silent: t.Literal[False] = False) -> Context: ...",
+        "docstring": "",
+        "parent_id": "5571a25b3108c4b93becc8e0",
+        "file_id": "db69f8c474138d52fd6731f93b2044b7",
+        "language": "python",
+        "signature": "def get_current_context(silent: t.Literal[False] = False) -> Context: ...",
+        "role": "source",
+        "public_aliases": [],
+        "score": 0.13858,
+        "component_scores": {
+          "lexical": 78.09155339057145,
+          "semantic": 0.7957581281661987,
+          "graph": 0.04362321562222966,
+          "structural": 5,
+          "final": 0.14858173076923079
+        },
+        "retrieval_sources": [
+          "lexical",
+          "semantic",
+          "graph"
+        ],
+        "reason": "contains relationship with globals.py",
+        "traversal": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "5571a25b3108c4b93becc8e0",
+            "target": "1864fc78c1601484796bbd85",
+            "kind": "contains",
+            "line": 20,
+            "confidence": "exact",
+            "label": "get_current_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "5571a25b3108c4b93becc8e0",
+            "target": "4a42a7e6f54ef38d101a8c3e",
+            "kind": "contains",
+            "line": 12,
+            "confidence": "exact",
+            "label": "get_current_context"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "id": "4420fcb373c302adc3a16af4",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "new_func",
+        "qualified": "click.decorators.pass_obj.new_func",
+        "kind": "function",
+        "start_line": 45,
+        "end_line": 46,
+        "source": "    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:\n        return f(get_current_context().obj, *args, **kwargs)",
+        "docstring": "",
+        "parent_id": "a2c4dabf7cba3e9abdffe904",
+        "file_id": "4c2aab67d70ec06ca68dc83a7d9a4f12",
+        "language": "python",
+        "signature": "def new_func(*args: P.args, **kwargs: P.kwargs) -> R:",
+        "role": "source",
+        "public_aliases": [
+          "click.decorators.pass_obj.new_func"
+        ],
+        "score": 0.03676,
+        "component_scores": {
+          "lexical": 25.8406489026986,
+          "semantic": 0.7729331254959106,
+          "graph": 0.02850573024908888,
+          "structural": 3,
+          "final": 0.04276470588235294
+        },
+        "retrieval_sources": [
+          "lexical",
+          "semantic",
+          "graph"
+        ],
+        "reason": "contains relationship with pass_obj",
+        "traversal": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "a2c4dabf7cba3e9abdffe904",
+            "target": "4420fcb373c302adc3a16af4",
+            "kind": "contains",
+            "line": 45,
+            "confidence": "exact",
+            "label": "new_func"
+          }
+        ],
+        "truncated": false
+      },
+      {
+        "id": "9721bfea46dcb6faa3447102",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/__init__.py",
+        "name": "__init__.py",
+        "qualified": "click",
+        "kind": "module",
+        "start_line": 1,
+        "end_line": 144,
+        "source": "\"\"\"\nClick is a simple Python module inspired by the stdlib optparse to make\nwriting command line scripts fun. Unlike other modules, it's based\naround a simple API that does not come with too much magic and is\ncomposable.\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom .core import Argument as Argument\nfrom .core import Command as Command\nfrom .core import CommandCollection as CommandCollection\nfrom .core import Context as Context\nfrom .core import Group as Group\nfrom .core import Option as Option\nfrom .core import Parameter as Parameter\nfrom .core import ParameterSource as ParameterSource\nfrom .decorators import argument as argument\nfrom .decorators import command as command\nfrom .decorators import confirmation_option as confirmation_option\nfrom .decorators import custom_version_option as custom_version_option\nfrom .decorators import group as group\nfrom .decorators import help_option as help_option\nfrom .decorators import make_pass_decorator as make_pass_decorator\nfrom .decorators import option as option\nfrom .decorators import pass_context as pass_context\nfrom .decorators import pass_obj as pass_obj\nfrom .decorators import password_option as password_option\nfrom .decorators import version_option as version_option\nfrom .exceptions import Abort as Abort\nfrom .exceptions import BadArgumentUsage as BadArgumentUsage\nfrom .exceptions import BadOptionUsage as BadOptionUsage\nfrom .exceptions import BadParameter as BadParameter\nfrom .exceptions import ClickException as ClickException\nfrom .exceptions import FileError as FileError\nfrom .exceptions import MissingParameter as MissingParameter\nfrom .exceptions import NoSuchCommand as NoSuchCommand\nfrom .exceptions import NoSuchOption as NoSuchOption\nfrom .exceptions import UsageError as UsageError\nfrom .formatting import HelpFormatter as HelpFormatter\nfrom .formatting import wrap_text as wrap_text\nfrom .globals import get_current_context as get_current_context\nfrom .termui import clear as clear\nfrom .termui import confirm as confirm\nfrom .termui import echo_via_pager as echo_via_pager\nfrom .termui import edit as edit\nfrom .termui import get_pager_file as get_pager_file\nfrom .termui import getchar as getchar\nfrom .termui import launch as launch\nfrom .termui import pause as pause\nfrom .termui import progressbar as progressbar\nfrom .termui import prompt as prompt\nfrom .termui import secho as secho\nfrom .termui import style as style\nfrom .termui import unstyle as unstyle\nfrom .types import BOOL as BOOL\nfrom .types import Choice as Choice\nfrom .types import DateTime as DateTime\nfrom .types import File as File\nfrom .types import FLOAT as FLOAT\nfrom .types import FloatRange as FloatRange\nfrom .types import INT as INT\nfrom .types import IntRange as IntRange\nfrom .types import ParamType as ParamType\nfrom .types import Path as Path\nfrom .types import STRING as STRING\nfrom .types import Tuple as Tuple\nfrom .types import UNPROCESSED as UNPROCESSED\nfrom .types import UUID as UUID\nfrom .utils import echo as echo\nfrom .utils import format_filename as format_filename\nfrom .utils import get_app_dir as get_app_dir\nfrom .utils import open_file as open_file\n\n\ndef __getattr__(name: str) -> object:\n    import warnings\n\n    if name == \"BaseCommand\":\n        from .core import _BaseCommand\n\n        warnings.warn(\n            \"'BaseCommand' is deprecated and will be removed in Click 9.0. Use\"\n            \" 'Command' instead.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )\n        return _BaseCommand\n\n    if name == \"MultiCommand\":\n        from .core import _MultiCommand\n\n        warnings.warn(\n            \"'MultiCommand' is deprecated and will be removed in Click 9.0. Use\"\n            \" 'Group' instead.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )\n        return _MultiCommand\n\n    if name == \"OptionParser\":\n        from .parser import _OptionParser\n\n        warnings.warn(\n            \"'OptionParser' is deprecated and will be removed in Click 9.0. The\"\n            \" old parser is available in 'optparse'.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )\n        return _OptionParser\n\n    if name == \"__version__\":\n        import importlib.metadata\n\n        warnings.warn(\n            \"The '__version__' attribute is deprecated and will be removed in\"\n            \" Click 9.1. Use feature detection or\"\n            \" 'importlib.metadata.version(\\\"click\\\")' instead.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )\n        return importlib.metadata.version(\"click\")\n\n    if name == \"get_binary_stream\":\n        from .utils import _get_binary_stream\n\n        warnings.warn(\n            \"'get_binary_stream' is deprecated and will be removed in Click 9.0.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )\n        return _get_binary_stream\n\n    if name == \"get_text_stream\":\n        from .utils import _get_text_stream\n\n        warnings.warn(\n            \"'get_text_stream' is deprecated and will be removed in ",
+        "docstring": "Click is a simple Python module inspired by the stdlib optparse to make\nwriting command line scripts fun. Unlike other modules, it's based\naround a simple API that does not come with too much magic and is\ncomposable.",
+        "parent_id": null,
+        "file_id": "3b849ed65e603a5cc3c478e7e91227ab",
+        "language": "python",
+        "signature": "def __getattr__(name: str) -> object:",
+        "role": "source",
+        "public_aliases": [],
+        "score": 0.04048,
+        "component_scores": {
+          "lexical": 9.929722114907383,
+          "semantic": 0.6640852093696594,
+          "graph": 0.04048468394722467,
+          "structural": 0,
+          "final": 0.04048468394722467
+        },
+        "retrieval_sources": [
+          "lexical",
+          "semantic",
+          "graph"
+        ],
+        "reason": "imports relationship with pass_context",
+        "traversal": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "f8d7ceb378c00a8711ac7000",
+            "kind": "imports",
+            "line": 26,
+            "confidence": "static",
+            "label": "click.decorators.pass_context"
+          }
+        ],
+        "truncated": true
+      },
+      {
+        "id": "c6025c20cda3c10d079598da",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "new_func",
+        "qualified": "click.decorators.pass_context.new_func",
+        "kind": "function",
+        "start_line": 33,
+        "end_line": 34,
+        "source": "    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:\n        return f(get_current_context(), *args, **kwargs)",
+        "docstring": "",
+        "parent_id": "f8d7ceb378c00a8711ac7000",
+        "file_id": "4c2aab67d70ec06ca68dc83a7d9a4f12",
+        "language": "python",
+        "signature": "def new_func(*args: P.args, **kwargs: P.kwargs) -> R:",
+        "role": "source",
+        "public_aliases": [
+          "click.decorators.pass_context.new_func"
+        ],
+        "score": 0.032,
+        "component_scores": {
+          "lexical": 19.804811044412798,
+          "semantic": 0.7349544167518616,
+          "graph": 0.027078510058136544,
+          "structural": 3,
+          "final": 0.03799760765550239
+        },
+        "retrieval_sources": [
+          "lexical",
+          "semantic",
+          "graph"
+        ],
+        "reason": "contains relationship with pass_context",
+        "traversal": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "f8d7ceb378c00a8711ac7000",
+            "target": "c6025c20cda3c10d079598da",
+            "kind": "contains",
+            "line": 33,
+            "confidence": "exact",
+            "label": "new_func"
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "selected": [
+      {
+        "id": "1864fc78c1601484796bbd85",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/globals.py",
+        "name": "get_current_context",
+        "qualified": "click.globals.get_current_context",
+        "kind": "function",
+        "start_line": 20,
+        "end_line": 41,
+        "source": "def get_current_context(silent: bool = False) -> Context | None:\n    \"\"\"Returns the current click context.  This can be used as a way to\n    access the current context object from anywhere.  This is a more implicit\n    alternative to the :func:`pass_context` decorator.  This function is\n    primarily useful for helpers such as :func:`echo` which might be\n    interested in changing its behavior based on the current context.\n\n    To push the current context, :meth:`Context.scope` can be used.\n\n    .. versionadded:: 5.0\n\n    :param silent: if set to `True` the return value is `None` if no context\n                   is available.  The default behavior is to raise a\n                   :exc:`RuntimeError`.\n    \"\"\"\n    try:\n        return t.cast(\"Context\", _local.stack[-1])\n    except (AttributeError, IndexError) as e:\n        if not silent:\n            raise RuntimeError(\"There is no active click context.\") from e\n\n    return None",
+        "docstring": "Returns the current click context.  This can be used as a way to\naccess the current context object from anywhere.  This is a more implicit\nalternative to the :func:`pass_context` decorator.  This function is\nprimarily useful for helpers such as :func:`echo` which might be\ninterested in changing its behavior based on the current context.\n\nTo push the current context, :meth:`Context.scope` can be used.\n\n.. versionadded:: 5.0\n\n:param silent: if set to `True` the return value is `None` if no context\n               is available.  The default behavior is to raise a\n               :exc:`RuntimeError`.",
+        "parent_id": "5571a25b3108c4b93becc8e0",
+        "file_id": "db69f8c474138d52fd6731f93b2044b7",
+        "language": "python",
+        "signature": "def get_current_context(silent: bool = False) -> Context | None:",
+        "role": "source",
+        "public_aliases": [],
+        "score": 0.14098,
+        "component_scores": {
+          "lexical": 86.43553450113276,
+          "semantic": 0.8287214040756226,
+          "graph": 0,
+          "structural": 5,
+          "final": 0.15098360655737708
+        },
+        "retrieval_sources": [
+          "lexical",
+          "semantic"
+        ],
+        "reason": "symbol / text match",
+        "traversal": [],
+        "truncated": false
+      },
+      {
+        "id": "f8d7ceb378c00a8711ac7000",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "pass_context",
+        "qualified": "click.decorators.pass_context",
+        "kind": "function",
+        "start_line": 28,
+        "end_line": 36,
+        "source": "def pass_context(f: t.Callable[te.Concatenate[Context, P], R]) -> t.Callable[P, R]:\n    \"\"\"Marks a callback as wanting to receive the current context\n    object as first argument.\n    \"\"\"\n\n    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:\n        return f(get_current_context(), *args, **kwargs)\n\n    return update_wrapper(new_func, f)",
+        "docstring": "Marks a callback as wanting to receive the current context\nobject as first argument.",
+        "parent_id": "df6a642b2b7dc98aa6b59aba",
+        "file_id": "4c2aab67d70ec06ca68dc83a7d9a4f12",
+        "language": "python",
+        "signature": "def pass_context(f: t.Callable[te.Concatenate[Context, P], R]) -> t.Callable[P, R]:",
+        "role": "source",
+        "public_aliases": [
+          "click.decorators.pass_context",
+          "click.pass_context"
+        ],
+        "score": 0.13983,
+        "component_scores": {
+          "lexical": 83.03914187857139,
+          "semantic": 0.7831234931945801,
+          "graph": 0,
+          "structural": 5,
+          "final": 0.14983382209188661
+        },
+        "retrieval_sources": [
+          "lexical",
+          "semantic"
+        ],
+        "reason": "symbol / text match",
+        "traversal": [],
+        "truncated": false
+      },
+      {
+        "id": "a2c4dabf7cba3e9abdffe904",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "pass_obj",
+        "qualified": "click.decorators.pass_obj",
+        "kind": "function",
+        "start_line": 39,
+        "end_line": 48,
+        "source": "def pass_obj(f: t.Callable[te.Concatenate[T, P], R]) -> t.Callable[P, R]:\n    \"\"\"Similar to :func:`pass_context`, but only pass the object on the\n    context onwards (:attr:`Context.obj`).  This is useful if that object\n    represents the state of a nested system.\n    \"\"\"\n\n    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:\n        return f(get_current_context().obj, *args, **kwargs)\n\n    return update_wrapper(new_func, f)",
+        "docstring": "Similar to :func:`pass_context`, but only pass the object on the\ncontext onwards (:attr:`Context.obj`).  This is useful if that object\nrepresents the state of a nested system.",
+        "parent_id": "df6a642b2b7dc98aa6b59aba",
+        "file_id": "4c2aab67d70ec06ca68dc83a7d9a4f12",
+        "language": "python",
+        "signature": "def pass_obj(f: t.Callable[te.Concatenate[T, P], R]) -> t.Callable[P, R]:",
+        "role": "source",
+        "public_aliases": [
+          "click.decorators.pass_obj",
+          "click.pass_obj"
+        ],
+        "score": 0.13981,
+        "component_scores": {
+          "lexical": 79.77550944316071,
+          "semantic": 0.8181841969490051,
+          "graph": 0,
+          "structural": 5,
+          "final": 0.149810547875064
+        },
+        "retrieval_sources": [
+          "lexical",
+          "semantic"
+        ],
+        "reason": "symbol / text match",
+        "traversal": [],
+        "truncated": false
+      },
+      {
+        "id": "c6025c20cda3c10d079598da",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "new_func",
+        "qualified": "click.decorators.pass_context.new_func",
+        "kind": "function",
+        "start_line": 33,
+        "end_line": 34,
+        "source": "    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:\n        return f(get_current_context(), *args, **kwargs)",
+        "docstring": "",
+        "parent_id": "f8d7ceb378c00a8711ac7000",
+        "file_id": "4c2aab67d70ec06ca68dc83a7d9a4f12",
+        "language": "python",
+        "signature": "def new_func(*args: P.args, **kwargs: P.kwargs) -> R:",
+        "role": "source",
+        "public_aliases": [
+          "click.decorators.pass_context.new_func"
+        ],
+        "score": 0.032,
+        "component_scores": {
+          "lexical": 19.804811044412798,
+          "semantic": 0.7349544167518616,
+          "graph": 0.027078510058136544,
+          "structural": 3,
+          "final": 0.03799760765550239
+        },
+        "retrieval_sources": [
+          "lexical",
+          "semantic",
+          "graph"
+        ],
+        "reason": "contains relationship with pass_context",
+        "traversal": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "f8d7ceb378c00a8711ac7000",
+            "target": "c6025c20cda3c10d079598da",
+            "kind": "contains",
+            "line": 33,
+            "confidence": "exact",
+            "label": "new_func"
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "gathered": [
+      {
+        "id": "1864fc78c1601484796bbd85",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/globals.py",
+        "name": "get_current_context",
+        "qualified": "click.globals.get_current_context",
+        "kind": "function",
+        "start_line": 20,
+        "end_line": 41,
+        "source": "def get_current_context(silent: bool = False) -> Context | None:\n    \"\"\"Returns the current click context.  This can be used as a way to\n    access the current context object from anywhere.  This is a more implicit\n    alternative to the :func:`pass_context` decorator.  This function is\n    primarily useful for helpers such as :func:`echo` which might be\n    interested in changing its behavior based on the current context.\n\n    To push the current context, :meth:`Context.scope` can be used.\n\n    .. versionadded:: 5.0\n\n    :param silent: if set to `True` the return value is `None` if no context\n                   is available.  The default behavior is to raise a\n                   :exc:`RuntimeError`.\n    \"\"\"\n    try:\n        return t.cast(\"Context\", _local.stack[-1])\n    except (AttributeError, IndexError) as e:\n        if not silent:\n            raise RuntimeError(\"There is no active click context.\") from e\n\n    return None",
+        "docstring": "Returns the current click context.  This can be used as a way to\naccess the current context object from anywhere.  This is a more implicit\nalternative to the :func:`pass_context` decorator.  This function is\nprimarily useful for helpers such as :func:`echo` which might be\ninterested in changing its behavior based on the current context.\n\nTo push the current context, :meth:`Context.scope` can be used.\n\n.. versionadded:: 5.0\n\n:param silent: if set to `True` the return value is `None` if no context\n               is available.  The default behavior is to raise a\n               :exc:`RuntimeError`.",
+        "parent_id": "5571a25b3108c4b93becc8e0",
+        "file_id": "db69f8c474138d52fd6731f93b2044b7",
+        "language": "python",
+        "signature": "def get_current_context(silent: bool = False) -> Context | None:",
+        "role": "source",
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "composition_read": true,
+        "read_extended": true,
+        "declaration_kind": "definition",
+        "runtime_execution_proven": false,
+        "reason": "initial retrieved source; declared source only, runtime execution not proven",
+        "traversal": [],
+        "helper_for": [],
+        "composition_hop": 0,
+        "composition_calls": [
+          {
+            "line": 36,
+            "callee": "t.cast",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "'Context'"
+              },
+              {
+                "position": 1,
+                "expression": "_local.stack[-1]"
+              }
+            ],
+            "keywords": []
+          },
+          {
+            "line": 39,
+            "callee": "RuntimeError",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "'There is no active click context.'"
+              }
+            ],
+            "keywords": []
+          }
+        ]
+      },
+      {
+        "id": "f8d7ceb378c00a8711ac7000",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "pass_context",
+        "qualified": "click.decorators.pass_context",
+        "kind": "function",
+        "start_line": 28,
+        "end_line": 36,
+        "source": "def pass_context(f: t.Callable[te.Concatenate[Context, P], R]) -> t.Callable[P, R]:\n    \"\"\"Marks a callback as wanting to receive the current context\n    object as first argument.\n    \"\"\"\n\n    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:\n        return f(get_current_context(), *args, **kwargs)\n\n    return update_wrapper(new_func, f)",
+        "docstring": "Marks a callback as wanting to receive the current context\nobject as first argument.",
+        "parent_id": "df6a642b2b7dc98aa6b59aba",
+        "file_id": "4c2aab67d70ec06ca68dc83a7d9a4f12",
+        "language": "python",
+        "signature": "def pass_context(f: t.Callable[te.Concatenate[Context, P], R]) -> t.Callable[P, R]:",
+        "role": "source",
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "composition_read": true,
+        "read_extended": true,
+        "declaration_kind": "definition",
+        "runtime_execution_proven": false,
+        "reason": "initial retrieved source; declared source only, runtime execution not proven",
+        "traversal": [],
+        "helper_for": [],
+        "composition_hop": 0,
+        "composition_calls": [
+          {
+            "line": 34,
+            "callee": "f",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "get_current_context()"
+              },
+              {
+                "position": 1,
+                "expression": "*args"
+              }
+            ],
+            "keywords": [
+              {
+                "name": null,
+                "expression": "kwargs"
+              }
+            ]
+          },
+          {
+            "line": 34,
+            "callee": "get_current_context",
+            "arguments": [],
+            "keywords": []
+          },
+          {
+            "line": 36,
+            "callee": "update_wrapper",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "new_func"
+              },
+              {
+                "position": 1,
+                "expression": "f"
+              }
+            ],
+            "keywords": []
+          }
+        ]
+      },
+      {
+        "id": "a2c4dabf7cba3e9abdffe904",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "pass_obj",
+        "qualified": "click.decorators.pass_obj",
+        "kind": "function",
+        "start_line": 39,
+        "end_line": 48,
+        "source": "def pass_obj(f: t.Callable[te.Concatenate[T, P], R]) -> t.Callable[P, R]:\n    \"\"\"Similar to :func:`pass_context`, but only pass the object on the\n    context onwards (:attr:`Context.obj`).  This is useful if that object\n    represents the state of a nested system.\n    \"\"\"\n\n    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:\n        return f(get_current_context().obj, *args, **kwargs)\n\n    return update_wrapper(new_func, f)",
+        "docstring": "Similar to :func:`pass_context`, but only pass the object on the\ncontext onwards (:attr:`Context.obj`).  This is useful if that object\nrepresents the state of a nested system.",
+        "parent_id": "df6a642b2b7dc98aa6b59aba",
+        "file_id": "4c2aab67d70ec06ca68dc83a7d9a4f12",
+        "language": "python",
+        "signature": "def pass_obj(f: t.Callable[te.Concatenate[T, P], R]) -> t.Callable[P, R]:",
+        "role": "source",
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "composition_read": true,
+        "read_extended": true,
+        "declaration_kind": "definition",
+        "runtime_execution_proven": false,
+        "reason": "initial retrieved source; declared source only, runtime execution not proven",
+        "traversal": [],
+        "helper_for": [],
+        "composition_hop": 0,
+        "composition_calls": [
+          {
+            "line": 46,
+            "callee": "f",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "get_current_context().obj"
+              },
+              {
+                "position": 1,
+                "expression": "*args"
+              }
+            ],
+            "keywords": [
+              {
+                "name": null,
+                "expression": "kwargs"
+              }
+            ]
+          },
+          {
+            "line": 48,
+            "callee": "update_wrapper",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "new_func"
+              },
+              {
+                "position": 1,
+                "expression": "f"
+              }
+            ],
+            "keywords": []
+          }
+        ]
+      },
+      {
+        "id": "c6025c20cda3c10d079598da",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "new_func",
+        "qualified": "click.decorators.pass_context.new_func",
+        "kind": "function",
+        "start_line": 33,
+        "end_line": 34,
+        "source": "    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:\n        return f(get_current_context(), *args, **kwargs)",
+        "docstring": "",
+        "parent_id": "f8d7ceb378c00a8711ac7000",
+        "file_id": "4c2aab67d70ec06ca68dc83a7d9a4f12",
+        "language": "python",
+        "signature": "def new_func(*args: P.args, **kwargs: P.kwargs) -> R:",
+        "role": "source",
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "composition_read": true,
+        "read_extended": true,
+        "declaration_kind": "definition",
+        "runtime_execution_proven": false,
+        "reason": "initial retrieved source; declared source only, runtime execution not proven",
+        "traversal": [],
+        "helper_for": [],
+        "composition_hop": 0,
+        "composition_calls": [
+          {
+            "line": 34,
+            "callee": "f",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "get_current_context()"
+              },
+              {
+                "position": 1,
+                "expression": "*args"
+              }
+            ],
+            "keywords": [
+              {
+                "name": null,
+                "expression": "kwargs"
+              }
+            ]
+          },
+          {
+            "line": 34,
+            "callee": "get_current_context",
+            "arguments": [],
+            "keywords": []
+          }
+        ]
+      },
+      {
+        "id": "275153f63d67c6740fbf26dd",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/globals.py",
+        "name": "get_current_context",
+        "qualified": "click.globals.get_current_context",
+        "kind": "function",
+        "start_line": 16,
+        "end_line": 17,
+        "source": "@t.overload\ndef get_current_context(silent: bool = ...) -> Context | None: ...",
+        "docstring": "",
+        "parent_id": "5571a25b3108c4b93becc8e0",
+        "file_id": "db69f8c474138d52fd6731f93b2044b7",
+        "language": "python",
+        "signature": "def get_current_context(silent: bool = ...) -> Context | None: ...",
+        "role": "source",
+        "public_aliases": [],
+        "score": 0.13279,
+        "component_scores": {
+          "lexical": 70.92032622039167,
+          "semantic": 0,
+          "graph": 0,
+          "structural": 5,
+          "final": 0.14278688524590166
+        },
+        "retrieval_sources": [
+          "lexical"
+        ],
+        "reason": "question-named declaration lookup; declared source only, runtime execution not proven",
+        "traversal": [],
+        "truncated": false,
+        "composition_read": true,
+        "read_extended": true,
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "helper_for": [],
+        "composition_hop": 0
+      },
+      {
+        "id": "4a42a7e6f54ef38d101a8c3e",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/globals.py",
+        "name": "get_current_context",
+        "qualified": "click.globals.get_current_context",
+        "kind": "function",
+        "start_line": 12,
+        "end_line": 13,
+        "source": "@t.overload\ndef get_current_context(silent: t.Literal[False] = False) -> Context: ...",
+        "docstring": "",
+        "parent_id": "5571a25b3108c4b93becc8e0",
+        "file_id": "db69f8c474138d52fd6731f93b2044b7",
+        "language": "python",
+        "signature": "def get_current_context(silent: t.Literal[False] = False) -> Context: ...",
+        "role": "source",
+        "public_aliases": [],
+        "score": 0.13226,
+        "component_scores": {
+          "lexical": 70.84910930182494,
+          "semantic": 0,
+          "graph": 0,
+          "structural": 5,
+          "final": 0.14225806451612905
+        },
+        "retrieval_sources": [
+          "lexical"
+        ],
+        "reason": "question-named declaration lookup; declared source only, runtime execution not proven",
+        "traversal": [],
+        "truncated": false,
+        "composition_read": true,
+        "read_extended": true,
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "helper_for": [],
+        "composition_hop": 0
+      },
+      {
+        "id": "composition:4d6c59987329abfa440c9bb6",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "R",
+        "qualified": "R",
+        "kind": "constant",
+        "start_line": 22,
+        "end_line": 22,
+        "source": "R = t.TypeVar(\"R\")",
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "composition_read": true,
+        "read_extended": true,
+        "declaration_kind": "assignment",
+        "runtime_execution_proven": false,
+        "reason": "assignment_declaration; declared source only, runtime execution not proven",
+        "traversal": [
+          {
+            "source": "f8d7ceb378c00a8711ac7000",
+            "target": "composition:4d6c59987329abfa440c9bb6",
+            "kind": "assignment_declaration",
+            "reference": "R",
+            "hop": 1,
+            "path": "src/click/decorators.py",
+            "start_line": 22,
+            "end_line": 22,
+            "runtime_execution_proven": false
+          }
+        ],
+        "helper_for": [
+          "f8d7ceb378c00a8711ac7000"
+        ],
+        "composition_hop": 1,
+        "composition_calls": [
+          {
+            "line": 22,
+            "callee": "t.TypeVar",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "'R'"
+              }
+            ],
+            "keywords": []
+          }
+        ]
+      }
+    ]
+  },
+  "generation_contexts": [
+    [
+      {
+        "id": "1864fc78c1601484796bbd85",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/globals.py",
+        "name": "get_current_context",
+        "qualified": "click.globals.get_current_context",
+        "kind": "function",
+        "start_line": 20,
+        "end_line": 41,
+        "source": "def get_current_context(silent: bool = False) -> Context | None:\n    try:\n        return t.cast(\"Context\", _local.stack[-1])\n    except (AttributeError, IndexError) as e:\n        if not silent:\n            raise RuntimeError(\"There is no active click context.\") from e\n\n    return None",
+        "docstring": "Returns the current click context.  This can be used as a way to\naccess the current context object from anywhere.  This is a more implicit\nalternative to the :func:`pass_context` decorator.  This function is\nprimarily useful for helpers such as :func:`echo` which might be\ninterested in changing its behavior based on the current context.\n\nTo push the current context, :meth:`Context.scope` can be used.\n\n.. versionadded:: 5.0\n\n:param silent: if set to `True` the return value is `None` if no context\n               is available.  The default behavior is to raise a\n               :exc:`RuntimeError`.",
+        "parent_id": "5571a25b3108c4b93becc8e0",
+        "file_id": "db69f8c474138d52fd6731f93b2044b7",
+        "language": "python",
+        "signature": "def get_current_context(silent: bool = False) -> Context | None:",
+        "role": "source",
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "composition_read": true,
+        "read_extended": true,
+        "declaration_kind": "definition",
+        "runtime_execution_proven": false,
+        "reason": "initial retrieved source; declared source only, runtime execution not proven",
+        "traversal": [],
+        "helper_for": [],
+        "composition_hop": 0,
+        "composition_calls": [
+          {
+            "line": 36,
+            "callee": "t.cast",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "'Context'"
+              },
+              {
+                "position": 1,
+                "expression": "_local.stack[-1]"
+              }
+            ],
+            "keywords": []
+          },
+          {
+            "line": 39,
+            "callee": "RuntimeError",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "'There is no active click context.'"
+              }
+            ],
+            "keywords": []
+          }
+        ],
+        "source_line_numbers": [
+          20,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41
+        ],
+        "truncated": true,
+        "executable_complete": true,
+        "estimated_source_tokens": 98,
+        "citation_number": 1,
+        "evidence_role": "primary_evidence",
+        "relationships": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "5571a25b3108c4b93becc8e0",
+            "target": "1864fc78c1601484796bbd85",
+            "kind": "contains",
+            "line": 20,
+            "confidence": "exact",
+            "label": "get_current_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "1864fc78c1601484796bbd85",
+            "target": "5d563dbd31fc927ebb4a25aa",
+            "kind": "accepts",
+            "line": 20,
+            "confidence": "exact",
+            "label": "silent"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "1864fc78c1601484796bbd85",
+            "target": "1146dc55661123afefa5ec97",
+            "kind": "raises",
+            "line": 39,
+            "confidence": "declared",
+            "label": "raise RuntimeError(\"There is no active click context.\") from e"
+          }
+        ],
+        "public_aliases": [],
+        "behavior_table": [
+          {
+            "kind": "return",
+            "scope": "get_current_context",
+            "start_line": 36,
+            "end_line": 36,
+            "statement": "return t.cast('Context', _local.stack[-1])",
+            "guards": []
+          },
+          {
+            "kind": "raise",
+            "scope": "get_current_context",
+            "start_line": 39,
+            "end_line": 39,
+            "statement": "raise RuntimeError('There is no active click context.') from e",
+            "guards": [
+              {
+                "branch": "except",
+                "expression": "(AttributeError, IndexError)",
+                "start_line": 37,
+                "end_line": 37
+              },
+              {
+                "branch": "if_true",
+                "expression": "not silent",
+                "start_line": 38,
+                "end_line": 38
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "scope": "get_current_context",
+            "start_line": 41,
+            "end_line": 41,
+            "statement": "return None",
+            "guards": []
+          }
+        ]
+      },
+      {
+        "id": "f8d7ceb378c00a8711ac7000",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "pass_context",
+        "qualified": "click.decorators.pass_context",
+        "kind": "function",
+        "start_line": 28,
+        "end_line": 36,
+        "source": "def pass_context(f: t.Callable[te.Concatenate[Context, P], R]) -> t.Callable[P, R]:\n\n    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:\n        return f(get_current_context(), *args, **kwargs)\n\n    return update_wrapper(new_func, f)",
+        "docstring": "Marks a callback as wanting to receive the current context\nobject as first argument.",
+        "parent_id": "df6a642b2b7dc98aa6b59aba",
+        "file_id": "4c2aab67d70ec06ca68dc83a7d9a4f12",
+        "language": "python",
+        "signature": "def pass_context(f: t.Callable[te.Concatenate[Context, P], R]) -> t.Callable[P, R]:",
+        "role": "source",
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "composition_read": true,
+        "read_extended": true,
+        "declaration_kind": "definition",
+        "runtime_execution_proven": false,
+        "reason": "initial retrieved source; declared source only, runtime execution not proven",
+        "traversal": [],
+        "helper_for": [],
+        "composition_hop": 0,
+        "composition_calls": [
+          {
+            "line": 34,
+            "callee": "f",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "get_current_context()"
+              },
+              {
+                "position": 1,
+                "expression": "*args"
+              }
+            ],
+            "keywords": [
+              {
+                "name": null,
+                "expression": "kwargs"
+              }
+            ]
+          },
+          {
+            "line": 34,
+            "callee": "get_current_context",
+            "arguments": [],
+            "keywords": []
+          },
+          {
+            "line": 36,
+            "callee": "update_wrapper",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "new_func"
+              },
+              {
+                "position": 1,
+                "expression": "f"
+              }
+            ],
+            "keywords": []
+          }
+        ],
+        "source_line_numbers": [
+          28,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "truncated": true,
+        "executable_complete": true,
+        "estimated_source_tokens": 82,
+        "citation_number": 2,
+        "evidence_role": "primary_evidence",
+        "relationships": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "df6a642b2b7dc98aa6b59aba",
+            "target": "f8d7ceb378c00a8711ac7000",
+            "kind": "contains",
+            "line": 28,
+            "confidence": "exact",
+            "label": "pass_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "f8d7ceb378c00a8711ac7000",
+            "target": "c6025c20cda3c10d079598da",
+            "kind": "contains",
+            "line": 33,
+            "confidence": "exact",
+            "label": "new_func"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "f8d7ceb378c00a8711ac7000",
+            "kind": "imports",
+            "line": 26,
+            "confidence": "static",
+            "label": "click.decorators.pass_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "f8d7ceb378c00a8711ac7000",
+            "target": "cf11f37d4b35f88ce0970514",
+            "kind": "accepts",
+            "line": 28,
+            "confidence": "exact",
+            "label": "f"
+          }
+        ],
+        "public_aliases": [],
+        "behavior_table": [
+          {
+            "kind": "return",
+            "scope": "pass_context.new_func",
+            "start_line": 34,
+            "end_line": 34,
+            "statement": "return f(get_current_context(), *args, **kwargs)",
+            "guards": []
+          },
+          {
+            "kind": "return",
+            "scope": "pass_context",
+            "start_line": 36,
+            "end_line": 36,
+            "statement": "return update_wrapper(new_func, f)",
+            "guards": []
+          }
+        ]
+      },
+      {
+        "id": "a2c4dabf7cba3e9abdffe904",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "pass_obj",
+        "qualified": "click.decorators.pass_obj",
+        "kind": "function",
+        "start_line": 39,
+        "end_line": 48,
+        "source": "def pass_obj(f: t.Callable[te.Concatenate[T, P], R]) -> t.Callable[P, R]:\n\n    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:\n        return f(get_current_context().obj, *args, **kwargs)\n\n    return update_wrapper(new_func, f)",
+        "docstring": "Similar to :func:`pass_context`, but only pass the object on the\ncontext onwards (:attr:`Context.obj`).  This is useful if that object\nrepresents the state of a nested system.",
+        "parent_id": "df6a642b2b7dc98aa6b59aba",
+        "file_id": "4c2aab67d70ec06ca68dc83a7d9a4f12",
+        "language": "python",
+        "signature": "def pass_obj(f: t.Callable[te.Concatenate[T, P], R]) -> t.Callable[P, R]:",
+        "role": "source",
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "composition_read": true,
+        "read_extended": true,
+        "declaration_kind": "definition",
+        "runtime_execution_proven": false,
+        "reason": "initial retrieved source; declared source only, runtime execution not proven",
+        "traversal": [],
+        "helper_for": [],
+        "composition_hop": 0,
+        "composition_calls": [
+          {
+            "line": 46,
+            "callee": "f",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "get_current_context().obj"
+              },
+              {
+                "position": 1,
+                "expression": "*args"
+              }
+            ],
+            "keywords": [
+              {
+                "name": null,
+                "expression": "kwargs"
+              }
+            ]
+          },
+          {
+            "line": 48,
+            "callee": "update_wrapper",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "new_func"
+              },
+              {
+                "position": 1,
+                "expression": "f"
+              }
+            ],
+            "keywords": []
+          }
+        ],
+        "source_line_numbers": [
+          39,
+          44,
+          45,
+          46,
+          47,
+          48
+        ],
+        "truncated": true,
+        "executable_complete": true,
+        "estimated_source_tokens": 81,
+        "citation_number": 3,
+        "evidence_role": "primary_evidence",
+        "relationships": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "df6a642b2b7dc98aa6b59aba",
+            "target": "a2c4dabf7cba3e9abdffe904",
+            "kind": "contains",
+            "line": 39,
+            "confidence": "exact",
+            "label": "pass_obj"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "a2c4dabf7cba3e9abdffe904",
+            "target": "4420fcb373c302adc3a16af4",
+            "kind": "contains",
+            "line": 45,
+            "confidence": "exact",
+            "label": "new_func"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "a2c4dabf7cba3e9abdffe904",
+            "kind": "imports",
+            "line": 27,
+            "confidence": "static",
+            "label": "click.decorators.pass_obj"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "a2c4dabf7cba3e9abdffe904",
+            "target": "7e60a70a5303df7728bc3095",
+            "kind": "accepts",
+            "line": 39,
+            "confidence": "exact",
+            "label": "f"
+          }
+        ],
+        "public_aliases": [],
+        "behavior_table": []
+      },
+      {
+        "id": "275153f63d67c6740fbf26dd",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/globals.py",
+        "name": "get_current_context",
+        "qualified": "click.globals.get_current_context",
+        "kind": "function",
+        "start_line": 16,
+        "end_line": 17,
+        "source": "@t.overload\ndef get_current_context(silent: bool = ...) -> Context | None: ...",
+        "docstring": "",
+        "parent_id": "5571a25b3108c4b93becc8e0",
+        "file_id": "db69f8c474138d52fd6731f93b2044b7",
+        "language": "python",
+        "signature": "def get_current_context(silent: bool = ...) -> Context | None: ...",
+        "role": "source",
+        "public_aliases": [],
+        "score": 0.13279,
+        "component_scores": {
+          "lexical": 70.92032622039167,
+          "semantic": 0,
+          "graph": 0,
+          "structural": 5,
+          "final": 0.14278688524590166
+        },
+        "retrieval_sources": [
+          "lexical"
+        ],
+        "reason": "question-named declaration lookup; declared source only, runtime execution not proven",
+        "traversal": [],
+        "truncated": false,
+        "composition_read": true,
+        "read_extended": true,
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "helper_for": [],
+        "composition_hop": 0,
+        "source_line_numbers": [
+          16,
+          17
+        ],
+        "executable_complete": true,
+        "estimated_source_tokens": 27,
+        "citation_number": 5,
+        "evidence_role": "primary_evidence",
+        "relationships": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "5571a25b3108c4b93becc8e0",
+            "target": "275153f63d67c6740fbf26dd",
+            "kind": "contains",
+            "line": 16,
+            "confidence": "exact",
+            "label": "get_current_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "275153f63d67c6740fbf26dd",
+            "target": "dccabab2cf6bd0d5c30f7dcd",
+            "kind": "accepts",
+            "line": 17,
+            "confidence": "exact",
+            "label": "silent"
+          }
+        ],
+        "behavior_table": []
+      },
+      {
+        "id": "4a42a7e6f54ef38d101a8c3e",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/globals.py",
+        "name": "get_current_context",
+        "qualified": "click.globals.get_current_context",
+        "kind": "function",
+        "start_line": 12,
+        "end_line": 13,
+        "source": "@t.overload\ndef get_current_context(silent: t.Literal[False] = False) -> Context: ...",
+        "docstring": "",
+        "parent_id": "5571a25b3108c4b93becc8e0",
+        "file_id": "db69f8c474138d52fd6731f93b2044b7",
+        "language": "python",
+        "signature": "def get_current_context(silent: t.Literal[False] = False) -> Context: ...",
+        "role": "source",
+        "public_aliases": [],
+        "score": 0.13226,
+        "component_scores": {
+          "lexical": 70.84910930182494,
+          "semantic": 0,
+          "graph": 0,
+          "structural": 5,
+          "final": 0.14225806451612905
+        },
+        "retrieval_sources": [
+          "lexical"
+        ],
+        "reason": "question-named declaration lookup; declared source only, runtime execution not proven",
+        "traversal": [],
+        "truncated": false,
+        "composition_read": true,
+        "read_extended": true,
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "helper_for": [],
+        "composition_hop": 0,
+        "source_line_numbers": [
+          12,
+          13
+        ],
+        "executable_complete": true,
+        "estimated_source_tokens": 29,
+        "citation_number": 6,
+        "evidence_role": "primary_evidence",
+        "relationships": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "5571a25b3108c4b93becc8e0",
+            "target": "4a42a7e6f54ef38d101a8c3e",
+            "kind": "contains",
+            "line": 12,
+            "confidence": "exact",
+            "label": "get_current_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "4a42a7e6f54ef38d101a8c3e",
+            "target": "c3d10ca1a76a14f3e2e78977",
+            "kind": "accepts",
+            "line": 13,
+            "confidence": "exact",
+            "label": "silent"
+          }
+        ],
+        "behavior_table": []
+      },
+      {
+        "id": "composition:4d6c59987329abfa440c9bb6",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "R",
+        "qualified": "R",
+        "kind": "constant",
+        "start_line": 22,
+        "end_line": 22,
+        "source": "R = t.TypeVar(\"R\")",
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "composition_read": true,
+        "read_extended": true,
+        "declaration_kind": "assignment",
+        "runtime_execution_proven": false,
+        "reason": "assignment_declaration; declared source only, runtime execution not proven",
+        "traversal": [
+          {
+            "source": "f8d7ceb378c00a8711ac7000",
+            "target": "composition:4d6c59987329abfa440c9bb6",
+            "kind": "assignment_declaration",
+            "reference": "R",
+            "hop": 1,
+            "path": "src/click/decorators.py",
+            "start_line": 22,
+            "end_line": 22,
+            "runtime_execution_proven": false
+          }
+        ],
+        "helper_for": [
+          "f8d7ceb378c00a8711ac7000"
+        ],
+        "composition_hop": 1,
+        "composition_calls": [
+          {
+            "line": 22,
+            "callee": "t.TypeVar",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "'R'"
+              }
+            ],
+            "keywords": []
+          }
+        ],
+        "source_line_numbers": [
+          22
+        ],
+        "truncated": false,
+        "executable_complete": true,
+        "estimated_source_tokens": 7,
+        "citation_number": 7,
+        "evidence_role": "dependency_evidence",
+        "relationships": [],
+        "public_aliases": [],
+        "behavior_table": []
+      },
+      {
+        "id": "c6025c20cda3c10d079598da",
+        "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+        "path": "src/click/decorators.py",
+        "name": "new_func",
+        "qualified": "click.decorators.pass_context.new_func",
+        "kind": "function",
+        "start_line": 33,
+        "end_line": 34,
+        "source": "    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:\n        return f(get_current_context(), *args, **kwargs)",
+        "docstring": "",
+        "parent_id": "f8d7ceb378c00a8711ac7000",
+        "file_id": "4c2aab67d70ec06ca68dc83a7d9a4f12",
+        "language": "python",
+        "signature": "def new_func(*args: P.args, **kwargs: P.kwargs) -> R:",
+        "role": "source",
+        "snapshot": "03bc69b35decf82d14cb173e77aa62bca7a21b598ce4ce059e89f9a88fecf635",
+        "composition_read": true,
+        "read_extended": true,
+        "declaration_kind": "definition",
+        "runtime_execution_proven": false,
+        "reason": "initial retrieved source; declared source only, runtime execution not proven",
+        "traversal": [],
+        "helper_for": [],
+        "composition_hop": 0,
+        "composition_calls": [
+          {
+            "line": 34,
+            "callee": "f",
+            "arguments": [
+              {
+                "position": 0,
+                "expression": "get_current_context()"
+              },
+              {
+                "position": 1,
+                "expression": "*args"
+              }
+            ],
+            "keywords": [
+              {
+                "name": null,
+                "expression": "kwargs"
+              }
+            ]
+          },
+          {
+            "line": 34,
+            "callee": "get_current_context",
+            "arguments": [],
+            "keywords": []
+          }
+        ],
+        "source_line_numbers": [
+          33,
+          34
+        ],
+        "truncated": false,
+        "executable_complete": true,
+        "estimated_source_tokens": 39,
+        "citation_number": 4,
+        "evidence_role": "primary_evidence",
+        "relationships": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "f8d7ceb378c00a8711ac7000",
+            "target": "c6025c20cda3c10d079598da",
+            "kind": "contains",
+            "line": 33,
+            "confidence": "exact",
+            "label": "new_func"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "c6025c20cda3c10d079598da",
+            "target": "add0d7f2e70283227a8daa4a",
+            "kind": "accepts",
+            "line": 33,
+            "confidence": "exact",
+            "label": "args"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "c6025c20cda3c10d079598da",
+            "target": "f761d5adadc42f137132230d",
+            "kind": "accepts",
+            "line": 33,
+            "confidence": "exact",
+            "label": "kwargs"
+          }
+        ],
+        "public_aliases": [],
+        "behavior_table": []
+      }
+    ]
+  ],
+  "requests": [
+    {
+      "endpoint": "embeddings",
+      "request_sha256": "cf66de801d9fe8a8a86c3181edd65bb551622d44eb4bb287c5d7ef99394b3c07",
+      "model": "nomic-embed-text:latest",
+      "started_at": "2026-10-20T17:38:03.225456+00:00",
+      "status": "returned",
+      "response": {
+        "object": "list",
+        "data": [
+          {
+            "object": "embedding",
+            "embedding": [
+              0.05395139,
+              -0.028344003,
+              -0.14998491,
+              -0.051786203,
+              0.049570173,
+              0.04835931,
+              0.05375701,
+              -0.022331396,
+              0.036683068,
+              -0.036638115,
+              -0.021629281,
+              0.03598682,
+              0.064117,
+              0.020110616,
+              0.00031522344,
+              -0.043462005,
+              0.026213346,
+              -0.041866,
+              -0.0039457963,
+              -0.009724247,
+              0.022988588,
+              -0.030142637,
+              0.010028411,
+              0.007975158,
+              0.065142035,
+              0.023550019,
+              -0.025597602,
+              0.01012472,
+              -0.08769712,
+              0.005555104,
+              0.05497211,
+              -0.011282734,
+              0.03189332,
+              -0.03385123,
+              -0.06734649,
+              -0.055151194,
+              0.055395227,
+              0.0004965883,
+              -0.0126951635,
+              -0.0029000384,
+              0.034590106,
+              0.03745872,
+              0.008634569,
+              -0.041179437,
+              0.084038086,
+              -0.06931217,
+              0.06161159,
+              0.03885789,
+              0.059672896,
+              -0.14045964,
+              -0.01913292,
+              -0.031141397,
+              -0.04636696,
+              -0.009932668,
+              0.09393494,
+              0.044446904,
+              0.0136338435,
+              0.02453515,
+              -0.01263349,
+              -0.0053321584,
+              0.041321915,
+              0.039843675,
+              0.0026112606,
+              0.10453982,
+              0.029537193,
+              -0.017533336,
+              -0.076361,
+              0.05985868,
+              -0.022618175,
+              -0.0043214294,
+              0.029613473,
+              0.05803541,
+              0.006630103,
+              -0.020948168,
+              -0.037083693,
+              0.029494578,
+              -0.043862082,
+              -0.04484801,
+              -0.0050529013,
+              0.027341407,
+              0.035366762,
+              -0.026698465,
+              0.07424833,
+              -0.022134751,
+              0.04479715,
+              -0.043002993,
+              -0.008015011,
+              0.032559343,
+              -0.019914525,
+              0.08574837,
+              0.020571979,
+              -0.0030508793,
+              0.022966987,
+              0.052019384,
+              -0.030979242,
+              0.017801732,
+              -0.032336596,
+              0.020315865,
+              0.014493667,
+              -0.025516829,
+              -0.013591076,
+              -0.03987078,
+              -0.015388747,
+              -0.0017233709,
+              0.036009252,
+              0.055631727,
+              0.009517394,
+              0.002935828,
+              -0.0077969464,
+              -0.024390535,
+              -0.03542736,
+              0.031896584,
+              -0.023030037,
+              -0.01572185,
+              0.008679086,
+              -0.0579988,
+              0.07960047,
+              -0.025756,
+              0.012178809,
+              0.018644288,
+              -0.030657014,
+              0.009140948,
+              0.028869947,
+              0.017902369,
+              0.040920038,
+              0.042744156,
+              -0.0462655,
+              0.034225475,
+              0.03308832,
+              -0.051738042,
+              -0.016886547,
+              -0.027757002,
+              -0.023723574,
+              0.009086823,
+              -0.0042784493,
+              0.0038274077,
+              -0.038341597,
+              -0.02409286,
+              0.015350512,
+              -0.001691306,
+              0.07210064,
+              0.01351386,
+              -0.0079304725,
+              -0.05640812,
+              -0.012487469,
+              -0.053338148,
+              0.023137355,
+              -0.03157575,
+              0.008151433,
+              -0.022745516,
+              0.04158852,
+              0.0044814097,
+              0.027600722,
+              0.033035003,
+              0.00031913337,
+              -0.02544836,
+              0.004549651,
+              -0.03332284,
+              0.060666602,
+              0.043698948,
+              0.042482212,
+              0.0034449948,
+              -0.02658222,
+              0.031103738,
+              -0.051646434,
+              -0.06584324,
+              -0.005561827,
+              0.029635485,
+              -0.0019119349,
+              -0.0067643006,
+              -0.043061588,
+              -0.064368926,
+              0.025335196,
+              -0.019897211,
+              0.033468697,
+              0.004869321,
+              0.040480003,
+              -0.07757161,
+              -0.0014675575,
+              -0.031489875,
+              0.04663205,
+              -0.057844367,
+              0.042727824,
+              0.016476486,
+              -0.03279793,
+              -0.028415443,
+              0.0010850225,
+              -0.025238834,
+              0.0032108938,
+              -0.031049525,
+              -0.06906821,
+              -0.0322002,
+              -0.046615418,
+              -0.008860722,
+              -0.032490775,
+              -0.044411924,
+              0.04239361,
+              -0.020490253,
+              0.05361982,
+              -0.033553395,
+              -0.019035079,
+              0.04557577,
+              -0.015273162,
+              0.037036594,
+              -0.042642124,
+              0.04500725,
+              0.021091323,
+              0.017001037,
+              -0.0063411985,
+              -0.016087936,
+              0.07076045,
+              0.01796328,
+              0.012814448,
+              -0.016286392,
+              -0.04898837,
+              0.020343438,
+              -0.0292338,
+              0.0055266754,
+              -0.073757365,
+              0.04827359,
+              0.022435699,
+              -0.01025114,
+              0.021616288,
+              -0.011032653,
+              0.027168237,
+              -0.016671108,
+              -0.057372473,
+              0.05699322,
+              -0.04972851,
+              0.037680876,
+              -0.060464405,
+              -0.09600869,
+              0.009754067,
+              0.030983081,
+              -0.006417325,
+              0.04704224,
+              0.04409032,
+              0.04959841,
+              0.026593363,
+              0.050623454,
+              -0.01022822,
+              0.046838026,
+              0.026622454,
+              0.016884202,
+              -0.00013197341,
+              0.0045412667,
+              -0.0073564183,
+              -0.04197013,
+              -0.0064119934,
+              0.04419927,
+              -0.03396864,
+              0.0146408565,
+              0.04285826,
+              0.015781244,
+              0.0018105266,
+              -0.01226073,
+              0.0042362367,
+              -0.05657117,
+              -0.0078028943,
+              0.008961081,
+              0.040441908,
+              -0.089921996,
+              0.014181559,
+              -0.017052885,
+              -0.0014393694,
+              -0.03897383,
+              0.019568918,
+              -0.0030483908,
+              0.033137787,
+              -0.022109622,
+              -0.04799116,
+              0.04592551,
+              -0.011058137,
+              0.010931155,
+              0.043268777,
+              0.010193511,
+              0.041810304,
+              -0.050503932,
+              -0.019646842,
+              0.027217083,
+              -0.045636073,
+              -0.03646268,
+              -0.056098387,
+              -0.06568226,
+              -0.0026094157,
+              0.011118164,
+              0.003962764,
+              0.000949206,
+              -0.0041220007,
+              0.0039757336,
+              0.02338875,
+              0.04742343,
+              -0.016277522,
+              0.09429754,
+              -0.0019186331,
+              0.020799832,
+              0.02978621,
+              -0.0076646092,
+              0.019532405,
+              -0.057217717,
+              0.021892522,
+              0.04854083,
+              0.041414835,
+              0.031994022,
+              0.03367092,
+              -0.06672328,
+              0.031289663,
+              -0.03687461,
+              0.05653991,
+              -0.0053861765,
+              -0.046479788,
+              0.006904125,
+              0.0042090095,
+              0.017221676,
+              -0.05103763,
+              0.07209185,
+              -0.013730098,
+              0.029899336,
+              0.015740044,
+              0.012500733,
+              0.00958003,
+              0.0030447461,
+              0.012901206,
+              -0.012560576,
+              -0.025941588,
+              0.013807522,
+              -0.004705161,
+              0.062021863,
+              -0.028883236,
+              0.03299085,
+              0.045541134,
+              0.014281457,
+              -0.010988169,
+              -0.01794852,
+              -0.017489169,
+              -0.024058396,
+              0.010832382,
+              0.010713151,
+              -0.0099101765,
+              0.021209123,
+              0.018708019,
+              0.014635047,
+              0.04577065,
+              -0.038038578,
+              -0.02240601,
+              0.014538055,
+              -0.036940712,
+              -0.01925386,
+              -0.00019540382,
+              0.03482016,
+              -0.04735607,
+              0.020352291,
+              -0.02463717,
+              0.023608077,
+              0.008412897,
+              0.034403395,
+              0.0048710015,
+              0.05781936,
+              0.021953007,
+              -0.004985248,
+              0.059935052,
+              0.0113352705,
+              0.040229287,
+              -0.012301805,
+              0.068616256,
+              0.018624825,
+              0.012483185,
+              -0.0037296563,
+              0.019475246,
+              0.0059036496,
+              0.029866207,
+              -0.01307775,
+              0.028177457,
+              0.057144336,
+              0.03998812,
+              -0.001400834,
+              -0.040236082,
+              0.00047247048,
+              -0.042734697,
+              0.0054352325,
+              0.0696705,
+              -0.015636075,
+              0.043743845,
+              0.0041734884,
+              0.043980803,
+              -0.0076039447,
+              -0.006969192,
+              -0.0043881168,
+              -0.013544502,
+              -0.00019307008,
+              -0.014184479,
+              0.024063813,
+              -0.02634307,
+              -0.028999195,
+              -0.0030374264,
+              -0.03478418,
+              0.021192413,
+              -0.024372308,
+              0.027687233,
+              0.014551389,
+              -0.0269631,
+              -0.037024215,
+              0.02506277,
+              -0.010588688,
+              0.010566049,
+              0.017322436,
+              -0.035283647,
+              -0.019859424,
+              0.038889885,
+              -0.0034463948,
+              0.0026618976,
+              0.0142068295,
+              -0.017928125,
+              -0.054259025,
+              0.0033163922,
+              -0.014520648,
+              0.07771161,
+              0.028249733,
+              -0.0030810544,
+              -0.04782737,
+              0.029253116,
+              0.059065457,
+              -0.018926904,
+              -0.0085038915,
+              0.021585036,
+              0.031963244,
+              0.027770618,
+              0.025877953,
+              -0.022394437,
+              -0.06773319,
+              -0.02974976,
+              0.051431336,
+              0.033021227,
+              -0.00074832013,
+              -0.015337097,
+              0.03716743,
+              -0.016908305,
+              0.023100752,
+              -0.03161325,
+              0.060321063,
+              0.027380902,
+              -0.060978897,
+              -0.039850686,
+              -0.021674607,
+              0.0060893786,
+              0.102542445,
+              0.06888534,
+              -0.05013591,
+              -0.02305414,
+              0.0032004316,
+              -0.04877805,
+              0.030873856,
+              0.023309609,
+              0.030730883,
+              0.038660776,
+              -0.04115434,
+              0.02468034,
+              -0.031674255,
+              0.012153545,
+              0.027633375,
+              -0.049701285,
+              0.0014316293,
+              -0.010892489,
+              0.024038171,
+              0.018284086,
+              -0.034012627,
+              -0.0056421226,
+              -0.0010018097,
+              0.03079954,
+              0.070441596,
+              -0.030585717,
+              0.0016462262,
+              -0.009984361,
+              0.014696292,
+              -0.0047535324,
+              0.0037786907,
+              0.0036492075,
+              0.015303112,
+              0.0040322924,
+              0.07775766,
+              -0.024509078,
+              -0.04985859,
+              -0.025958573,
+              -0.046874776,
+              -0.030672275,
+              0.008899238,
+              0.021051876,
+              0.0021571282,
+              -0.0032924663,
+              -0.011058735,
+              0.06514249,
+              0.034036856,
+              -0.019343462,
+              0.0017164609,
+              -0.041970413,
+              0.028116617,
+              -0.016037658,
+              0.059538312,
+              -0.03117176,
+              0.014037022,
+              -0.03405973,
+              0.04517135,
+              -0.0068138023,
+              0.010060319,
+              0.032583795,
+              -0.01957941,
+              0.03250535,
+              -0.05220311,
+              -0.012471103,
+              0.01512718,
+              -0.0022298335,
+              -0.026379127,
+              -0.014307581,
+              0.03176953,
+              0.04761063,
+              -0.018518569,
+              0.04766946,
+              -0.042794377,
+              -0.063741036,
+              0.03962181,
+              0.0014638264,
+              -0.025370032,
+              0.007541492,
+              -0.0007790929,
+              -0.016221417,
+              -0.014840528,
+              0.019719442,
+              -0.044503678,
+              -0.008179524,
+              -0.0018406659,
+              0.02345112,
+              0.033185143,
+              0.0013314658,
+              -0.014992594,
+              0.003924115,
+              -0.011505193,
+              -0.05876596,
+              0.06364124,
+              -0.019656181,
+              -0.027907003,
+              -0.027394041,
+              0.022053475,
+              -0.032431673,
+              -0.0047594276,
+              0.008193606,
+              0.03184128,
+              -0.030410547,
+              0.049091358,
+              0.008504817,
+              -0.08356269,
+              0.01840111,
+              -0.013944316,
+              -0.0440771,
+              -0.017855829,
+              0.054671835,
+              -0.035710957,
+              0.012307709,
+              -0.015065839,
+              0.0063915616,
+              -0.025411738,
+              -0.0033084424,
+              -0.008964953,
+              0.06473252,
+              0.019213432,
+              0.04983536,
+              -0.04388093,
+              -0.026704976,
+              0.00020392709,
+              0.013549085,
+              0.018216945,
+              -0.007866278,
+              -0.05102078,
+              0.01399274,
+              -0.047114577,
+              -0.05052913,
+              -0.0019797387,
+              -0.022195617,
+              -0.011863227,
+              -0.055651832,
+              0.0134588815,
+              0.018397052,
+              -0.010891562,
+              0.04193596,
+              0.037936855,
+              0.040144693,
+              -0.057749037,
+              -0.045116052,
+              -0.022240635,
+              0.044258464,
+              0.013280253,
+              -0.043484613,
+              0.014400584,
+              0.013868468,
+              -0.021009551,
+              0.01269926,
+              0.023688795,
+              -0.00897358,
+              -0.061207213,
+              -0.036091402,
+              -0.083219595,
+              0.011500979,
+              0.03746033,
+              0.043376673,
+              -0.03246099,
+              0.03319291,
+              0.05943331,
+              -0.04523782,
+              0.023164287,
+              0.018165695,
+              -0.03661285,
+              0.010964074,
+              -0.0054017673,
+              0.019367764,
+              0.030859478,
+              0.015002259,
+              -0.05945125,
+              0.021103097,
+              -0.027411297,
+              -0.036224015,
+              -0.016736226,
+              -0.037127227,
+              -0.041638575,
+              0.049978178,
+              -0.025215864,
+              0.056537718,
+              0.0011857995,
+              -0.01427886,
+              -0.030827466,
+              -0.030866338,
+              0.048059735,
+              -0.06051668,
+              0.042692024,
+              -0.071243875,
+              -0.063574255,
+              -0.014007342,
+              0.066645704,
+              -0.014344501,
+              -0.0010486866,
+              -0.05702205,
+              -0.0043019783,
+              0.05726402,
+              -0.0012267636,
+              -0.0113677215,
+              0.058425304,
+              0.0142733315,
+              0.0060394146,
+              0.041257337,
+              0.029703796,
+              0.0141022345,
+              -0.014910949,
+              0.10361112,
+              0.07734899,
+              0.04634847,
+              0.007664126,
+              -0.01660152,
+              0.00904053,
+              0.054499544,
+              -0.063208565,
+              -0.05362501,
+              -0.006055063,
+              -0.018871833,
+              -0.053361017,
+              -0.05946329,
+              0.016294438,
+              0.03070108,
+              -0.03827346,
+              0.009329338,
+              0.0055222027,
+              -0.0021905557,
+              0.009936303,
+              0.039717194,
+              -0.016529413,
+              0.020422554,
+              0.021954702,
+              0.052501976,
+              0.020042244,
+              0.015024122,
+              0.012998514,
+              -0.021902598,
+              -0.0015972839,
+              0.021664353,
+              0.0053690076,
+              -0.008934499,
+              -0.024252445,
+              0.01322065,
+              -0.034083825,
+              -0.034804154,
+              -0.0632466,
+              -0.055586874,
+              -0.057235636,
+              -0.026259096,
+              -0.039933454,
+              0.007612187,
+              -0.021081496,
+              0.009195097,
+              0.002287367,
+              -0.02943523,
+              -0.024360236,
+              -0.031467933,
+              0.060641237,
+              0.0021320763,
+              0.03766481,
+              0.017981216,
+              0.0062472923,
+              -0.019635092,
+              -0.030152796,
+              0.0046241703,
+              -0.04254747,
+              -0.02289075,
+              -0.010551838,
+              0.032772463,
+              0.039035887,
+              -0.035513695,
+              0.0038757322,
+              -0.0099677285,
+              0.030201292,
+              -0.00848322,
+              -0.060503148,
+              -0.00066912343,
+              0.01859835,
+              -0.002230777,
+              -0.06940393,
+              -0.055201482,
+              0.0044311658,
+              -0.025405984,
+              0.016064787,
+              -0.010685606,
+              0.0014846636,
+              -0.014284979,
+              -0.013866938,
+              -0.031051014,
+              -0.047574315,
+              -0.035535164,
+              0.010779807,
+              0.0015329153,
+              0.014001484,
+              -0.070053354,
+              -0.016712219,
+              -0.068837404,
+              -0.009244644,
+              -0.012397828,
+              0.019968819,
+              -0.03266904,
+              0.03684203,
+              0.025160529,
+              -0.04091827,
+              -0.0035556708,
+              0.02904521,
+              -0.0029932146,
+              -0.033446606,
+              0.00062104414,
+              -0.0018969311,
+              -0.06285466,
+              0.009682562,
+              0.017920671,
+              0.0047978368,
+              0.037893344,
+              0.022114556,
+              0.13137302,
+              0.008158582,
+              0.00771383,
+              -0.0020943098,
+              0.0036332444,
+              -0.041758526,
+              -0.043311696,
+              -0.090816714,
+              -0.048675165,
+              -0.041623354
+            ],
+            "index": 0
+          }
+        ],
+        "model": "nomic-embed-text:latest",
+        "usage": {
+          "prompt_tokens": 51,
+          "total_tokens": 51
+        }
+      },
+      "transport_calls": 1
+    },
+    {
+      "endpoint": "chat/completions",
+      "request_sha256": "a237be36ffbe052113da0e20e9c81fafb8fb1f96834a57f9597adce2254de267",
+      "model": "qwen2.5-coder:14b",
+      "started_at": "2026-10-20T17:38:04.117223+00:00",
+      "status": "returned",
+      "response": {
+        "choices": [
+          {
+            "message": {
+              "content": "{\n  \"selected\": [1, 2, 3, 7]\n}"
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1226,
+          "completion_tokens": 19,
+          "total_tokens": 1245
+        },
+        "_devpilot_metrics": {
+          "load_duration_ms": 133,
+          "prompt_eval_duration_ms": 111,
+          "eval_duration_ms": 1326,
+          "prompt_tokens": 1226,
+          "completion_tokens": 19
+        }
+      },
+      "transport_calls": 1
+    },
+    {
+      "endpoint": "chat/completions",
+      "request_sha256": "18bff2631f193c10631f2ff4f1a3a4e04f92f79140878cb7ce20ff1328d7d7bc",
+      "model": "qwen2.5-coder:14b",
+      "started_at": "2026-10-20T17:38:05.965628+00:00",
+      "status": "returned",
+      "response": {
+        "choices": [
+          {
+            "message": {
+              "content": "{\n  \"claims\": [\n    {\n      \"text\": \"The `pass_context` decorator prepends the current context to the callback arguments.\",\n      \"aspect_id\": 1,\n      \"status\": \"supported\",\n      \"citations\": [{ \"source_id\": 2, \"start_line\": 34, \"end_line\": 34 }]\n    },\n    {\n      \"text\": \"The `pass_obj` decorator prepends the object associated with the current context to the callback arguments.\",\n      \"aspect_id\": 1,\n      \"status\": \"supported\",\n      \"citations\": [{ \"source_id\": 3, \"start_line\": 46, \"end_line\": 46 }]\n    },\n    {\n      \"text\": \"`pass_context` returns the result of calling the original function with the current context prepended to its arguments.\",\n      \"aspect_id\": 2,\n      \"status\": \"supported\",\n      \"citations\": [{ \"source_id\": 2, \"start_line\": 34, \"end_line\": 34 }]\n    },\n    {\n      \"text\": \"`pass_obj` returns the result of calling the original function with the object associated with the current context prepended to its arguments.\",\n      \"aspect_id\": 2,\n      \"status\": \"supported\",\n      \"citations\": [{ \"source_id\": 3, \"start_line\": 46, \"end_line\": 46 }]\n    },\n    {\n      \"text\": \"When no current context exists and `get_current_context(silent=True)` is called, it returns `None` without raising an error.\",\n      \"aspect_id\": 3,\n      \"status\": \"supported\",\n      \"citations\": [{ \"source_id\": 1, \"start_line\": 40, \"end_line\": 40 }]\n    },\n    {\n      \"text\": \"When no current context exists and `get_current_context(silent=False)` is called, it raises a `RuntimeError` with the message 'There is no active click context.'\",\n      \"aspect_id\": 3,\n      \"status\": \"supported\",\n      \"citations\": [{ \"source_id\": 1, \"start_line\": 39, \"end_line\": 39 }]\n    }\n  ],\n  \"requirement_coverage\": [\n    {\n      \"requirement_id\": \"a1.core\",\n      \"status\": \"covered\",\n      \"claim_indices\": [0, 1]\n    },\n    {\n      \"requirement_id\": \"a2.core\",\n      \"status\": \"covered\",\n      \"claim_indices\": [2, 3]\n    },\n    {\n      \"requirement_id\": \"a2.results\",\n      \"status\": \"covered\",\n      \"claim_indices\": [2, 3]\n    },\n    {\n      \"requirement_id\": \"a3.core\",\n      \"status\": \"covered\",\n      \"claim_indices\": [4, 5]\n    },\n    {\n      \"requirement_id\": \"a3.conditions\",\n      \"status\": \"covered\",\n      \"claim_indices\": [4, 5]\n    }\n  ]\n}"
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2549,
+          "completion_tokens": 647,
+          "total_tokens": 3196
+        },
+        "_devpilot_metrics": {
+          "load_duration_ms": 118,
+          "prompt_eval_duration_ms": 10763,
+          "eval_duration_ms": 48521,
+          "prompt_tokens": 2549,
+          "completion_tokens": 647
+        }
+      },
+      "transport_calls": 1
+    },
+    {
+      "endpoint": "chat/completions",
+      "request_sha256": "9ae0207ca111be62351c6f568b1fb3ce36427e8e3df553668350f03b17d95b3a",
+      "model": "qwen2.5-coder:14b",
+      "started_at": "2026-10-20T17:39:05.485435+00:00",
+      "transport_calls": 1
+    }
+  ],
+  "initial_trace": {
+    "question": "Compare pass_context and pass_obj: what is prepended to the callback arguments, what is returned, and what happens when no current context exists? Include get_current_context(silent=True).",
+    "query_analysis": {
+      "type": "comparison",
+      "entities": [
+        "get_current_context",
+        "pass_context",
+        "pass_obj"
+      ],
+      "aspects": [
+        "what is prepended to the callback arguments",
+        "what is returned",
+        "what happens when no current context exists? Include get_current_context(silent=True)"
+      ]
+    },
+    "expanded_query": "Compare pass_context and pass_obj: what is prepended to the callback arguments, what is returned, and what happens when no current context exists? Include get_current_context(silent=True).",
+    "mode": "hybrid",
+    "hops": 2,
+    "settings": {
+      "lexical_weight": 2.0,
+      "semantic_weight": 0.5,
+      "graph_weight": 0.5,
+      "structural_weight": 0.002,
+      "exact_boost": 50.0,
+      "candidate_limit": 50,
+      "rerank": true
+    },
+    "lexical_candidates": [
+      {
+        "id": "1864fc78c1601484796bbd85",
+        "score": 86.43553450113276
+      },
+      {
+        "id": "f8d7ceb378c00a8711ac7000",
+        "score": 83.03914187857139
+      },
+      {
+        "id": "a2c4dabf7cba3e9abdffe904",
+        "score": 79.77550944316071
+      },
+      {
+        "id": "275153f63d67c6740fbf26dd",
+        "score": 78.23181864501097
+      },
+      {
+        "id": "4a42a7e6f54ef38d101a8c3e",
+        "score": 78.09155339057145
+      },
+      {
+        "id": "e3dccabab6a7c47d3e176fd0",
+        "score": 27.286325552303133
+      },
+      {
+        "id": "c1206f1483d7753d8d61567f",
+        "score": 26.73515799975775
+      },
+      {
+        "id": "4420fcb373c302adc3a16af4",
+        "score": 25.8406489026986
+      },
+      {
+        "id": "4cf97c8d55847765f96ec76c",
+        "score": 25.793809895360265
+      },
+      {
+        "id": "4cc657c4fda23b9f9ad83015",
+        "score": 24.898371293343683
+      },
+      {
+        "id": "c0581332ba344d937d9112fd",
+        "score": 21.311419895506962
+      },
+      {
+        "id": "57a97749536c57b2ebd4472f",
+        "score": 20.650315585391553
+      },
+      {
+        "id": "82024800e9a135d353822c24",
+        "score": 20.403271650883283
+      },
+      {
+        "id": "ce4c89887455504a0e721b34",
+        "score": 19.987783370480166
+      },
+      {
+        "id": "eebf3b89f04711172d2e208f",
+        "score": 19.910857929019762
+      },
+      {
+        "id": "c6025c20cda3c10d079598da",
+        "score": 19.804811044412798
+      },
+      {
+        "id": "81effda65be3bb23a4c34499",
+        "score": 19.383645466032693
+      },
+      {
+        "id": "006a688b10040c2f8689ccf2",
+        "score": 19.383645466032693
+      },
+      {
+        "id": "5571a25b3108c4b93becc8e0",
+        "score": 18.420486882124177
+      },
+      {
+        "id": "69b53234c314fea3bb8ad516",
+        "score": 18.046268342645
+      },
+      {
+        "id": "ecb25cbaf5d7a1080786e48f",
+        "score": 17.58824850325906
+      },
+      {
+        "id": "1df19bd92bc99b4ee47ada8f",
+        "score": 17.289986738566697
+      },
+      {
+        "id": "6f1cfadaf06bafad21137e5c",
+        "score": 17.243651504854572
+      },
+      {
+        "id": "04834113d664d39f11f8bf3b",
+        "score": 17.20112204985897
+      },
+      {
+        "id": "ec9a6da375239494589f0dbf",
+        "score": 17.18849200890927
+      },
+      {
+        "id": "3ed39aa41e8019748bdb3735",
+        "score": 17.162454034436692
+      },
+      {
+        "id": "b16bdf284b166ae6a5572b11",
+        "score": 16.792695704765727
+      },
+      {
+        "id": "15e61dce55a9662d329c70c9",
+        "score": 16.608786385502615
+      },
+      {
+        "id": "3fc6fbc9bd18e36406e90166",
+        "score": 16.5064865670877
+      },
+      {
+        "id": "48d063d2f7af86e8931da5aa",
+        "score": 16.114729959760012
+      },
+      {
+        "id": "fd01ded932b882ad973fd946",
+        "score": 16.08884878746023
+      },
+      {
+        "id": "1146dc55661123afefa5ec97",
+        "score": 16.013631725555257
+      },
+      {
+        "id": "a30902fbfb4eee66129f2983",
+        "score": 15.288508089131641
+      },
+      {
+        "id": "c665f31e3f88e17ba85b877b",
+        "score": 15.145271508002205
+      },
+      {
+        "id": "b6a7d3303de8a5dd7573e053",
+        "score": 15.074141978628221
+      },
+      {
+        "id": "e7791b2a83ed61280ec0b6a5",
+        "score": 14.63049360350637
+      },
+      {
+        "id": "cb1222d50c2ead9506c1f57d",
+        "score": 14.578226246024016
+      },
+      {
+        "id": "4d8c25a2b84089e45faa635e",
+        "score": 14.337845224127252
+      },
+      {
+        "id": "b5662f783d3c8c87e2f708cd",
+        "score": 13.539447158746658
+      },
+      {
+        "id": "93cfe4611e38d8be1e25c127",
+        "score": 13.462991667704564
+      },
+      {
+        "id": "8f81650204df47b9006102c9",
+        "score": 13.188756214554395
+      },
+      {
+        "id": "2a9e71d1a337fe072799278e",
+        "score": 13.115067765435956
+      },
+      {
+        "id": "1ceeba567f0e2446d8eadece",
+        "score": 13.066881025811405
+      },
+      {
+        "id": "3ecc03efc693b3f3194cce21",
+        "score": 12.725729186468
+      },
+      {
+        "id": "80ddeda0d28f39676a304dbf",
+        "score": 12.671548497800666
+      },
+      {
+        "id": "4985de1916ca32499f78e9cc",
+        "score": 12.622687635816062
+      },
+      {
+        "id": "de79f04d21512fb557b9d379",
+        "score": 12.569165533266453
+      },
+      {
+        "id": "48025435f56d226f66dde006",
+        "score": 12.490231533785611
+      },
+      {
+        "id": "654a51f98caa41b9152aa1b0",
+        "score": 12.385069509023019
+      },
+      {
+        "id": "df6a642b2b7dc98aa6b59aba",
+        "score": 12.380300891861198
+      }
+    ],
+    "semantic_candidates": [
+      {
+        "id": "1864fc78c1601484796bbd85",
+        "similarity": 0.8287214040756226
+      },
+      {
+        "id": "a2c4dabf7cba3e9abdffe904",
+        "similarity": 0.8181841969490051
+      },
+      {
+        "id": "99b3c3c6f75222a9368a2b47",
+        "similarity": 0.8121210336685181
+      },
+      {
+        "id": "4a42a7e6f54ef38d101a8c3e",
+        "similarity": 0.7957581281661987
+      },
+      {
+        "id": "275153f63d67c6740fbf26dd",
+        "similarity": 0.7858357429504395
+      },
+      {
+        "id": "f8d7ceb378c00a8711ac7000",
+        "similarity": 0.7831234931945801
+      },
+      {
+        "id": "5571a25b3108c4b93becc8e0",
+        "similarity": 0.7809786796569824
+      },
+      {
+        "id": "4420fcb373c302adc3a16af4",
+        "similarity": 0.7729331254959106
+      },
+      {
+        "id": "e3dccabab6a7c47d3e176fd0",
+        "similarity": 0.7689778804779053
+      },
+      {
+        "id": "1fcf2e5dfb01b9fe4a76978f",
+        "similarity": 0.7656587362289429
+      },
+      {
+        "id": "678e93d157dfd779f6c08779",
+        "similarity": 0.7645651698112488
+      },
+      {
+        "id": "79756b9ea5e14faf4bb80c39",
+        "similarity": 0.7621734142303467
+      },
+      {
+        "id": "31485f5e7296d3b9613d8a50",
+        "similarity": 0.7592548131942749
+      },
+      {
+        "id": "b14f4044ae067b04aaaeb5cc",
+        "similarity": 0.756136417388916
+      },
+      {
+        "id": "25425f58bda5a58ebacd758e",
+        "similarity": 0.7557563781738281
+      },
+      {
+        "id": "4cf97c8d55847765f96ec76c",
+        "similarity": 0.7547343969345093
+      },
+      {
+        "id": "8c3da7f4da0dae69fdef6d02",
+        "similarity": 0.7545133829116821
+      },
+      {
+        "id": "8eaa93b881183f517978a721",
+        "similarity": 0.7474813461303711
+      },
+      {
+        "id": "84ce08044beda743ae22c0e3",
+        "similarity": 0.747324526309967
+      },
+      {
+        "id": "c1206f1483d7753d8d61567f",
+        "similarity": 0.7460610866546631
+      },
+      {
+        "id": "1bc83a5a2d28d48d81ca34e7",
+        "similarity": 0.742995023727417
+      },
+      {
+        "id": "8987e94d1bd0dbb96711e702",
+        "similarity": 0.7419800758361816
+      },
+      {
+        "id": "63bff9a42f1c4d533efb30e4",
+        "similarity": 0.7418846487998962
+      },
+      {
+        "id": "c665f31e3f88e17ba85b877b",
+        "similarity": 0.7413016557693481
+      },
+      {
+        "id": "dbd5e2c013d147dfa1d9ce22",
+        "similarity": 0.7410165667533875
+      },
+      {
+        "id": "5f118fb1529927aa20297173",
+        "similarity": 0.7369550466537476
+      },
+      {
+        "id": "e07b2276938ebdc075cbe8ff",
+        "similarity": 0.7360248565673828
+      },
+      {
+        "id": "c6025c20cda3c10d079598da",
+        "similarity": 0.7349544167518616
+      },
+      {
+        "id": "d528a15995666ec5ac894ce5",
+        "similarity": 0.7343818545341492
+      },
+      {
+        "id": "3b18e3ad2008d331cd2080b8",
+        "similarity": 0.7318490147590637
+      },
+      {
+        "id": "2bfd2f866f493726182b880b",
+        "similarity": 0.7313019037246704
+      },
+      {
+        "id": "df6a642b2b7dc98aa6b59aba",
+        "similarity": 0.7306928038597107
+      },
+      {
+        "id": "aa9e23b59a464463f5280ab3",
+        "similarity": 0.7297996878623962
+      },
+      {
+        "id": "6776e8351d951e02afc10861",
+        "similarity": 0.7294110655784607
+      },
+      {
+        "id": "948c7ac27b405793d41fd07e",
+        "similarity": 0.7283543348312378
+      },
+      {
+        "id": "8cf0b26715618df09e427f12",
+        "similarity": 0.7225133180618286
+      },
+      {
+        "id": "4c07b0969e3f5327188bbac8",
+        "similarity": 0.7221865653991699
+      },
+      {
+        "id": "fd01ded932b882ad973fd946",
+        "similarity": 0.7218521237373352
+      },
+      {
+        "id": "0b612a4c6d9bbb47a057fa0a",
+        "similarity": 0.7217626571655273
+      },
+      {
+        "id": "809f4252ba981f89679df2d6",
+        "similarity": 0.7209669351577759
+      },
+      {
+        "id": "265b92e80025c13a479cc22d",
+        "similarity": 0.72093266248703
+      },
+      {
+        "id": "9a83218f2d6e260a08def63b",
+        "similarity": 0.7203474640846252
+      },
+      {
+        "id": "8fc7fce023132e3d36a225cd",
+        "similarity": 0.7191720604896545
+      },
+      {
+        "id": "74aa4bb7756c697812f255a7",
+        "similarity": 0.7184711694717407
+      },
+      {
+        "id": "b1388c66f129f77f69bb49cd",
+        "similarity": 0.7182166576385498
+      },
+      {
+        "id": "ce4c89887455504a0e721b34",
+        "similarity": 0.7175538539886475
+      },
+      {
+        "id": "ff679ebd3c50b0f0c71da5d9",
+        "similarity": 0.7172548770904541
+      },
+      {
+        "id": "5735bcc6a4abced844c84dc6",
+        "similarity": 0.7171577215194702
+      },
+      {
+        "id": "c6fede7b4cb920b72387b208",
+        "similarity": 0.7169051766395569
+      },
+      {
+        "id": "b5664ace08a26cb7cb055384",
+        "similarity": 0.7162075638771057
+      }
+    ],
+    "graph_seeds": [
+      "1864fc78c1601484796bbd85",
+      "f8d7ceb378c00a8711ac7000",
+      "a2c4dabf7cba3e9abdffe904",
+      "275153f63d67c6740fbf26dd"
+    ],
+    "graph_expanded": [
+      {
+        "id": "5571a25b3108c4b93becc8e0",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "5571a25b3108c4b93becc8e0",
+            "target": "1864fc78c1601484796bbd85",
+            "kind": "contains",
+            "line": 20,
+            "confidence": "exact",
+            "label": "get_current_context"
+          }
+        ]
+      },
+      {
+        "id": "1146dc55661123afefa5ec97",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "1864fc78c1601484796bbd85",
+            "target": "1146dc55661123afefa5ec97",
+            "kind": "raises",
+            "line": 39,
+            "confidence": "declared",
+            "label": "raise RuntimeError(\"There is no active click context.\") from e"
+          }
+        ]
+      },
+      {
+        "id": "df6a642b2b7dc98aa6b59aba",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "df6a642b2b7dc98aa6b59aba",
+            "target": "f8d7ceb378c00a8711ac7000",
+            "kind": "contains",
+            "line": 28,
+            "confidence": "exact",
+            "label": "pass_context"
+          }
+        ]
+      },
+      {
+        "id": "9721bfea46dcb6faa3447102",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "f8d7ceb378c00a8711ac7000",
+            "kind": "imports",
+            "line": 26,
+            "confidence": "static",
+            "label": "click.decorators.pass_context"
+          }
+        ]
+      },
+      {
+        "id": "4cc657c4fda23b9f9ad83015",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "5571a25b3108c4b93becc8e0",
+            "target": "1864fc78c1601484796bbd85",
+            "kind": "contains",
+            "line": 20,
+            "confidence": "exact",
+            "label": "get_current_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "5571a25b3108c4b93becc8e0",
+            "target": "4cc657c4fda23b9f9ad83015",
+            "kind": "contains",
+            "line": 54,
+            "confidence": "exact",
+            "label": "resolve_color_default"
+          }
+        ]
+      },
+      {
+        "id": "5d563dbd31fc927ebb4a25aa",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "1864fc78c1601484796bbd85",
+            "target": "5d563dbd31fc927ebb4a25aa",
+            "kind": "accepts",
+            "line": 20,
+            "confidence": "exact",
+            "label": "silent"
+          }
+        ]
+      },
+      {
+        "id": "4420fcb373c302adc3a16af4",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "a2c4dabf7cba3e9abdffe904",
+            "target": "4420fcb373c302adc3a16af4",
+            "kind": "contains",
+            "line": 45,
+            "confidence": "exact",
+            "label": "new_func"
+          }
+        ]
+      },
+      {
+        "id": "c6025c20cda3c10d079598da",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "f8d7ceb378c00a8711ac7000",
+            "target": "c6025c20cda3c10d079598da",
+            "kind": "contains",
+            "line": 33,
+            "confidence": "exact",
+            "label": "new_func"
+          }
+        ]
+      },
+      {
+        "id": "15e61dce55a9662d329c70c9",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "f8d7ceb378c00a8711ac7000",
+            "kind": "imports",
+            "line": 26,
+            "confidence": "static",
+            "label": "click.decorators.pass_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "15e61dce55a9662d329c70c9",
+            "kind": "imports",
+            "line": 21,
+            "confidence": "static",
+            "label": "click.decorators.custom_version_option"
+          }
+        ]
+      },
+      {
+        "id": "8f81650204df47b9006102c9",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "f8d7ceb378c00a8711ac7000",
+            "kind": "imports",
+            "line": 26,
+            "confidence": "static",
+            "label": "click.decorators.pass_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "8f81650204df47b9006102c9",
+            "kind": "imports",
+            "line": 20,
+            "confidence": "static",
+            "label": "click.decorators.confirmation_option"
+          }
+        ]
+      },
+      {
+        "id": "ecb25cbaf5d7a1080786e48f",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "f8d7ceb378c00a8711ac7000",
+            "kind": "imports",
+            "line": 26,
+            "confidence": "static",
+            "label": "click.decorators.pass_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "ecb25cbaf5d7a1080786e48f",
+            "kind": "imports",
+            "line": 13,
+            "confidence": "static",
+            "label": "click.core.Context"
+          }
+        ]
+      },
+      {
+        "id": "4cf97c8d55847765f96ec76c",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "f8d7ceb378c00a8711ac7000",
+            "kind": "imports",
+            "line": 26,
+            "confidence": "static",
+            "label": "click.decorators.pass_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "4cf97c8d55847765f96ec76c",
+            "kind": "imports",
+            "line": 24,
+            "confidence": "static",
+            "label": "click.decorators.make_pass_decorator"
+          }
+        ]
+      },
+      {
+        "id": "93cfe4611e38d8be1e25c127",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "f8d7ceb378c00a8711ac7000",
+            "kind": "imports",
+            "line": 26,
+            "confidence": "static",
+            "label": "click.decorators.pass_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "93cfe4611e38d8be1e25c127",
+            "kind": "imports",
+            "line": 23,
+            "confidence": "static",
+            "label": "click.decorators.help_option"
+          }
+        ]
+      },
+      {
+        "id": "4a42a7e6f54ef38d101a8c3e",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "5571a25b3108c4b93becc8e0",
+            "target": "1864fc78c1601484796bbd85",
+            "kind": "contains",
+            "line": 20,
+            "confidence": "exact",
+            "label": "get_current_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "5571a25b3108c4b93becc8e0",
+            "target": "4a42a7e6f54ef38d101a8c3e",
+            "kind": "contains",
+            "line": 12,
+            "confidence": "exact",
+            "label": "get_current_context"
+          }
+        ]
+      },
+      {
+        "id": "dccabab2cf6bd0d5c30f7dcd",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "275153f63d67c6740fbf26dd",
+            "target": "dccabab2cf6bd0d5c30f7dcd",
+            "kind": "accepts",
+            "line": 17,
+            "confidence": "exact",
+            "label": "silent"
+          }
+        ]
+      },
+      {
+        "id": "654a51f98caa41b9152aa1b0",
+        "path": [
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "f8d7ceb378c00a8711ac7000",
+            "kind": "imports",
+            "line": 26,
+            "confidence": "static",
+            "label": "click.decorators.pass_context"
+          },
+          {
+            "repo_id": "77bbad2c6ca54370aca017ad7aea2a7e",
+            "source": "9721bfea46dcb6faa3447102",
+            "target": "654a51f98caa41b9152aa1b0",
+            "kind": "imports",
+            "line": 10,
+            "confidence": "static",
+            "label": "click.core.Argument"
+          }
+        ]
+      }
+    ],
+    "fused_candidates": [
+      {
+        "id": "1864fc78c1601484796bbd85",
+        "score": 0.14098360655737707
+      },
+      {
+        "id": "f8d7ceb378c00a8711ac7000",
+        "score": 0.1398338220918866
+      },
+      {
+        "id": "a2c4dabf7cba3e9abdffe904",
+        "score": 0.139810547875064
+      },
+      {
+        "id": "275153f63d67c6740fbf26dd",
+        "score": 0.1389423076923077
+      },
+      {
+        "id": "4a42a7e6f54ef38d101a8c3e",
+        "score": 0.13858173076923078
+      },
+      {
+        "id": "9721bfea46dcb6faa3447102",
+        "score": 0.04048468394722467
+      },
+      {
+        "id": "4420fcb373c302adc3a16af4",
+        "score": 0.03676470588235294
+      },
+      {
+        "id": "4cf97c8d55847765f96ec76c",
+        "score": 0.03556445461479786
+      },
+      {
+        "id": "5571a25b3108c4b93becc8e0",
+        "score": 0.03277914226336671
+      },
+      {
+        "id": "c6025c20cda3c10d079598da",
+        "score": 0.03199760765550239
+      },
+      {
+        "id": "4cc657c4fda23b9f9ad83015",
+        "score": 0.029577464788732393
+      },
+      {
+        "id": "ecb25cbaf5d7a1080786e48f",
+        "score": 0.02839506172839506
+      },
+      {
+        "id": "df6a642b2b7dc98aa6b59aba",
+        "score": 0.024564207998639974
+      },
+      {
+        "id": "15e61dce55a9662d329c70c9",
+        "score": 0.023595328282828284
+      },
+      {
+        "id": "1146dc55661123afefa5ec97",
+        "score": 0.021739130434782608
+      },
+      {
+        "id": "8f81650204df47b9006102c9",
+        "score": 0.021210430902245156
+      },
+      {
+        "id": "93cfe4611e38d8be1e25c127",
+        "score": 0.0208
+      },
+      {
+        "id": "654a51f98caa41b9152aa1b0",
+        "score": 0.018992953750118228
+      },
+      {
+        "id": "dccabab2cf6bd0d5c30f7dcd",
+        "score": 0.010309278350515464
+      },
+      {
+        "id": "5d563dbd31fc927ebb4a25aa",
+        "score": 0.010256410256410256
+      },
+      {
+        "id": "e3dccabab6a7c47d3e176fd0",
+        "score": 0.037549407114624504
+      },
+      {
+        "id": "c1206f1483d7753d8d61567f",
+        "score": 0.03610074626865672
+      },
+      {
+        "id": "ce4c89887455504a0e721b34",
+        "score": 0.0317440081591025
+      },
+      {
+        "id": "c0581332ba344d937d9112fd",
+        "score": 0.03244251835801132
+      },
+      {
+        "id": "57a97749536c57b2ebd4472f",
+        "score": 0.030826558265582654
+      },
+      {
+        "id": "eebf3b89f04711172d2e208f",
+        "score": 0.028029064486830155
+      },
+      {
+        "id": "006a688b10040c2f8689ccf2",
+        "score": 0.02783400809716599
+      },
+      {
+        "id": "69b53234c314fea3bb8ad516",
+        "score": 0.029424778761061948
+      },
+      {
+        "id": "1df19bd92bc99b4ee47ada8f",
+        "score": 0.027152674841665544
+      },
+      {
+        "id": "fd01ded932b882ad973fd946",
+        "score": 0.02708006279434851
+      },
+      {
+        "id": "82024800e9a135d353822c24",
+        "score": 0.02888979758740544
+      },
+      {
+        "id": "81effda65be3bb23a4c34499",
+        "score": 0.026525293890233254
+      },
+      {
+        "id": "6f1cfadaf06bafad21137e5c",
+        "score": 0.027855784038409277
+      },
+      {
+        "id": "c665f31e3f88e17ba85b877b",
+        "score": 0.027228976697061803
+      },
+      {
+        "id": "b6a7d3303de8a5dd7573e053",
+        "score": 0.024840510366826156
+      },
+      {
+        "id": "a30902fbfb4eee66129f2983",
+        "score": 0.024710504549214227
+      },
+      {
+        "id": "b16bdf284b166ae6a5572b11",
+        "score": 0.024565792813372494
+      },
+      {
+        "id": "04834113d664d39f11f8bf3b",
+        "score": 0.02614597240765465
+      },
+      {
+        "id": "e7791b2a83ed61280ec0b6a5",
+        "score": 0.022825365205843294
+      },
+      {
+        "id": "3ed39aa41e8019748bdb3735",
+        "score": 0.02471780225758194
+      },
+      {
+        "id": "48d063d2f7af86e8931da5aa",
+        "score": 0.024331926863572433
+      },
+      {
+        "id": "3fc6fbc9bd18e36406e90166",
+        "score": 0.02416682536659684
+      },
+      {
+        "id": "4d8c25a2b84089e45faa635e",
+        "score": 0.021573664430807285
+      },
+      {
+        "id": "cb1222d50c2ead9506c1f57d",
+        "score": 0.023195876288659795
+      },
+      {
+        "id": "2a9e71d1a337fe072799278e",
+        "score": 0.022601855113302805
+      },
+      {
+        "id": "3ecc03efc693b3f3194cce21",
+        "score": 0.021462912087912088
+      },
+      {
+        "id": "b5662f783d3c8c87e2f708cd",
+        "score": 0.02097362514029181
+      },
+      {
+        "id": "1ceeba567f0e2446d8eadece",
+        "score": 0.02085014048460233
+      },
+      {
+        "id": "0085d1c4510417a72966d4a9",
+        "score": 0.020811314107403493
+      },
+      {
+        "id": "de79f04d21512fb557b9d379",
+        "score": 0.02056424796107669
+      }
+    ],
+    "reranked_candidates": [
+      "1864fc78c1601484796bbd85",
+      "f8d7ceb378c00a8711ac7000",
+      "a2c4dabf7cba3e9abdffe904",
+      "275153f63d67c6740fbf26dd",
+      "4a42a7e6f54ef38d101a8c3e",
+      "4420fcb373c302adc3a16af4",
+      "9721bfea46dcb6faa3447102",
+      "c6025c20cda3c10d079598da"
+    ],
+    "timings_ms": {
+      "lexical": 94.993,
+      "semantic": 892.35,
+      "fusion_and_seed_reranking": 4.466,
+      "graph": 2.334,
+      "reranking": 2.011,
+      "context_records": 2.742,
+      "retrieval": 998.897
+    },
+    "protected_lexical": [
+      "1864fc78c1601484796bbd85",
+      "f8d7ceb378c00a8711ac7000",
+      "a2c4dabf7cba3e9abdffe904",
+      "275153f63d67c6740fbf26dd",
+      "4a42a7e6f54ef38d101a8c3e",
+      "1864fc78c1601484796bbd85",
+      "f8d7ceb378c00a8711ac7000",
+      "a2c4dabf7cba3e9abdffe904",
+      "275153f63d67c6740fbf26dd"
+    ]
+  },
+  "finished_at": "2026-10-20T17:39:57.936664+00:00",
+  "error": "Interrupted scheduled attempt retained without regeneration",
+  "record_sha256": "a6d3b083ca8c4ebb58fd2176e4976263ec0a97f6c183d4368157c6009cc99770"
+}

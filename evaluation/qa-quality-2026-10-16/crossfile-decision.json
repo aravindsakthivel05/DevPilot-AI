@@ -1,0 +1,40 @@
+{
+  "accepted": false,
+  "checks": {
+    "complete_schedule": true,
+    "adequacy_gain": false,
+    "detail_gain": false,
+    "unsupported_nonincrease": true,
+    "false_abstention_nonincrease": true,
+    "correct_abstention_nondecrease": true,
+    "median_latency_limit": true,
+    "frozen_manifest": true
+  },
+  "latency_ratio": 0.8517,
+  "counts": {
+    "adequate": [
+      1,
+      1
+    ],
+    "covered_details": [
+      27,
+      27
+    ],
+    "unsupported_claims": [
+      4,
+      4
+    ],
+    "false_abstentions": [
+      0,
+      0
+    ],
+    "correct_abstentions": [
+      3,
+      3
+    ]
+  },
+  "gate": "development",
+  "baseline": "evaluation/qa-quality-2026-10-16/baseline-summary.json",
+  "candidate": "evaluation/qa-quality-2026-10-16/crossfile-summary.json",
+  "manifest": "evaluation/qa-quality-2026-10-16/comparison-manifest.json"
+}

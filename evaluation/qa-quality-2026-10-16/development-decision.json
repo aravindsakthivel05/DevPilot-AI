@@ -1,0 +1,32 @@
+{
+  "gate": "development",
+  "decision_phase": "original_development_gate_before_diagnostic_followup",
+  "followup_assessment": "evaluation/qa-quality-2026-10-16/holdout/decision.json",
+  "manifest": "evaluation/qa-quality-2026-10-16/comparison-manifest.json",
+  "paired_baseline": "evaluation/qa-quality-2026-10-16/paired-baseline-summary.json",
+  "baseline_and_candidate_backend_hashes_sha256": "b8ebe59137fcf93f04e3dfc1fd9b97948f86e98d646bd324caedcffbb6fdbbc3",
+  "accepted": [],
+  "rejected": [
+    {
+      "variant": "detail-plan",
+      "decision": "evaluation/qa-quality-2026-10-16/detail-plan-decision.json",
+      "failed_checks": ["adequacy_gain", "detail_gain"]
+    },
+    {
+      "variant": "predicate-review",
+      "decision": "evaluation/qa-quality-2026-10-16/predicate-review-decision.json",
+      "failed_checks": ["median_latency_limit"]
+    },
+    {
+      "variant": "combined",
+      "decision": "evaluation/qa-quality-2026-10-16/combined-decision.json",
+      "failed_checks": ["adequacy_gain", "detail_gain"]
+    }
+  ],
+  "inconclusive": [],
+  "selected_candidate": null,
+  "candidate_lock": null,
+  "new_holdout_run": false,
+  "promotion": "retain_baseline",
+  "reason": "No candidate passed every predeclared development requirement, so no promotion-eligible candidate was selected. These fields record the original development decision. The later user-approved diagnostic holdout assessment is recorded separately and does not relax the failed gate."
+}

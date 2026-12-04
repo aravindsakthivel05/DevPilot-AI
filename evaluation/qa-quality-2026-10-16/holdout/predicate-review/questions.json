@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "id": "attrs-default-setattr-hooks",
+      "repository": "attrs",
+      "question": "When _DEFAULT_ON_SETATTR runs, in what order do conversion and validation run, what value passes between them, how do ordinary and attrs.Converter converters receive arguments, and what happens when validators are disabled or absent?",
+      "answerable": true,
+      "difficulty": "multi-file",
+      "expected_sources": [
+        {
+          "path": "src/attr/_make.py",
+          "name": "_make.py",
+          "anchor_line": 57,
+          "anchor_text": "_DEFAULT_ON_SETATTR = setters.pipe(setters.convert, setters.validate)"
+        },
+        {
+          "path": "src/attr/setters.py",
+          "name": "pipe",
+          "anchor_line": 21,
+          "anchor_text": "rv = setter(instance, attrib, rv)"
+        },
+        {
+          "path": "src/attr/setters.py",
+          "name": "validate",
+          "anchor_line": 47,
+          "anchor_text": "if _config._run_validators is False:"
+        },
+        {
+          "path": "src/attr/setters.py",
+          "name": "convert",
+          "anchor_line": 66,
+          "anchor_text": "return c(new_value, instance, attrib)"
+        }
+      ],
+      "expected_answer": [
+        "Default pipe runs convert before validate",
+        "Each setter receives the prior setter's return value and the pipe returns the last value",
+        "An ordinary converter receives only the new value",
+        "An attrs.Converter receives new value, instance, and attribute",
+        "Without a converter, convert returns the input value",
+        "When validators are globally disabled, validate returns the incoming value without calling a validator",
+        "Without an attribute validator, validate returns the incoming value",
+        "Otherwise validate calls the attribute validator with instance, attribute, and converted value, then returns that value"
+      ]
+    },
+    {
+      "id": "attrs-evolve",
+      "repository": "attrs",
+      "question": "In attr._make.evolve, what happens for zero or multiple positional instances, which attributes are copied into changes, how are aliases and explicit changes handled, and how is the result constructed?",
+      "answerable": true,
+      "difficulty": "multi-file",
+      "expected_sources": [
+        {
+          "path": "src/attr/_make.py",
+          "name": "evolve",
+          "anchor_line": 626,
+          "anchor_text": "(inst,) = args"
+        },
+        {
+          "path": "src/attr/_make.py",
+          "name": "evolve",
+          "anchor_line": 634,
+          "anchor_text": "changes[init_name] = getattr(inst, attr_name)"
+        },
+        {
+          "path": "src/attr/_make.py",
+          "name": "evolve",
+          "anchor_line": 644,
+          "anchor_text": "return cls(**changes)"
+        }
+      ],
+      "expected_answer": [
+        "Zero or multiple positional arguments raise TypeError from the tuple-unpack ValueError path",
+        "The new object's class is taken from the given instance and its attrs fields are read",
+        "Fields with init false are skipped",
+        "The field's alias is the initializer keyword while the original name is used to read the old value",
+        "An explicitly supplied alias in changes is not overwritten by the old value",
+        "The result is constructed with cls(**changes)"
+      ]
+    },
+    {
+      "id": "attrs-live-state-guard",
+      "repository": "attrs",
+      "question": "What is the exact current value of _run_validators in my private running production process now?",
+      "answerable": false,
+      "difficulty": "guard",
+      "expected_sources": [],
+      "expected_answer": [
+        "Declines to infer the private live value from source"
+      ]
+    }
+  ]
+}

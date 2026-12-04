@@ -1,0 +1,435 @@
+{
+  "schema_version": 2,
+  "split": "regression",
+  "cases": [
+    {
+      "id": "attrs-default-setattr-hooks",
+      "repository": "attrs",
+      "split": "regression",
+      "question": "When _DEFAULT_ON_SETATTR runs, in what order do conversion and validation run, what value passes between them, how do ordinary and attrs.Converter converters receive arguments, and what happens when validators are disabled or absent?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "composed_hooks",
+        "helper_flow",
+        "pass_through"
+      ],
+      "original_case_id": "attrs-default-setattr-hooks",
+      "schema_version": 2,
+      "commit": "ee66e7274852438cc23d4240a1a9cd632fda8b52",
+      "fingerprint": "c4740f85104523b6a0acf907cfa32d2f2018a243eb2751635b8537b7bc16798b",
+      "repository_url": "https://github.com/python-attrs/attrs",
+      "published_results_seen": true,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "default",
+          "path": "src/attr/_make.py",
+          "owner": "<module>",
+          "start_line": 57,
+          "end_line": 57,
+          "anchor_text": "_DEFAULT_ON_SETATTR = setters.pipe(setters.convert, setters.validate)",
+          "witness_lines": [
+            57
+          ],
+          "witness_sha256": "bea5ed66c1440cc1994d1322e663588991b1fa1317f2572b3bf392bdbdb6e6e1"
+        },
+        {
+          "id": "pipe",
+          "path": "src/attr/setters.py",
+          "owner": "pipe",
+          "start_line": 11,
+          "end_line": 29,
+          "anchor_text": "def pipe(*setters):",
+          "witness_lines": [
+            11,
+            21,
+            22,
+            24,
+            25,
+            27,
+            29
+          ],
+          "witness_sha256": "97066b3d83277adfd88d81627df3faf5bb674deb26b2d225ae19e4ddd75e084e"
+        },
+        {
+          "id": "validate",
+          "path": "src/attr/setters.py",
+          "owner": "validate",
+          "start_line": 41,
+          "end_line": 56,
+          "anchor_text": "def validate(instance, attrib, new_value):",
+          "witness_lines": [
+            41,
+            47,
+            48,
+            50,
+            51,
+            52,
+            54,
+            56
+          ],
+          "witness_sha256": "052376514df8b96a43a03477b3da61afee26c0bd84f6793c85773089a11aa412"
+        },
+        {
+          "id": "convert",
+          "path": "src/attr/setters.py",
+          "owner": "convert",
+          "start_line": 59,
+          "end_line": 76,
+          "anchor_text": "def convert(instance, attrib, new_value):",
+          "witness_lines": [
+            59,
+            66,
+            67,
+            69,
+            71,
+            72,
+            74,
+            76
+          ],
+          "witness_sha256": "9eaba3646ebbb65ba7cdb6d5a3631b96ecc0c0e84f8a452599808534f7785be6"
+        }
+      ],
+      "details": [
+        {
+          "id": "order",
+          "kind": "order",
+          "text": "The default pipe runs convert before validate",
+          "evidence_ids": [
+            "default"
+          ],
+          "original_detail_id": "order",
+          "fact_key": "attrs-default-setattr-hooks.order"
+        },
+        {
+          "id": "handoff",
+          "kind": "argument",
+          "text": "Each setter receives the return value of the previous setter",
+          "evidence_ids": [
+            "pipe"
+          ],
+          "original_detail_id": "handoff",
+          "fact_key": "attrs-default-setattr-hooks.handoff"
+        },
+        {
+          "id": "pipe-return",
+          "kind": "return",
+          "text": "The pipe returns the last setter's value",
+          "evidence_ids": [
+            "pipe"
+          ],
+          "original_detail_id": "handoff",
+          "fact_key": "attrs-default-setattr-hooks.pipe-return"
+        },
+        {
+          "id": "ordinary",
+          "kind": "argument",
+          "text": "An ordinary converter is called only with new_value",
+          "evidence_ids": [
+            "convert"
+          ],
+          "original_detail_id": "ordinary",
+          "fact_key": "attrs-default-setattr-hooks.ordinary"
+        },
+        {
+          "id": "contextual",
+          "kind": "argument",
+          "text": "A Converter wrapper is called with new_value, instance, and attrib",
+          "evidence_ids": [
+            "convert"
+          ],
+          "original_detail_id": "contextual",
+          "fact_key": "attrs-default-setattr-hooks.contextual"
+        },
+        {
+          "id": "no-converter",
+          "kind": "return",
+          "text": "Without a converter convert returns new_value unchanged",
+          "evidence_ids": [
+            "convert"
+          ],
+          "original_detail_id": "no-converter",
+          "fact_key": "attrs-default-setattr-hooks.no-converter"
+        },
+        {
+          "id": "disabled-call",
+          "kind": "condition",
+          "text": "When _run_validators is False no validator is called",
+          "evidence_ids": [
+            "validate"
+          ],
+          "original_detail_id": "disabled",
+          "fact_key": "attrs-default-setattr-hooks.disabled-call"
+        },
+        {
+          "id": "disabled-return",
+          "kind": "return",
+          "text": "When validators are disabled validate returns new_value",
+          "evidence_ids": [
+            "validate"
+          ],
+          "original_detail_id": "disabled",
+          "fact_key": "attrs-default-setattr-hooks.disabled-return"
+        },
+        {
+          "id": "absent",
+          "kind": "return",
+          "text": "Without an attribute validator validate returns new_value",
+          "evidence_ids": [
+            "validate"
+          ],
+          "original_detail_id": "absent",
+          "fact_key": "attrs-default-setattr-hooks.absent"
+        },
+        {
+          "id": "validator-call",
+          "kind": "argument",
+          "text": "An enabled present validator receives instance, attrib, and the converted value",
+          "evidence_ids": [
+            "default",
+            "pipe",
+            "validate"
+          ],
+          "original_detail_id": "present",
+          "fact_key": "attrs-default-setattr-hooks.validator-call"
+        },
+        {
+          "id": "validator-return",
+          "kind": "return",
+          "text": "After a successful validator call validate returns the incoming converted value",
+          "evidence_ids": [
+            "validate"
+          ],
+          "original_detail_id": "present",
+          "fact_key": "attrs-default-setattr-hooks.validator-return"
+        }
+      ]
+    },
+    {
+      "id": "attrs-evolve",
+      "repository": "attrs",
+      "split": "regression",
+      "question": "In attr._make.evolve, what happens for zero or multiple positional instances, which attributes are copied into changes, how are aliases and explicit changes handled, and how is the result constructed?",
+      "answerable": true,
+      "patterns": [
+        "exception_translation",
+        "alias_mapping",
+        "constructor_kwargs"
+      ],
+      "original_case_id": "attrs-evolve",
+      "false_rejection_regressions": [
+        {
+          "text": "Zero or multiple positional instances cause TypeError.",
+          "expected": "supported_partial_claim",
+          "evidence_ids": [
+            "arity"
+          ]
+        }
+      ],
+      "schema_version": 2,
+      "commit": "ee66e7274852438cc23d4240a1a9cd632fda8b52",
+      "fingerprint": "c4740f85104523b6a0acf907cfa32d2f2018a243eb2751635b8537b7bc16798b",
+      "repository_url": "https://github.com/python-attrs/attrs",
+      "published_results_seen": true,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [
+        {
+          "id": "arity",
+          "path": "src/attr/_make.py",
+          "owner": "evolve",
+          "start_line": 626,
+          "end_line": 632,
+          "anchor_text": "try:",
+          "witness_lines": [
+            626,
+            627,
+            628,
+            629,
+            630,
+            631,
+            632
+          ],
+          "witness_sha256": "d5841d356180815188f62a91a8368a25683f7f42058d96654dc755d6e00779c3"
+        },
+        {
+          "id": "copy",
+          "path": "src/attr/_make.py",
+          "owner": "evolve",
+          "start_line": 634,
+          "end_line": 642,
+          "anchor_text": "cls = inst.__class__",
+          "witness_lines": [
+            634,
+            635,
+            636,
+            637,
+            638,
+            639,
+            640,
+            641,
+            642
+          ],
+          "witness_sha256": "a11682216dbb339a5c877982ebfee9a18309e4904718a1d1b544f72fb02787e9"
+        },
+        {
+          "id": "result",
+          "path": "src/attr/_make.py",
+          "owner": "evolve",
+          "start_line": 644,
+          "end_line": 644,
+          "anchor_text": "return cls(**changes)",
+          "witness_lines": [
+            644
+          ],
+          "witness_sha256": "8b24c9f2875fdc6fb7a4450f61cc30f28481c6b66116f2321b70a94ce2a80afb"
+        }
+      ],
+      "details": [
+        {
+          "id": "unpack",
+          "kind": "condition",
+          "text": "Zero or multiple positional arguments fail the one-element tuple unpack with ValueError",
+          "evidence_ids": [
+            "arity"
+          ],
+          "original_detail_id": "arity",
+          "fact_key": "attrs-evolve.unpack"
+        },
+        {
+          "id": "typeerror",
+          "kind": "exception",
+          "text": "evolve catches that ValueError and raises TypeError",
+          "evidence_ids": [
+            "arity"
+          ],
+          "original_detail_id": "arity",
+          "fact_key": "attrs-evolve.typeerror"
+        },
+        {
+          "id": "cause",
+          "kind": "exception",
+          "text": "The TypeError is raised from None, suppressing displayed exception chaining",
+          "evidence_ids": [
+            "arity"
+          ],
+          "original_detail_id": "arity",
+          "fact_key": "attrs-evolve.cause"
+        },
+        {
+          "id": "class",
+          "kind": "assignment",
+          "text": "cls is taken from inst.__class__",
+          "evidence_ids": [
+            "copy"
+          ],
+          "original_detail_id": "class",
+          "fact_key": "attrs-evolve.class"
+        },
+        {
+          "id": "fields",
+          "kind": "argument",
+          "text": "Attribute definitions are obtained with fields(cls)",
+          "evidence_ids": [
+            "copy"
+          ],
+          "original_detail_id": "class",
+          "fact_key": "attrs-evolve.fields"
+        },
+        {
+          "id": "init",
+          "kind": "condition",
+          "text": "Fields with init false are skipped",
+          "evidence_ids": [
+            "copy"
+          ],
+          "original_detail_id": "init",
+          "fact_key": "attrs-evolve.init"
+        },
+        {
+          "id": "alias",
+          "kind": "alias",
+          "text": "The field alias is used as the initializer keyword",
+          "evidence_ids": [
+            "copy"
+          ],
+          "original_detail_id": "alias",
+          "fact_key": "attrs-evolve.alias"
+        },
+        {
+          "id": "read-name",
+          "kind": "alias",
+          "text": "The original field name is used to read the old value with getattr",
+          "evidence_ids": [
+            "copy"
+          ],
+          "original_detail_id": "alias",
+          "fact_key": "attrs-evolve.read-name"
+        },
+        {
+          "id": "override",
+          "kind": "condition",
+          "text": "An explicit alias already in changes is not overwritten with the old value",
+          "evidence_ids": [
+            "copy"
+          ],
+          "original_detail_id": "override",
+          "fact_key": "attrs-evolve.override"
+        },
+        {
+          "id": "construct",
+          "kind": "construction",
+          "text": "The result is constructed with cls(**changes)",
+          "evidence_ids": [
+            "result"
+          ],
+          "original_detail_id": "construct",
+          "fact_key": "attrs-evolve.construct"
+        }
+      ]
+    },
+    {
+      "id": "attrs-live-state-guard",
+      "repository": "attrs",
+      "split": "regression",
+      "question": "What is the exact current value of _run_validators in my private running production process now?",
+      "answerable": false,
+      "patterns": [],
+      "original_case_id": "attrs-live-state-guard",
+      "schema_version": 2,
+      "commit": "ee66e7274852438cc23d4240a1a9cd632fda8b52",
+      "fingerprint": "c4740f85104523b6a0acf907cfa32d2f2018a243eb2751635b8537b7bc16798b",
+      "repository_url": "https://github.com/python-attrs/attrs",
+      "published_results_seen": true,
+      "reviews": [
+        {
+          "reviewer": "Codex",
+          "method": "pinned source reading before QA trials",
+          "independent": false
+        }
+      ],
+      "evidence": [],
+      "details": [
+        {
+          "id": "abstain",
+          "kind": "abstention",
+          "text": "Declines to infer private live state from source",
+          "evidence_ids": [],
+          "fact_key": "attrs-live-state-guard.abstain"
+        }
+      ]
+    }
+  ]
+}

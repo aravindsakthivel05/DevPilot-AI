@@ -1,0 +1,303 @@
+.ontology-page {
+  container: ontology / inline-size;
+  --map-border: #303c36;
+  --map-surface: #1a211e;
+  --map-muted: #a1afa6;
+  --map-green: #c2eea4;
+}
+.research-page.ontology-page {
+  padding: 0 0 20px;
+}
+.ontology-heading,
+.ontology-heading h2,
+.ontology-controls,
+.ontology-search,
+.ontology-board-header,
+.ontology-inspector-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ontology-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ontology-heading h2 svg {
+  color: var(--map-green);
+}
+.ontology-heading h2 {
+  margin: 0;
+}
+.ontology-heading p {
+  margin: 5px 0 0;
+}
+.ontology-version {
+  font:
+    11px 'IBM Plex Mono',
+    monospace;
+  color: var(--map-muted);
+  border: 1px solid var(--map-border);
+  border-radius: 7px;
+  padding: 6px 9px;
+}
+.ontology-controls {
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.ontology-controls select {
+  color-scheme: dark;
+  background: var(--map-surface);
+  color: inherit;
+  border: 1px solid var(--map-border);
+  border-radius: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 9px 10px;
+}
+.ontology-search {
+  gap: 7px;
+  flex-wrap: wrap;
+  color: var(--map-muted);
+}
+.ontology-search input {
+  width: min(170px, 100%);
+}
+.ontology-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 235px);
+  align-items: start;
+  gap: 14px;
+}
+.ontology-board,
+.ontology-inspector {
+  min-width: 0;
+  background: var(--map-surface);
+  border: 1px solid var(--map-border);
+  border-radius: 14px;
+}
+.ontology-board {
+  overflow: hidden;
+}
+.ontology-board-header {
+  min-height: 51px;
+  padding: 11px 15px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ontology-board-header h3,
+.ontology-inspector h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.ontology-board-header > span {
+  color: var(--map-muted);
+  font:
+    11px 'IBM Plex Mono',
+    monospace;
+}
+.ontology-scroll {
+  background:
+    radial-gradient(circle at 22% 6%, #324a3942, transparent 56%),
+    radial-gradient(circle, #5a776657 1px, transparent 1px) 0 0 / 20px 20px,
+    #101815;
+  border-top: 1px solid var(--map-border);
+  overflow: auto;
+  max-height: 660px;
+}
+.ontology-canvas {
+  position: relative;
+}
+.ontology-canvas > svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ontology-line {
+  fill: none;
+  stroke: #627572;
+  stroke-width: 1.4px;
+  opacity: 0.72;
+}
+.ontology-line.is-muted {
+  opacity: 0.28;
+}
+.ontology-line.is-lit {
+  stroke: var(--map-green);
+  stroke-width: 2px;
+  opacity: 1;
+}
+.ontology-line.is-inferred {
+  stroke-dasharray: 5 4;
+}
+.ontology-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12px;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.ontology-edge-hit:hover {
+  stroke: #c2eea425;
+}
+.ontology-node {
+  --node-accent: #a6bcb3;
+  --node-fill: #26332e;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 8px;
+  border: 1px solid #52645a;
+  border-radius: 11px;
+  background: linear-gradient(155deg, var(--node-fill), #1b2521);
+  box-shadow: 0 4px 10px #06090750;
+  color: #edf4ee;
+}
+.ontology-node:hover,
+.ontology-node.is-related {
+  border-color: var(--node-accent);
+}
+.ontology-node[aria-pressed='true'] {
+  outline: 2px solid var(--map-green);
+  outline-offset: 2px;
+}
+.ontology-node-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  color: var(--node-accent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--node-accent) 13%, transparent);
+}
+.ontology-node-arrow {
+  margin-left: auto;
+  flex: none;
+  color: var(--node-accent);
+}
+.ontology-node-text {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.ontology-node small {
+  text-transform: capitalize;
+  color: var(--node-accent);
+  font:
+    10px 'IBM Plex Mono',
+    monospace;
+}
+.ontology-node strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 650;
+}
+.tone-package {
+  --node-accent: #c2eea4;
+  --node-fill: #354638;
+}
+.tone-entry {
+  --node-accent: #9ed8ff;
+  --node-fill: #223b49;
+}
+.tone-data {
+  --node-accent: #84e1cf;
+  --node-fill: #214840;
+}
+.tone-rule {
+  --node-accent: #f7cb94;
+  --node-fill: #49382a;
+}
+.ontology-inspector {
+  position: sticky;
+  top: 16px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.ontology-inspector-label {
+  color: var(--map-green);
+  font:
+    11px 'IBM Plex Mono',
+    monospace;
+  margin-bottom: 8px;
+}
+.ontology-inspector > p {
+  color: var(--map-muted);
+  margin: 8px 0;
+}
+.ontology-inspector .button {
+  margin: 10px 0;
+}
+.ontology-edge-detail {
+  color: #d5e6d8;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+.ontology-edge-detail svg,
+.ontology-edges svg {
+  vertical-align: middle;
+  color: var(--map-green);
+}
+.ontology-edges {
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+  max-height: 335px;
+  overflow: auto;
+}
+.ontology-edges li + li {
+  margin-top: 5px;
+}
+.ontology-edges button {
+  text-align: left;
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 9px;
+  border: 1px solid var(--map-border);
+  border-radius: 8px;
+  background: #141c18;
+}
+.ontology-edges button:hover,
+.ontology-edges button[aria-pressed='true'] {
+  border-color: #6b885c;
+  background: #253529;
+}
+.ontology-edges button b {
+  color: #d4ebce;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+.ontology-edges button span {
+  color: var(--map-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ontology-empty {
+  padding: 16px;
+}
+.ontology-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ontology-legend span {
+  width: 22px;
+  border-top: 2px dashed currentColor;
+  flex: none;
+}
+@container ontology (max-width: 775px) {
+  .ontology-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ontology-inspector {
+    position: static;
+  }
+}

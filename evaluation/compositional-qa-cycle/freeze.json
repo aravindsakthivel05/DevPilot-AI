@@ -1,0 +1,223 @@
+{
+  "schema_version": 2,
+  "files": {
+    "case-definitions.json": "b5519e76a1dd03d5cef0e3adc0156fbbcadac6cbb976525eb56c32d3d2b7674e",
+    "development-cases.json": "488bd0c7f6689a232c9456d5202817a20797deb758ea0adcaa4aaa8030169c0b",
+    "holdout-cases.json": "0ea6739a44cf35f0b54704213b40b028f1e6980d39b17835b67c53f4311597fb",
+    "regression-cases.json": "3c8d3daf0a7346bf8999e7cb6a9ca2c7f3831ca8764e5b94ef39cb740644f65c",
+    "snapshots.json": "af313e684711145dee584acd0255bd71072d329401b3b116a831c4098b23a10a",
+    "coverage-matrix.json": "c89955137ce6e49a7f6bd5d1ce82d99bd9d4fd403432c2d811a2d3784bb4656e",
+    "history-inventory.json": "67223541907466b77a6a6558e730d9547c4b830e354efec5dafc7c59608f4b38",
+    "historical-input-lock.json": "2205cc78065721e2ba12ab1551f5e395e28fedc96e453f03c734ab827e1c6b21",
+    "regression-map.json": "620ea41c77b95d28f72b930d0d91e497ca8a550aa395dcbc5ce10f6b65d11c68",
+    "independent-source-review.json": "cdee6cc70a51b437021ac4cdd1cde6eabc82daae40b0bfd80f1d2b8f3ac384fe",
+    "source-adjudication.json": "cc702e9e96516bdcdd6f82e024e8e11bbcf6e6625bc020dfad1bf7f8823a3406",
+    "settings.json": "a6142b919af149dadc3bd60c9e8a8e184d472d5b7eb7b6d6a4a6ed99562f0516",
+    "run-schedule.json": "6e4b715eee6e9e20f1004a74b3a2d785a986d251691db355932f63b2b822ea82",
+    "../../backend/qa_atomic.py": "fe7a2468e58a2fe0cd23865c64bd9e12bc8c73fceb0e9c133c086d34a93c3b48",
+    "../../backend/qa_cases.py": "53c092a3bf2c772aab1f16e9480c1e9f6e6928d4d600cba898a6ca8d19e44f29",
+    "../../backend/qa_metrics.py": "72a7369336bb94dd10503ecae3c789af39b483fbc365a701d728e44e0bad772a",
+    "../../scripts/author_compositional_cases.py": "34c498798e58c21f93423495cd9108e4e90ec0070b5a6db4c2f235dc7b81fdf8",
+    "../../scripts/build_compositional_cases.py": "7103081f7c3506a23fed50ac99fcad569cabe2959f59257eb8142301baf56080",
+    "../../scripts/review_compositional_labels.py": "a1966de54b1505877a6736b64b8a7beddccf555f1130efaabc7c53cf4b8ea7ed",
+    "../../scripts/register_compositional_regressions.py": "327457a41d2f8f69f86db2947688d1c72345b6ec38839d452407418670693f12",
+    "../../scripts/validate_compositional_benchmark.py": "602d7c274e9ac54d106e956ad4a73ba6c8c4bb40303cc549f1395825838dff9d",
+    "../../scripts/freeze_compositional_benchmark.py": "bfb8cb28e4725eb1f7671e43c3e614ce061f9102f9f0c48ba1d47024ed33423a"
+  },
+  "repository_roles": {
+    "click": "development",
+    "werkzeug": "development",
+    "pluggy": "development",
+    "blinker": "holdout",
+    "cachetools": "holdout",
+    "attrs": "regression"
+  },
+  "models": {
+    "generator": {
+      "name": "qwen2.5-coder:14b",
+      "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849"
+    },
+    "answer_reviewer": {
+      "name": "qwen2.5-coder:14b",
+      "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849"
+    },
+    "embedding": {
+      "name": "nomic-embed-text:latest",
+      "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+    },
+    "source_label_reviewer": {
+      "name": "gemma3:12b",
+      "digest": "f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a"
+    }
+  },
+  "settings": {
+    "schema_version": 2,
+    "models": {
+      "generator": {
+        "name": "qwen2.5-coder:14b",
+        "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849"
+      },
+      "answer_reviewer": {
+        "name": "qwen2.5-coder:14b",
+        "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849"
+      },
+      "embedding": {
+        "name": "nomic-embed-text:latest",
+        "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+      },
+      "source_label_reviewer": {
+        "name": "gemma3:12b",
+        "digest": "f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a"
+      }
+    },
+    "environment": {
+      "DEVPILOT_LLM_BASE_URL": "http://127.0.0.1:11434/v1",
+      "DEVPILOT_LLM_MODEL": "qwen2.5-coder:14b",
+      "DEVPILOT_EMBEDDING_BASE_URL": "http://127.0.0.1:11434/v1",
+      "DEVPILOT_EMBEDDING_MODEL": "nomic-embed-text:latest",
+      "DEVPILOT_EMBEDDING_REVISION": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "DEVPILOT_DATA": ".devpilot/compositional-qa-data",
+      "DEVPILOT_OLLAMA_NUM_CTX": "8192",
+      "DEVPILOT_OLLAMA_NATIVE_API": "auto",
+      "DEVPILOT_OLLAMA_KEEP_ALIVE": "10m",
+      "DEVPILOT_OLLAMA_THINK": "0",
+      "DEVPILOT_PROVIDER_TIMEOUT_SECONDS": "180",
+      "DEVPILOT_SOURCE_TOKEN_BUDGET": "4096",
+      "DEVPILOT_RETRIEVAL_CACHE": "1",
+      "DEVPILOT_NEURAL_RERANKER": "",
+      "DEVPILOT_LANGGRAPH_ENABLED": "0",
+      "DEVPILOT_LEGACY_EXECUTION": "0",
+      "DEVPILOT_QA_CROSSFILE_READS": "0",
+      "DEVPILOT_QA_DETAIL_PLAN": "0",
+      "DEVPILOT_QA_PREDICATE_REVIEW": "0",
+      "DEVPILOT_REPAIR_REJECTED_CLAIMS": "1",
+      "DEVPILOT_MODEL_SOURCE_SELECTION": "1",
+      "DEVPILOT_RERANK": "1",
+      "DEVPILOT_LEXICAL_WEIGHT": "2",
+      "DEVPILOT_SEMANTIC_WEIGHT": "0.5",
+      "DEVPILOT_GRAPH_WEIGHT": "0.5",
+      "DEVPILOT_STRUCTURAL_WEIGHT": "0.002",
+      "DEVPILOT_EXACT_BOOST": "50",
+      "DEVPILOT_QA_COMPOSITION_READS": "0",
+      "DEVPILOT_QA_SOURCE_CHECKLIST": "0",
+      "DEVPILOT_QA_OMISSION_REVIEW": "0"
+    },
+    "request": {
+      "mode": "hybrid",
+      "limit": 8,
+      "hops": 2,
+      "temperature": 0,
+      "use_model": true,
+      "claim_review": "existing_pipeline_support_audit",
+      "repair_rejected_claims": true
+    },
+    "limits": {
+      "composition_sources": 12,
+      "composition_hops": 2,
+      "composition_estimated_tokens": 6000,
+      "composition_searches": 2,
+      "composition_cooperative_ms": 1000,
+      "source_tokens": 4096,
+      "model_context_tokens": 8192,
+      "checklist_items": 24,
+      "sources_per_checklist_item": 2,
+      "question_seconds": 600,
+      "request_seconds": 180,
+      "generations": 2,
+      "provider_calls_including_selection_and_review": 5,
+      "omission_retries": 1
+    },
+    "variants": {
+      "baseline": {},
+      "composition": {
+        "DEVPILOT_QA_COMPOSITION_READS": "1"
+      },
+      "checklist": {
+        "DEVPILOT_QA_SOURCE_CHECKLIST": "1"
+      },
+      "review-repair": {
+        "DEVPILOT_QA_OMISSION_REVIEW": "1"
+      }
+    },
+    "gates": {
+      "development": {
+        "atomic_detail_gain": ">0",
+        "fully_adequate_gain": ">0",
+        "unsupported_claim_delta_max": 0,
+        "false_abstention_delta_max": 0,
+        "false_rejection_delta_max": 0,
+        "correct_abstention_delta_min": 0,
+        "answerable_p50_latency_ratio_max": 1.2,
+        "positive_detail_and_adequacy_repeats_min": 2,
+        "scheduled_repeats": 3,
+        "inconsistent_small_gains": "inconclusive",
+        "failed_unavailable_runs": "retain_in_scheduled_denominator"
+      },
+      "seen_regression": {
+        "all_original_details": 14,
+        "both_answers_fully_adequate_repeats_min": 2,
+        "scheduled_repeats": 3,
+        "unsupported_claims_max": 0,
+        "original_four_details_preserved": true,
+        "correct_typeerror_false_rejections_max": 0,
+        "included_in_new_development_quality_numerator": false
+      },
+      "holdout": {
+        "eligible_locked_candidate_required": true,
+        "atomic_detail_gain": ">0",
+        "fully_adequate_gain": ">0",
+        "unsupported_claim_delta_max": 0,
+        "false_abstention_delta_max": 0,
+        "false_rejection_delta_max": 0,
+        "correct_abstention_delta_min": 0,
+        "answerable_p50_latency_ratio_max": 1.2,
+        "repeats": 1,
+        "no_eligible_candidate": "do_not_generate_answers"
+      },
+      "promotion": "both_development_and_fresh_holdout_pass"
+    },
+    "backend_lock": "Phase 5 must pin one final backend/runner hash for all paired variants before any QA trial; Phase 1 does not freeze unimplemented code",
+    "runtime_capture": "Reject ambient overrides; record all effective settings, model digests, hardware, cache state, provider availability, and final code/input hashes for every run"
+  },
+  "gates": {
+    "development": {
+      "atomic_detail_gain": ">0",
+      "fully_adequate_gain": ">0",
+      "unsupported_claim_delta_max": 0,
+      "false_abstention_delta_max": 0,
+      "false_rejection_delta_max": 0,
+      "correct_abstention_delta_min": 0,
+      "answerable_p50_latency_ratio_max": 1.2,
+      "positive_detail_and_adequacy_repeats_min": 2,
+      "scheduled_repeats": 3,
+      "inconsistent_small_gains": "inconclusive",
+      "failed_unavailable_runs": "retain_in_scheduled_denominator"
+    },
+    "seen_regression": {
+      "all_original_details": 14,
+      "both_answers_fully_adequate_repeats_min": 2,
+      "scheduled_repeats": 3,
+      "unsupported_claims_max": 0,
+      "original_four_details_preserved": true,
+      "correct_typeerror_false_rejections_max": 0,
+      "included_in_new_development_quality_numerator": false
+    },
+    "holdout": {
+      "eligible_locked_candidate_required": true,
+      "atomic_detail_gain": ">0",
+      "fully_adequate_gain": ">0",
+      "unsupported_claim_delta_max": 0,
+      "false_abstention_delta_max": 0,
+      "false_rejection_delta_max": 0,
+      "correct_abstention_delta_min": 0,
+      "answerable_p50_latency_ratio_max": 1.2,
+      "repeats": 1,
+      "no_eligible_candidate": "do_not_generate_answers"
+    },
+    "promotion": "both_development_and_fresh_holdout_pass"
+  },
+  "schedule_sha256": "6e4b715eee6e9e20f1004a74b3a2d785a986d251691db355932f63b2b822ea82",
+  "frozen_at": "2026-10-19T18:44:29.419089+00:00",
+  "state": "frozen_before_qa_trials",
+  "qa_answer_trials_run": 0
+}

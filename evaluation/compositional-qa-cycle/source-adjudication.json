@@ -1,0 +1,24 @@
+{
+  "cases_hash": "5cafcb74e7094208e7b43915462fd3859b2f54c1a0f81da998669544cada1484",
+  "adjudicator": "Codex, primary source author; no independent human review",
+  "method": "Compared separate-model verdicts with the source-authored ledger. All final source-only verdicts support their labels; no disagreement requires an override.",
+  "source_review_model": "gemma3:12b",
+  "source_review_model_digest": "f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a",
+  "source_review_options": {
+    "temperature": 0,
+    "num_ctx": 8192,
+    "num_predict": 1800
+  },
+  "reviewed_cases": 26,
+  "reviewed_labels": 158,
+  "disagreements": [],
+  "unresolved": [],
+  "refinements_before_freeze": "Split independently omittable outcomes/fields and narrowed two overly broad witnesses. Affected case hashes received fresh source-only reviews; prior drafts are retained as superseded reviews.",
+  "limitations": [
+    "Separate model review is fallible and is not independent human validation.",
+    "Witness presence does not establish semantic support or runtime execution.",
+    "No baseline/candidate QA answers were used to author or revise labels."
+  ],
+  "adjudicated_at": "2026-10-19T18:44:28.785301+00:00",
+  "qa_answer_trials_run": 0
+}

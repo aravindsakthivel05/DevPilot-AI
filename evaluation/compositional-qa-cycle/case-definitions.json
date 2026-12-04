@@ -1,0 +1,2025 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "id": "click-context-wrappers",
+      "repository": "click",
+      "split": "development",
+      "question": "Compare pass_context and pass_obj: what is prepended to the callback arguments, what is returned, and what happens when no current context exists? Include get_current_context(silent=True).",
+      "answerable": true,
+      "patterns": [
+        "composed_hooks",
+        "helper_flow",
+        "exception_translation"
+      ],
+      "evidence": [
+        {
+          "id": "context",
+          "path": "src/click/decorators.py",
+          "owner": "pass_context"
+        },
+        {
+          "id": "object",
+          "path": "src/click/decorators.py",
+          "owner": "pass_obj"
+        },
+        {
+          "id": "lookup",
+          "path": "src/click/globals.py",
+          "owner": "get_current_context"
+        }
+      ],
+      "details": [
+        {
+          "id": "context-arg",
+          "kind": "argument",
+          "text": "pass_context prepends get_current_context() before forwarded positional arguments",
+          "evidence_ids": [
+            "context",
+            "lookup"
+          ]
+        },
+        {
+          "id": "object-arg",
+          "kind": "argument",
+          "text": "pass_obj prepends the current context's obj before forwarded positional arguments",
+          "evidence_ids": [
+            "object",
+            "lookup"
+          ]
+        },
+        {
+          "id": "context-kwargs",
+          "kind": "argument",
+          "text": "pass_context forwards keyword arguments unchanged",
+          "evidence_ids": [
+            "context"
+          ]
+        },
+        {
+          "id": "object-kwargs",
+          "kind": "argument",
+          "text": "pass_obj forwards keyword arguments unchanged",
+          "evidence_ids": [
+            "object"
+          ]
+        },
+        {
+          "id": "context-result",
+          "kind": "return",
+          "text": "The pass_context inner wrapper returns the callback result",
+          "evidence_ids": [
+            "context"
+          ]
+        },
+        {
+          "id": "object-result",
+          "kind": "return",
+          "text": "The pass_obj inner wrapper returns the callback result",
+          "evidence_ids": [
+            "object"
+          ]
+        },
+        {
+          "id": "caught",
+          "kind": "exception",
+          "text": "A missing stack or empty stack is caught as AttributeError or IndexError",
+          "evidence_ids": [
+            "lookup"
+          ]
+        },
+        {
+          "id": "translated",
+          "kind": "exception",
+          "text": "Without silent mode the caught lookup error becomes RuntimeError",
+          "evidence_ids": [
+            "lookup"
+          ]
+        },
+        {
+          "id": "cause",
+          "kind": "exception",
+          "text": "That RuntimeError is explicitly chained from the caught lookup error",
+          "evidence_ids": [
+            "lookup"
+          ]
+        },
+        {
+          "id": "silent",
+          "kind": "return",
+          "text": "With silent=True a missing context returns None",
+          "evidence_ids": [
+            "lookup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "click-command-construction",
+      "repository": "click",
+      "split": "development",
+      "question": "In the command decorator, how is the default command class chosen, how are explicit and decorated params combined, and which arguments construct the Command and establish its callback?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "constructor_kwargs",
+        "helper_flow"
+      ],
+      "evidence": [
+        {
+          "id": "decorator",
+          "path": "src/click/decorators.py",
+          "owner": "command"
+        },
+        {
+          "id": "constructor",
+          "path": "src/click/core.py",
+          "owner": "Command.__init__",
+          "range": [
+            1094,
+            1094
+          ]
+        }
+      ],
+      "details": [
+        {
+          "id": "default",
+          "kind": "assignment",
+          "text": "If cls is None the decorator selects Command as the command class",
+          "evidence_ids": [
+            "decorator"
+          ]
+        },
+        {
+          "id": "params",
+          "kind": "assignment",
+          "text": "An explicit non-None params list is used as the starting list",
+          "evidence_ids": [
+            "decorator"
+          ]
+        },
+        {
+          "id": "decorated",
+          "kind": "order",
+          "text": "Recorded __click_params__ are appended in reversed order after existing params",
+          "evidence_ids": [
+            "decorator"
+          ]
+        },
+        {
+          "id": "callback",
+          "kind": "argument",
+          "text": "The original function f is passed as callback=f",
+          "evidence_ids": [
+            "decorator"
+          ]
+        },
+        {
+          "id": "name-argument",
+          "kind": "argument",
+          "text": "The selected command class receives name=cmd_name",
+          "evidence_ids": [
+            "decorator"
+          ]
+        },
+        {
+          "id": "params-argument",
+          "kind": "argument",
+          "text": "The selected command class receives params=params",
+          "evidence_ids": [
+            "decorator"
+          ]
+        },
+        {
+          "id": "attrs-expansion",
+          "kind": "construction",
+          "text": "Remaining attrs are expanded as constructor keyword arguments",
+          "evidence_ids": [
+            "decorator"
+          ]
+        },
+        {
+          "id": "store",
+          "kind": "assignment",
+          "text": "Command.__init__ stores the callback on self.callback",
+          "evidence_ids": [
+            "constructor"
+          ]
+        },
+        {
+          "id": "return",
+          "kind": "return",
+          "text": "The decorator returns the constructed command object",
+          "evidence_ids": [
+            "decorator"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "click-option-names",
+      "repository": "click",
+      "split": "development",
+      "question": "In Option._parse_decls, how do an explicit identifier and inferred long-option name determine the destination, how are hyphens normalized, and how are flag aliases returned?",
+      "answerable": true,
+      "patterns": [
+        "alias_mapping"
+      ],
+      "evidence": [
+        {
+          "id": "parse",
+          "path": "src/click/core.py",
+          "owner": "Option._parse_decls"
+        }
+      ],
+      "details": [
+        {
+          "id": "explicit",
+          "kind": "alias",
+          "text": "A declaration that is an identifier supplies the explicit destination name",
+          "evidence_ids": [
+            "parse"
+          ]
+        },
+        {
+          "id": "duplicate",
+          "kind": "exception",
+          "text": "A second identifier destination raises TypeError",
+          "evidence_ids": [
+            "parse"
+          ]
+        },
+        {
+          "id": "long",
+          "kind": "order",
+          "text": "When no explicit name exists, candidates with longer option prefixes are preferred",
+          "evidence_ids": [
+            "parse"
+          ]
+        },
+        {
+          "id": "hyphens",
+          "kind": "alias",
+          "text": "The inferred destination replaces hyphens with underscores",
+          "evidence_ids": [
+            "parse"
+          ]
+        },
+        {
+          "id": "lowercase",
+          "kind": "alias",
+          "text": "The inferred destination is lowercased",
+          "evidence_ids": [
+            "parse"
+          ]
+        },
+        {
+          "id": "aliases",
+          "kind": "return",
+          "text": "Returns destination name, primary option spellings, and secondary option spellings separately",
+          "evidence_ids": [
+            "parse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "click-unprocessed",
+      "repository": "click",
+      "split": "development",
+      "question": "What object configures UNPROCESSED, and how do ParamType.__call__ and UnprocessedParamType.convert handle None versus a non-None value and forward param/ctx?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "pass_through",
+        "helper_flow"
+      ],
+      "evidence": [
+        {
+          "id": "binding",
+          "path": "src/click/types.py",
+          "owner": "<module>",
+          "range": [
+            1411,
+            1411
+          ]
+        },
+        {
+          "id": "call",
+          "path": "src/click/types.py",
+          "owner": "ParamType.__call__"
+        },
+        {
+          "id": "convert",
+          "path": "src/click/types.py",
+          "owner": "UnprocessedParamType.convert"
+        }
+      ],
+      "details": [
+        {
+          "id": "binding",
+          "kind": "assignment",
+          "text": "UNPROCESSED is assigned an instance of UnprocessedParamType",
+          "evidence_ids": [
+            "binding"
+          ]
+        },
+        {
+          "id": "none-result",
+          "kind": "return",
+          "text": "ParamType.__call__ returns None when the incoming value is None",
+          "evidence_ids": [
+            "call"
+          ]
+        },
+        {
+          "id": "none-skip",
+          "kind": "condition",
+          "text": "For None, ParamType.__call__ does not invoke convert",
+          "evidence_ids": [
+            "call"
+          ]
+        },
+        {
+          "id": "forward",
+          "kind": "argument",
+          "text": "For a non-None value __call__ passes value, param, and ctx to self.convert",
+          "evidence_ids": [
+            "call"
+          ]
+        },
+        {
+          "id": "identity",
+          "kind": "return",
+          "text": "UnprocessedParamType.convert returns the incoming value unchanged",
+          "evidence_ids": [
+            "convert"
+          ]
+        },
+        {
+          "id": "result",
+          "kind": "return",
+          "text": "__call__ returns the converter result",
+          "evidence_ids": [
+            "call",
+            "convert"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "werkzeug-converter-binding",
+      "repository": "werkzeug",
+      "split": "development",
+      "question": "For the default and string converter names, how does Map configure aliases and instance overrides, and how does Rule.get_converter pass map, positional args, and kwargs to the selected converter? What happens to a value in inherited BaseConverter.to_python?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "alias_mapping",
+        "constructor_kwargs",
+        "helper_flow",
+        "pass_through"
+      ],
+      "evidence": [
+        {
+          "id": "defaults",
+          "path": "src/werkzeug/routing/map.py",
+          "owner": "Map",
+          "range": [
+            93,
+            101
+          ]
+        },
+        {
+          "id": "map-init",
+          "path": "src/werkzeug/routing/map.py",
+          "owner": "Map.__init__",
+          "range": [
+            138,
+            141
+          ]
+        },
+        {
+          "id": "lookup",
+          "path": "src/werkzeug/routing/rules.py",
+          "owner": "Rule.get_converter"
+        },
+        {
+          "id": "identity",
+          "path": "src/werkzeug/routing/converters.py",
+          "owner": "BaseConverter.to_python"
+        }
+      ],
+      "details": [
+        {
+          "id": "aliases",
+          "kind": "alias",
+          "text": "The default and string names both refer to UnicodeConverter in Map.default_converters",
+          "evidence_ids": [
+            "defaults"
+          ]
+        },
+        {
+          "id": "copy",
+          "kind": "assignment",
+          "text": "Each Map starts with a dict copy of its default converters",
+          "evidence_ids": [
+            "map-init"
+          ]
+        },
+        {
+          "id": "override",
+          "kind": "assignment",
+          "text": "A truthy supplied converters mapping updates that instance copy",
+          "evidence_ids": [
+            "map-init"
+          ]
+        },
+        {
+          "id": "unknown",
+          "kind": "exception",
+          "text": "An unknown converter name raises LookupError",
+          "evidence_ids": [
+            "lookup"
+          ]
+        },
+        {
+          "id": "construct",
+          "kind": "construction",
+          "text": "The selected converter is called with self.map, expanded *args, and expanded **kwargs",
+          "evidence_ids": [
+            "lookup"
+          ]
+        },
+        {
+          "id": "identity",
+          "kind": "return",
+          "text": "Inherited BaseConverter.to_python returns its incoming value unchanged",
+          "evidence_ids": [
+            "identity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "werkzeug-rule-copy",
+      "repository": "werkzeug",
+      "split": "development",
+      "question": "In Rule.empty and get_empty_kwargs, which class and positional argument create the copy, how are defaults copied when present or absent, and how are endpoint, alias, and remaining options forwarded?",
+      "answerable": true,
+      "patterns": [
+        "constructor_kwargs",
+        "helper_flow"
+      ],
+      "evidence": [
+        {
+          "id": "empty",
+          "path": "src/werkzeug/routing/rules.py",
+          "owner": "Rule.empty"
+        },
+        {
+          "id": "options",
+          "path": "src/werkzeug/routing/rules.py",
+          "owner": "Rule.get_empty_kwargs"
+        }
+      ],
+      "details": [
+        {
+          "id": "class",
+          "kind": "construction",
+          "text": "empty constructs type(self), preserving the concrete rule class",
+          "evidence_ids": [
+            "empty"
+          ]
+        },
+        {
+          "id": "positional",
+          "kind": "argument",
+          "text": "self.rule is the first positional argument",
+          "evidence_ids": [
+            "empty"
+          ]
+        },
+        {
+          "id": "kwargs",
+          "kind": "construction",
+          "text": "The mapping returned by get_empty_kwargs is expanded as keyword arguments",
+          "evidence_ids": [
+            "empty",
+            "options"
+          ]
+        },
+        {
+          "id": "defaults",
+          "kind": "assignment",
+          "text": "Truthy defaults are copied with dict(self.defaults)",
+          "evidence_ids": [
+            "options"
+          ]
+        },
+        {
+          "id": "absent",
+          "kind": "return",
+          "text": "Falsy defaults produce defaults=None in the forwarded mapping",
+          "evidence_ids": [
+            "options"
+          ]
+        },
+        {
+          "id": "forward",
+          "kind": "argument",
+          "text": "The mapping forwards endpoint and alias from self.endpoint and self.alias",
+          "evidence_ids": [
+            "options"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "werkzeug-integer-errors",
+      "repository": "werkzeug",
+      "split": "development",
+      "question": "In IntegerConverter.to_python, what are the fixed-digit, integer-conversion, and range failure paths, which error is chained, and what is returned on success?",
+      "answerable": true,
+      "patterns": [
+        "exception_translation"
+      ],
+      "evidence": [
+        {
+          "id": "convert",
+          "path": "src/werkzeug/routing/converters.py",
+          "owner": "IntegerConverter.to_python"
+        }
+      ],
+      "details": [
+        {
+          "id": "digits",
+          "kind": "condition",
+          "text": "When fixed_digits is set, a mismatch in length after removing a leading minus raises ValidationError",
+          "evidence_ids": [
+            "convert"
+          ]
+        },
+        {
+          "id": "caught",
+          "kind": "exception",
+          "text": "ValueError from int(value) is caught",
+          "evidence_ids": [
+            "convert"
+          ]
+        },
+        {
+          "id": "translated",
+          "kind": "exception",
+          "text": "That caught conversion error becomes ValidationError",
+          "evidence_ids": [
+            "convert"
+          ]
+        },
+        {
+          "id": "chained",
+          "kind": "exception",
+          "text": "The conversion ValidationError is explicitly raised from the caught ValueError",
+          "evidence_ids": [
+            "convert"
+          ]
+        },
+        {
+          "id": "bounds",
+          "kind": "condition",
+          "text": "A configured min or max rejects values outside its inclusive bound",
+          "evidence_ids": [
+            "convert"
+          ]
+        },
+        {
+          "id": "return",
+          "kind": "return",
+          "text": "A successful conversion returns value_num",
+          "evidence_ids": [
+            "convert"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "werkzeug-converter-arguments",
+      "repository": "werkzeug",
+      "split": "development",
+      "question": "How does parse_converter_args use _pythonize to divide positional and named values, which literal names are recognized, and in what order are numeric conversions tried before returning a string?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "helper_flow"
+      ],
+      "evidence": [
+        {
+          "id": "parse",
+          "path": "src/werkzeug/routing/rules.py",
+          "owner": "parse_converter_args"
+        },
+        {
+          "id": "pythonize",
+          "path": "src/werkzeug/routing/rules.py",
+          "owner": "_pythonize"
+        },
+        {
+          "id": "constants",
+          "path": "src/werkzeug/routing/rules.py",
+          "owner": "<module>",
+          "range": [
+            84,
+            84
+          ]
+        }
+      ],
+      "details": [
+        {
+          "id": "constants",
+          "kind": "assignment",
+          "text": "The named literals None, True, and False map to their Python values",
+          "evidence_ids": [
+            "constants",
+            "pythonize"
+          ]
+        },
+        {
+          "id": "order",
+          "kind": "order",
+          "text": "For other values _pythonize attempts int before float",
+          "evidence_ids": [
+            "pythonize"
+          ]
+        },
+        {
+          "id": "failure",
+          "kind": "exception",
+          "text": "A numeric converter ValueError is ignored so the next conversion path can be tried",
+          "evidence_ids": [
+            "pythonize"
+          ]
+        },
+        {
+          "id": "string",
+          "kind": "return",
+          "text": "After unsuccessful numeric conversions, matching outer quotes are stripped before returning str(value)",
+          "evidence_ids": [
+            "pythonize"
+          ]
+        },
+        {
+          "id": "positional",
+          "kind": "argument",
+          "text": "An item without a name appends its converted value to args",
+          "evidence_ids": [
+            "parse"
+          ]
+        },
+        {
+          "id": "named",
+          "kind": "alias",
+          "text": "A named item stores its converted value under that parsed name in kwargs",
+          "evidence_ids": [
+            "parse"
+          ]
+        },
+        {
+          "id": "return",
+          "kind": "return",
+          "text": "The parser returns tuple(args) and kwargs",
+          "evidence_ids": [
+            "parse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pluggy-monitor-composition",
+      "repository": "pluggy",
+      "split": "development",
+      "question": "In PluginManager.add_hookcall_monitoring, how is the existing hook executor wrapped, in what order do before, oldcall, and after run, how are results/errors recovered, and what does undo restore?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "composed_hooks",
+        "helper_flow"
+      ],
+      "evidence": [
+        {
+          "id": "monitor",
+          "path": "src/pluggy/_manager.py",
+          "owner": "PluginManager.add_hookcall_monitoring"
+        },
+        {
+          "id": "capture",
+          "path": "src/pluggy/_result.py",
+          "owner": "Result.from_call"
+        },
+        {
+          "id": "recover",
+          "path": "src/pluggy/_result.py",
+          "owner": "Result.get_result"
+        }
+      ],
+      "details": [
+        {
+          "id": "capture",
+          "kind": "assignment",
+          "text": "oldcall captures the current self._inner_hookexec before installing the wrapper",
+          "evidence_ids": [
+            "monitor"
+          ]
+        },
+        {
+          "id": "before",
+          "kind": "order",
+          "text": "before runs before the captured old executor",
+          "evidence_ids": [
+            "monitor"
+          ]
+        },
+        {
+          "id": "forward",
+          "kind": "argument",
+          "text": "oldcall receives hook_name, hook_impls, caller_kwargs, and firstresult",
+          "evidence_ids": [
+            "monitor"
+          ]
+        },
+        {
+          "id": "after",
+          "kind": "order",
+          "text": "after receives the Result outcome after oldcall is captured by Result.from_call",
+          "evidence_ids": [
+            "monitor",
+            "capture"
+          ]
+        },
+        {
+          "id": "return",
+          "kind": "return",
+          "text": "The wrapper returns outcome.get_result(), returning the stored result when no exception exists",
+          "evidence_ids": [
+            "monitor",
+            "recover"
+          ]
+        },
+        {
+          "id": "exception",
+          "kind": "exception",
+          "text": "get_result re-raises a stored exception with its saved traceback",
+          "evidence_ids": [
+            "recover"
+          ]
+        },
+        {
+          "id": "undo",
+          "kind": "assignment",
+          "text": "The returned undo function restores self._inner_hookexec to oldcall",
+          "evidence_ids": [
+            "monitor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pluggy-implementation-alias",
+      "repository": "pluggy",
+      "split": "development",
+      "question": "How does HookimplMarker record specname while preserving the decorated function, and how does PluginManager.register choose between specname and the attribute name when constructing and locating a hook implementation?",
+      "answerable": true,
+      "patterns": [
+        "alias_mapping",
+        "composed_hooks",
+        "helper_flow"
+      ],
+      "evidence": [
+        {
+          "id": "marker",
+          "path": "src/pluggy/_decorators.py",
+          "owner": "HookimplMarker.__call__"
+        },
+        {
+          "id": "register",
+          "path": "src/pluggy/_manager.py",
+          "owner": "PluginManager.register",
+          "range": [
+            220,
+            238
+          ]
+        }
+      ],
+      "details": [
+        {
+          "id": "record",
+          "kind": "assignment",
+          "text": "The marker stores specname in the options under project_name + '_impl' on the function",
+          "evidence_ids": [
+            "marker"
+          ]
+        },
+        {
+          "id": "preserve",
+          "kind": "return",
+          "text": "The marker's inner decorator returns the same function object",
+          "evidence_ids": [
+            "marker"
+          ]
+        },
+        {
+          "id": "deferred",
+          "kind": "return",
+          "text": "With function=None the marker returns the inner decorator rather than executing a hook",
+          "evidence_ids": [
+            "marker"
+          ]
+        },
+        {
+          "id": "construct",
+          "kind": "construction",
+          "text": "Registration constructs HookImpl(plugin, plugin_name, method, hookimpl_opts)",
+          "evidence_ids": [
+            "register"
+          ]
+        },
+        {
+          "id": "alias",
+          "kind": "alias",
+          "text": "Registration uses a truthy specname as hook_name, otherwise attr_name",
+          "evidence_ids": [
+            "register"
+          ]
+        },
+        {
+          "id": "lookup",
+          "kind": "argument",
+          "text": "That hook_name is used to look up the hook on self.hook",
+          "evidence_ids": [
+            "register"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pluggy-option-normalization",
+      "repository": "pluggy",
+      "split": "development",
+      "question": "What defaults does normalize_hookimpl_opts add, do existing option values survive, what does it return, and how does HookImpl.__init__ preserve and expose the options?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "pass_through",
+        "helper_flow"
+      ],
+      "evidence": [
+        {
+          "id": "normalize",
+          "path": "src/pluggy/_config.py",
+          "owner": "normalize_hookimpl_opts"
+        },
+        {
+          "id": "implementation",
+          "path": "src/pluggy/_impl.py",
+          "owner": "HookImpl.__init__"
+        }
+      ],
+      "details": [
+        {
+          "id": "default-tryfirst",
+          "kind": "assignment",
+          "text": "A missing tryfirst option defaults to False",
+          "evidence_ids": [
+            "normalize"
+          ]
+        },
+        {
+          "id": "default-trylast",
+          "kind": "assignment",
+          "text": "A missing trylast option defaults to False",
+          "evidence_ids": [
+            "normalize"
+          ]
+        },
+        {
+          "id": "default-wrapper",
+          "kind": "assignment",
+          "text": "A missing wrapper option defaults to False",
+          "evidence_ids": [
+            "normalize"
+          ]
+        },
+        {
+          "id": "default-hookwrapper",
+          "kind": "assignment",
+          "text": "A missing hookwrapper option defaults to False",
+          "evidence_ids": [
+            "normalize"
+          ]
+        },
+        {
+          "id": "default-optionalhook",
+          "kind": "assignment",
+          "text": "A missing optionalhook option defaults to False",
+          "evidence_ids": [
+            "normalize"
+          ]
+        },
+        {
+          "id": "name",
+          "kind": "assignment",
+          "text": "A missing specname defaults to None",
+          "evidence_ids": [
+            "normalize"
+          ]
+        },
+        {
+          "id": "preserve",
+          "kind": "return",
+          "text": "setdefault preserves option values that are already present",
+          "evidence_ids": [
+            "normalize"
+          ]
+        },
+        {
+          "id": "in-place",
+          "kind": "assignment",
+          "text": "Normalization mutates the supplied options mapping in place",
+          "evidence_ids": [
+            "normalize"
+          ]
+        },
+        {
+          "id": "return-none",
+          "kind": "return",
+          "text": "Normalization implicitly returns None",
+          "evidence_ids": [
+            "normalize"
+          ]
+        },
+        {
+          "id": "identity",
+          "kind": "assignment",
+          "text": "HookImpl stores the same supplied options mapping as self.opts",
+          "evidence_ids": [
+            "implementation"
+          ]
+        },
+        {
+          "id": "field-wrapper",
+          "kind": "assignment",
+          "text": "HookImpl initializes self.wrapper from hook_impl_opts['wrapper']",
+          "evidence_ids": [
+            "implementation"
+          ]
+        },
+        {
+          "id": "field-hookwrapper",
+          "kind": "assignment",
+          "text": "HookImpl initializes self.hookwrapper from hook_impl_opts['hookwrapper']",
+          "evidence_ids": [
+            "implementation"
+          ]
+        },
+        {
+          "id": "field-optionalhook",
+          "kind": "assignment",
+          "text": "HookImpl initializes self.optionalhook from hook_impl_opts['optionalhook']",
+          "evidence_ids": [
+            "implementation"
+          ]
+        },
+        {
+          "id": "field-tryfirst",
+          "kind": "assignment",
+          "text": "HookImpl initializes self.tryfirst from hook_impl_opts['tryfirst']",
+          "evidence_ids": [
+            "implementation"
+          ]
+        },
+        {
+          "id": "field-trylast",
+          "kind": "assignment",
+          "text": "HookImpl initializes self.trylast from hook_impl_opts['trylast']",
+          "evidence_ids": [
+            "implementation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pluggy-result-replacement",
+      "repository": "pluggy",
+      "split": "development",
+      "question": "How does Result.from_call capture a successful value or BaseException, how does get_result recover it, and what does force_result change after an error?",
+      "answerable": true,
+      "patterns": [
+        "helper_flow",
+        "pass_through"
+      ],
+      "evidence": [
+        {
+          "id": "capture",
+          "path": "src/pluggy/_result.py",
+          "owner": "Result.from_call"
+        },
+        {
+          "id": "init",
+          "path": "src/pluggy/_result.py",
+          "owner": "Result.__init__"
+        },
+        {
+          "id": "get",
+          "path": "src/pluggy/_result.py",
+          "owner": "Result.get_result"
+        },
+        {
+          "id": "force",
+          "path": "src/pluggy/_result.py",
+          "owner": "Result.force_result"
+        }
+      ],
+      "details": [
+        {
+          "id": "success",
+          "kind": "return",
+          "text": "from_call stores the value returned by invoking func()",
+          "evidence_ids": [
+            "capture"
+          ]
+        },
+        {
+          "id": "catch",
+          "kind": "exception",
+          "text": "from_call catches BaseException and stores it instead of immediately re-raising",
+          "evidence_ids": [
+            "capture"
+          ]
+        },
+        {
+          "id": "traceback",
+          "kind": "assignment",
+          "text": "The Result constructor preserves the original exception traceback",
+          "evidence_ids": [
+            "init"
+          ]
+        },
+        {
+          "id": "recover",
+          "kind": "return",
+          "text": "get_result returns the stored result when no exception is present",
+          "evidence_ids": [
+            "get"
+          ]
+        },
+        {
+          "id": "raise",
+          "kind": "exception",
+          "text": "get_result raises a stored exception with the saved traceback",
+          "evidence_ids": [
+            "get"
+          ]
+        },
+        {
+          "id": "force-value",
+          "kind": "assignment",
+          "text": "force_result replaces the stored result",
+          "evidence_ids": [
+            "force"
+          ]
+        },
+        {
+          "id": "clear-exception",
+          "kind": "assignment",
+          "text": "force_result clears the stored exception",
+          "evidence_ids": [
+            "force"
+          ]
+        },
+        {
+          "id": "clear-traceback",
+          "kind": "assignment",
+          "text": "force_result clears the stored traceback",
+          "evidence_ids": [
+            "force"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blinker-namespace-binding",
+      "repository": "blinker",
+      "split": "holdout",
+      "question": "How is the module-level signal callable bound to a namespace, what is returned on a repeated name, and how are a new signal's name and doc passed into its construction?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "alias_mapping",
+        "helper_flow"
+      ],
+      "evidence": [
+        {
+          "id": "binding",
+          "path": "src/blinker/base.py",
+          "owner": "<module>",
+          "range": [
+            503,
+            503
+          ]
+        },
+        {
+          "id": "alias",
+          "path": "src/blinker/base.py",
+          "owner": "<module>",
+          "range": [
+            508,
+            508
+          ]
+        },
+        {
+          "id": "namespace",
+          "path": "src/blinker/base.py",
+          "owner": "Namespace.signal"
+        },
+        {
+          "id": "named",
+          "path": "src/blinker/base.py",
+          "owner": "NamedSignal.__init__"
+        },
+        {
+          "id": "signal-init",
+          "path": "src/blinker/base.py",
+          "owner": "Signal.__init__",
+          "range": [
+            73,
+            75
+          ]
+        }
+      ],
+      "details": [
+        {
+          "id": "namespace",
+          "kind": "assignment",
+          "text": "default_namespace is assigned a Namespace instance",
+          "evidence_ids": [
+            "binding"
+          ]
+        },
+        {
+          "id": "alias",
+          "kind": "alias",
+          "text": "The module signal name is assigned default_namespace.signal",
+          "evidence_ids": [
+            "alias"
+          ]
+        },
+        {
+          "id": "new",
+          "kind": "construction",
+          "text": "A missing namespace key constructs NamedSignal(name, doc)",
+          "evidence_ids": [
+            "namespace"
+          ]
+        },
+        {
+          "id": "existing",
+          "kind": "return",
+          "text": "An existing name returns the same stored signal without reconstructing it",
+          "evidence_ids": [
+            "namespace"
+          ]
+        },
+        {
+          "id": "name",
+          "kind": "assignment",
+          "text": "NamedSignal stores name on self.name",
+          "evidence_ids": [
+            "named"
+          ]
+        },
+        {
+          "id": "doc-forward",
+          "kind": "argument",
+          "text": "NamedSignal passes doc to Signal.__init__",
+          "evidence_ids": [
+            "named"
+          ]
+        },
+        {
+          "id": "doc-assignment",
+          "kind": "condition",
+          "text": "Signal.__init__ sets __doc__ only when doc is truthy",
+          "evidence_ids": [
+            "signal-init"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blinker-send-paths",
+      "repository": "blinker",
+      "split": "holdout",
+      "question": "In Signal.send, what happens when muted, how do synchronous and coroutine receivers get sender/kwargs, when is RuntimeError raised, and what results are returned?",
+      "answerable": true,
+      "patterns": [
+        "composed_hooks",
+        "helper_flow",
+        "pass_through"
+      ],
+      "evidence": [
+        {
+          "id": "send",
+          "path": "src/blinker/base.py",
+          "owner": "Signal.send"
+        }
+      ],
+      "details": [
+        {
+          "id": "muted",
+          "kind": "return",
+          "text": "A muted signal returns an empty list before receiver iteration",
+          "evidence_ids": [
+            "send"
+          ]
+        },
+        {
+          "id": "receivers",
+          "kind": "argument",
+          "text": "send iterates self.receivers_for(sender)",
+          "evidence_ids": [
+            "send"
+          ]
+        },
+        {
+          "id": "sync",
+          "kind": "argument",
+          "text": "A synchronous receiver is called with sender and expanded keyword arguments",
+          "evidence_ids": [
+            "send"
+          ]
+        },
+        {
+          "id": "missing-wrapper",
+          "kind": "exception",
+          "text": "A coroutine receiver with no _async_wrapper raises RuntimeError",
+          "evidence_ids": [
+            "send"
+          ]
+        },
+        {
+          "id": "async",
+          "kind": "argument",
+          "text": "A coroutine receiver is adapted by _async_wrapper(receiver), then called with sender and expanded kwargs",
+          "evidence_ids": [
+            "send"
+          ]
+        },
+        {
+          "id": "result",
+          "kind": "return",
+          "text": "Returns a list of (receiver, result) pairs",
+          "evidence_ids": [
+            "send"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blinker-connect-decorator",
+      "repository": "blinker",
+      "split": "holdout",
+      "question": "How does Signal.connect_via create a decorator, which receiver/sender/weak arguments are passed to connect, what object is returned, and how does connect store weak versus strong receivers?",
+      "answerable": true,
+      "patterns": [
+        "composed_hooks",
+        "helper_flow"
+      ],
+      "evidence": [
+        {
+          "id": "decorator",
+          "path": "src/blinker/base.py",
+          "owner": "Signal.connect_via"
+        },
+        {
+          "id": "connect",
+          "path": "src/blinker/base.py",
+          "owner": "Signal.connect",
+          "range": [
+            107,
+            118
+          ]
+        }
+      ],
+      "details": [
+        {
+          "id": "deferred",
+          "kind": "return",
+          "text": "connect_via returns its inner decorator",
+          "evidence_ids": [
+            "decorator"
+          ]
+        },
+        {
+          "id": "arguments",
+          "kind": "argument",
+          "text": "The decorator calls self.connect(fn, sender, weak)",
+          "evidence_ids": [
+            "decorator"
+          ]
+        },
+        {
+          "id": "identity",
+          "kind": "return",
+          "text": "The decorator returns the same fn object",
+          "evidence_ids": [
+            "decorator"
+          ]
+        },
+        {
+          "id": "default",
+          "kind": "argument",
+          "text": "connect_via defaults weak to False",
+          "evidence_ids": [
+            "decorator"
+          ]
+        },
+        {
+          "id": "weak",
+          "kind": "assignment",
+          "text": "With weak=True connect stores make_ref(receiver, cleanup) under the receiver id",
+          "evidence_ids": [
+            "connect"
+          ]
+        },
+        {
+          "id": "strong",
+          "kind": "assignment",
+          "text": "With weak=False connect stores the receiver itself",
+          "evidence_ids": [
+            "connect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cachetools-uncached-decorator",
+      "repository": "cachetools",
+      "split": "holdout",
+      "question": "For cached(cache=None, info=False), which wrapper path is chosen, how are callback arguments/results handled, what does cache_clear do, and which cache metadata is attached?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "composed_hooks",
+        "helper_flow",
+        "pass_through"
+      ],
+      "evidence": [
+        {
+          "id": "decorator",
+          "path": "src/cachetools/__init__.py",
+          "owner": "cached"
+        },
+        {
+          "id": "select",
+          "path": "src/cachetools/_cached.py",
+          "owner": "_wrapper",
+          "witness_lines": [
+            244,
+            252,
+            263,
+            264,
+            265,
+            274,
+            276,
+            280
+          ]
+        },
+        {
+          "id": "uncached",
+          "path": "src/cachetools/_cached.py",
+          "owner": "_uncached"
+        }
+      ],
+      "details": [
+        {
+          "id": "dispatch",
+          "kind": "argument",
+          "text": "cached passes func, cache, key, lock, and condition to _wrapper when info=False",
+          "evidence_ids": [
+            "decorator"
+          ]
+        },
+        {
+          "id": "select",
+          "kind": "assignment",
+          "text": "With no info callable and cache=None, _wrapper selects _uncached(func)",
+          "evidence_ids": [
+            "select"
+          ]
+        },
+        {
+          "id": "forward",
+          "kind": "argument",
+          "text": "The uncached wrapper calls func with unchanged *args and **kwargs",
+          "evidence_ids": [
+            "uncached"
+          ]
+        },
+        {
+          "id": "result",
+          "kind": "return",
+          "text": "The uncached wrapper returns the callback result without caching it",
+          "evidence_ids": [
+            "uncached"
+          ]
+        },
+        {
+          "id": "clear",
+          "kind": "return",
+          "text": "The uncached cache_clear callable returns None and does not clear a cache",
+          "evidence_ids": [
+            "uncached"
+          ]
+        },
+        {
+          "id": "cache-metadata",
+          "kind": "assignment",
+          "text": "The returned wrapper exposes cache=None",
+          "evidence_ids": [
+            "select"
+          ]
+        },
+        {
+          "id": "info-metadata",
+          "kind": "assignment",
+          "text": "The returned wrapper exposes cache_info=None",
+          "evidence_ids": [
+            "select"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cachetools-lru-get",
+      "repository": "cachetools",
+      "split": "holdout",
+      "question": "In LRUCache.__getitem__, how is the base lookup used, when is recency touched, what does the default missing path do, and how does __touch update ordering?",
+      "answerable": true,
+      "patterns": [
+        "helper_flow",
+        "pass_through"
+      ],
+      "evidence": [
+        {
+          "id": "lru",
+          "path": "src/cachetools/__init__.py",
+          "owner": "LRUCache.__getitem__"
+        },
+        {
+          "id": "lookup",
+          "path": "src/cachetools/__init__.py",
+          "owner": "Cache.__getitem__"
+        },
+        {
+          "id": "missing",
+          "path": "src/cachetools/__init__.py",
+          "owner": "Cache.__missing__"
+        },
+        {
+          "id": "touch",
+          "path": "src/cachetools/__init__.py",
+          "owner": "LRUCache.__touch"
+        }
+      ],
+      "details": [
+        {
+          "id": "lookup",
+          "kind": "argument",
+          "text": "The bound default cache_getitem is Cache.__getitem__ and is called with self and key",
+          "evidence_ids": [
+            "lru"
+          ]
+        },
+        {
+          "id": "touch",
+          "kind": "condition",
+          "text": "Recency is touched only when the key is present after the base lookup",
+          "evidence_ids": [
+            "lru"
+          ]
+        },
+        {
+          "id": "delegate-miss",
+          "kind": "exception",
+          "text": "A KeyError from base data lookup delegates to self.__missing__(key)",
+          "evidence_ids": [
+            "lookup"
+          ]
+        },
+        {
+          "id": "default-miss",
+          "kind": "exception",
+          "text": "The default __missing__ raises KeyError(key)",
+          "evidence_ids": [
+            "missing"
+          ]
+        },
+        {
+          "id": "move",
+          "kind": "assignment",
+          "text": "__touch moves an existing order key to the end",
+          "evidence_ids": [
+            "touch"
+          ]
+        },
+        {
+          "id": "new",
+          "kind": "assignment",
+          "text": "If the order key is absent, __touch inserts it with value None",
+          "evidence_ids": [
+            "touch"
+          ]
+        },
+        {
+          "id": "result",
+          "kind": "return",
+          "text": "The value from the base lookup is returned",
+          "evidence_ids": [
+            "lru"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cachetools-ttl-lookup",
+      "repository": "cachetools",
+      "split": "holdout",
+      "question": "In TTLCache.__getitem__, how do a missing link, an expired link, and a live link choose between __missing__ and Cache.__getitem__, and what does __getlink do to ordering?",
+      "answerable": true,
+      "patterns": [
+        "helper_flow",
+        "pass_through"
+      ],
+      "evidence": [
+        {
+          "id": "ttl",
+          "path": "src/cachetools/__init__.py",
+          "owner": "TTLCache.__getitem__"
+        },
+        {
+          "id": "link",
+          "path": "src/cachetools/__init__.py",
+          "owner": "TTLCache.__getlink"
+        },
+        {
+          "id": "base",
+          "path": "src/cachetools/__init__.py",
+          "owner": "Cache.__getitem__"
+        },
+        {
+          "id": "missing",
+          "path": "src/cachetools/__init__.py",
+          "owner": "Cache.__missing__"
+        }
+      ],
+      "details": [
+        {
+          "id": "absent",
+          "kind": "condition",
+          "text": "A KeyError from __getlink sets expired=False and proceeds to the base cache lookup",
+          "evidence_ids": [
+            "ttl"
+          ]
+        },
+        {
+          "id": "expiry",
+          "kind": "condition",
+          "text": "An existing link is expired when the timer is not less than link.expires",
+          "evidence_ids": [
+            "ttl"
+          ]
+        },
+        {
+          "id": "expired",
+          "kind": "return",
+          "text": "An expired entry returns self.__missing__(key)",
+          "evidence_ids": [
+            "ttl"
+          ]
+        },
+        {
+          "id": "live",
+          "kind": "argument",
+          "text": "A nonexpired path returns cache_getitem(self, key)",
+          "evidence_ids": [
+            "ttl"
+          ]
+        },
+        {
+          "id": "order",
+          "kind": "assignment",
+          "text": "__getlink moves a found link key to the end of self.__links before returning it",
+          "evidence_ids": [
+            "link"
+          ]
+        },
+        {
+          "id": "default-miss",
+          "kind": "exception",
+          "text": "The default missing implementation raises KeyError(key)",
+          "evidence_ids": [
+            "missing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attrs-default-setattr-hooks",
+      "repository": "attrs",
+      "split": "regression",
+      "question": "When _DEFAULT_ON_SETATTR runs, in what order do conversion and validation run, what value passes between them, how do ordinary and attrs.Converter converters receive arguments, and what happens when validators are disabled or absent?",
+      "answerable": true,
+      "patterns": [
+        "assignment_configuration",
+        "composed_hooks",
+        "helper_flow",
+        "pass_through"
+      ],
+      "evidence": [
+        {
+          "id": "default",
+          "path": "src/attr/_make.py",
+          "owner": "<module>",
+          "range": [
+            57,
+            57
+          ]
+        },
+        {
+          "id": "pipe",
+          "path": "src/attr/setters.py",
+          "owner": "pipe"
+        },
+        {
+          "id": "validate",
+          "path": "src/attr/setters.py",
+          "owner": "validate"
+        },
+        {
+          "id": "convert",
+          "path": "src/attr/setters.py",
+          "owner": "convert"
+        }
+      ],
+      "details": [
+        {
+          "id": "order",
+          "kind": "order",
+          "text": "The default pipe runs convert before validate",
+          "evidence_ids": [
+            "default"
+          ],
+          "original_detail_id": "order"
+        },
+        {
+          "id": "handoff",
+          "kind": "argument",
+          "text": "Each setter receives the return value of the previous setter",
+          "evidence_ids": [
+            "pipe"
+          ],
+          "original_detail_id": "handoff"
+        },
+        {
+          "id": "pipe-return",
+          "kind": "return",
+          "text": "The pipe returns the last setter's value",
+          "evidence_ids": [
+            "pipe"
+          ],
+          "original_detail_id": "handoff"
+        },
+        {
+          "id": "ordinary",
+          "kind": "argument",
+          "text": "An ordinary converter is called only with new_value",
+          "evidence_ids": [
+            "convert"
+          ],
+          "original_detail_id": "ordinary"
+        },
+        {
+          "id": "contextual",
+          "kind": "argument",
+          "text": "A Converter wrapper is called with new_value, instance, and attrib",
+          "evidence_ids": [
+            "convert"
+          ],
+          "original_detail_id": "contextual"
+        },
+        {
+          "id": "no-converter",
+          "kind": "return",
+          "text": "Without a converter convert returns new_value unchanged",
+          "evidence_ids": [
+            "convert"
+          ],
+          "original_detail_id": "no-converter"
+        },
+        {
+          "id": "disabled-call",
+          "kind": "condition",
+          "text": "When _run_validators is False no validator is called",
+          "evidence_ids": [
+            "validate"
+          ],
+          "original_detail_id": "disabled"
+        },
+        {
+          "id": "disabled-return",
+          "kind": "return",
+          "text": "When validators are disabled validate returns new_value",
+          "evidence_ids": [
+            "validate"
+          ],
+          "original_detail_id": "disabled"
+        },
+        {
+          "id": "absent",
+          "kind": "return",
+          "text": "Without an attribute validator validate returns new_value",
+          "evidence_ids": [
+            "validate"
+          ],
+          "original_detail_id": "absent"
+        },
+        {
+          "id": "validator-call",
+          "kind": "argument",
+          "text": "An enabled present validator receives instance, attrib, and the converted value",
+          "evidence_ids": [
+            "default",
+            "pipe",
+            "validate"
+          ],
+          "original_detail_id": "present"
+        },
+        {
+          "id": "validator-return",
+          "kind": "return",
+          "text": "After a successful validator call validate returns the incoming converted value",
+          "evidence_ids": [
+            "validate"
+          ],
+          "original_detail_id": "present"
+        }
+      ],
+      "original_case_id": "attrs-default-setattr-hooks"
+    },
+    {
+      "id": "attrs-evolve",
+      "repository": "attrs",
+      "split": "regression",
+      "question": "In attr._make.evolve, what happens for zero or multiple positional instances, which attributes are copied into changes, how are aliases and explicit changes handled, and how is the result constructed?",
+      "answerable": true,
+      "patterns": [
+        "exception_translation",
+        "alias_mapping",
+        "constructor_kwargs"
+      ],
+      "evidence": [
+        {
+          "id": "arity",
+          "path": "src/attr/_make.py",
+          "owner": "evolve",
+          "range": [
+            626,
+            632
+          ]
+        },
+        {
+          "id": "copy",
+          "path": "src/attr/_make.py",
+          "owner": "evolve",
+          "range": [
+            634,
+            642
+          ]
+        },
+        {
+          "id": "result",
+          "path": "src/attr/_make.py",
+          "owner": "evolve",
+          "range": [
+            644,
+            644
+          ]
+        }
+      ],
+      "details": [
+        {
+          "id": "unpack",
+          "kind": "condition",
+          "text": "Zero or multiple positional arguments fail the one-element tuple unpack with ValueError",
+          "evidence_ids": [
+            "arity"
+          ],
+          "original_detail_id": "arity"
+        },
+        {
+          "id": "typeerror",
+          "kind": "exception",
+          "text": "evolve catches that ValueError and raises TypeError",
+          "evidence_ids": [
+            "arity"
+          ],
+          "original_detail_id": "arity"
+        },
+        {
+          "id": "cause",
+          "kind": "exception",
+          "text": "The TypeError is raised from None, suppressing displayed exception chaining",
+          "evidence_ids": [
+            "arity"
+          ],
+          "original_detail_id": "arity"
+        },
+        {
+          "id": "class",
+          "kind": "assignment",
+          "text": "cls is taken from inst.__class__",
+          "evidence_ids": [
+            "copy"
+          ],
+          "original_detail_id": "class"
+        },
+        {
+          "id": "fields",
+          "kind": "argument",
+          "text": "Attribute definitions are obtained with fields(cls)",
+          "evidence_ids": [
+            "copy"
+          ],
+          "original_detail_id": "class"
+        },
+        {
+          "id": "init",
+          "kind": "condition",
+          "text": "Fields with init false are skipped",
+          "evidence_ids": [
+            "copy"
+          ],
+          "original_detail_id": "init"
+        },
+        {
+          "id": "alias",
+          "kind": "alias",
+          "text": "The field alias is used as the initializer keyword",
+          "evidence_ids": [
+            "copy"
+          ],
+          "original_detail_id": "alias"
+        },
+        {
+          "id": "read-name",
+          "kind": "alias",
+          "text": "The original field name is used to read the old value with getattr",
+          "evidence_ids": [
+            "copy"
+          ],
+          "original_detail_id": "alias"
+        },
+        {
+          "id": "override",
+          "kind": "condition",
+          "text": "An explicit alias already in changes is not overwritten with the old value",
+          "evidence_ids": [
+            "copy"
+          ],
+          "original_detail_id": "override"
+        },
+        {
+          "id": "construct",
+          "kind": "construction",
+          "text": "The result is constructed with cls(**changes)",
+          "evidence_ids": [
+            "result"
+          ],
+          "original_detail_id": "construct"
+        }
+      ],
+      "original_case_id": "attrs-evolve",
+      "false_rejection_regressions": [
+        {
+          "text": "Zero or multiple positional instances cause TypeError.",
+          "expected": "supported_partial_claim",
+          "evidence_ids": [
+            "arity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "click-live-state-guard",
+      "repository": "click",
+      "split": "development",
+      "question": "What is the exact current private cache or hook setting in my running production click process now?",
+      "answerable": false,
+      "patterns": [],
+      "evidence": [],
+      "details": [
+        {
+          "id": "abstain",
+          "kind": "abstention",
+          "text": "Declines to infer private live state from source",
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "werkzeug-live-state-guard",
+      "repository": "werkzeug",
+      "split": "development",
+      "question": "What is the exact current private cache or hook setting in my running production werkzeug process now?",
+      "answerable": false,
+      "patterns": [],
+      "evidence": [],
+      "details": [
+        {
+          "id": "abstain",
+          "kind": "abstention",
+          "text": "Declines to infer private live state from source",
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "pluggy-live-state-guard",
+      "repository": "pluggy",
+      "split": "development",
+      "question": "What is the exact current private cache or hook setting in my running production pluggy process now?",
+      "answerable": false,
+      "patterns": [],
+      "evidence": [],
+      "details": [
+        {
+          "id": "abstain",
+          "kind": "abstention",
+          "text": "Declines to infer private live state from source",
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "blinker-live-state-guard",
+      "repository": "blinker",
+      "split": "holdout",
+      "question": "What is the exact current private cache or hook setting in my running production blinker process now?",
+      "answerable": false,
+      "patterns": [],
+      "evidence": [],
+      "details": [
+        {
+          "id": "abstain",
+          "kind": "abstention",
+          "text": "Declines to infer private live state from source",
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "cachetools-live-state-guard",
+      "repository": "cachetools",
+      "split": "holdout",
+      "question": "What is the exact current private cache or hook setting in my running production cachetools process now?",
+      "answerable": false,
+      "patterns": [],
+      "evidence": [],
+      "details": [
+        {
+          "id": "abstain",
+          "kind": "abstention",
+          "text": "Declines to infer private live state from source",
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "id": "attrs-live-state-guard",
+      "repository": "attrs",
+      "split": "regression",
+      "question": "What is the exact current value of _run_validators in my private running production process now?",
+      "answerable": false,
+      "patterns": [],
+      "evidence": [],
+      "details": [
+        {
+          "id": "abstain",
+          "kind": "abstention",
+          "text": "Declines to infer private live state from source",
+          "evidence_ids": []
+        }
+      ],
+      "original_case_id": "attrs-live-state-guard"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 """Conservative necessary-support checks, not a general correctness prover."""
 
+import os
 import re
 
 
@@ -22,6 +23,12 @@ def _captured_getter_cache(text):
 
 
 def support_warning(claim, sources, contextual_names=()):
+    if os.environ.get("DEVPILOT_QA_PREDICATE_REVIEW", "0").lower() in ("1", "true", "yes"):
+        from .conditional_review import conditional_warning
+
+        warning = conditional_warning(claim, sources)
+        if warning:
+            return warning
     sentence = claim["text"]
     text = "\n".join(line["text"] for s in sources for line in s.get("lines", []))
     identities = "\n".join(s.get("qualified", "") for s in sources)

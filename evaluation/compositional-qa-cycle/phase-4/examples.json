@@ -1,0 +1,174 @@
+{
+  "synthetic_only": true,
+  "provider_calls": 0,
+  "semantic_support_proven": false,
+  "omitted_return": {
+    "before": {
+      "version": "source_checklist_v1",
+      "items": [
+        {
+          "id": "sc.7b3daa3b4b5af6e6",
+          "aspect_id": 1,
+          "dimension": "return",
+          "requested_detail": "What does helper return",
+          "alternative": null,
+          "source_candidates": [
+            {
+              "source_id": 1,
+              "source_identity": "synthetic-helper",
+              "snapshot": "synthetic-snapshot",
+              "path": "example.py",
+              "qualified": "example.helper",
+              "dimension": "return",
+              "witness_lines": [
+                2
+              ],
+              "statement_lines": [
+                2
+              ],
+              "expression": "value",
+              "expression_truncated": false,
+              "guards": [],
+              "guards_truncated": false,
+              "witness_sha256": "857ce5ff919a29f9293f5abd64d240d832182215410fdfc58d4300dbdf7d545a",
+              "structural_only": true,
+              "context_incomplete": false,
+              "ownership_visible": true,
+              "literal_values": []
+            }
+          ],
+          "omitted_source_candidates": 0,
+          "status": "explanation_missing",
+          "semantic_support_proven": false,
+          "review_status": "missing",
+          "repair_eligible": true,
+          "reason": "reviewed_supplied_omission",
+          "basis": [
+            {
+              "source_id": 1,
+              "start_line": 2,
+              "end_line": 2
+            }
+          ],
+          "draft_claim_indices": [],
+          "claim_indices": []
+        }
+      ],
+      "omitted_item_count": 0,
+      "source_input_truncated": false,
+      "source_excerpt_truncated": false,
+      "semantic_support_proven": false,
+      "review_status": "reviewed"
+    },
+    "after": {
+      "version": "source_checklist_v1",
+      "items": [
+        {
+          "id": "sc.7b3daa3b4b5af6e6",
+          "aspect_id": 1,
+          "dimension": "return",
+          "requested_detail": "What does helper return",
+          "alternative": null,
+          "source_candidates": [
+            {
+              "source_id": 1,
+              "source_identity": "synthetic-helper",
+              "snapshot": "synthetic-snapshot",
+              "path": "example.py",
+              "qualified": "example.helper",
+              "dimension": "return",
+              "witness_lines": [
+                2
+              ],
+              "statement_lines": [
+                2
+              ],
+              "expression": "value",
+              "expression_truncated": false,
+              "guards": [],
+              "guards_truncated": false,
+              "witness_sha256": "857ce5ff919a29f9293f5abd64d240d832182215410fdfc58d4300dbdf7d545a",
+              "structural_only": true,
+              "context_incomplete": false,
+              "ownership_visible": true,
+              "literal_values": []
+            }
+          ],
+          "omitted_source_candidates": 0,
+          "status": "supported_model_reported",
+          "semantic_support_proven": false,
+          "review_status": "covered",
+          "repair_eligible": false,
+          "reason": "reviewed_claim_explanation",
+          "basis": [
+            {
+              "source_id": 1,
+              "start_line": 2,
+              "end_line": 2
+            }
+          ],
+          "draft_claim_indices": [
+            1
+          ],
+          "claim_indices": [
+            1
+          ]
+        }
+      ],
+      "omitted_item_count": 0,
+      "source_input_truncated": false,
+      "source_excerpt_truncated": false,
+      "semantic_support_proven": false,
+      "review_status": "reviewed"
+    },
+    "retains_accepted_claim": true,
+    "dropping_accepted_claim_is_eligible": false
+  },
+  "missing_source": {
+    "version": "source_checklist_v1",
+    "items": [
+      {
+        "id": "sc.7bb29a2e13a9be0d",
+        "aspect_id": 1,
+        "dimension": "return",
+        "requested_detail": "What does absent_helper return",
+        "alternative": null,
+        "source_candidates": [],
+        "omitted_source_candidates": 0,
+        "status": "evidence_missing",
+        "semantic_support_proven": false,
+        "review_status": "unavailable",
+        "repair_eligible": false,
+        "reason": "no_supplied_witness",
+        "basis": [],
+        "draft_claim_indices": [],
+        "claim_indices": []
+      }
+    ],
+    "omitted_item_count": 0,
+    "source_input_truncated": false,
+    "source_excerpt_truncated": false,
+    "semantic_support_proven": false,
+    "review_status": "invalid_or_unavailable"
+  },
+  "exception_translation": [
+    {
+      "source_id": 1,
+      "raised": "TypeError('one value required')",
+      "caught": "ValueError",
+      "cause": "None",
+      "try_body": [
+        "value, = args"
+      ],
+      "guards": [],
+      "witness_lines": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "context_complete": true,
+      "structural_only": true
+    }
+  ]
+}

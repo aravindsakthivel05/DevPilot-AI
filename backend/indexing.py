@@ -3,7 +3,7 @@
 import json
 from collections import Counter
 
-from . import db
+from . import db, ontology
 from .config import provider_settings
 from .config_links import configuration_edges
 from .embedding_policy import eligible
@@ -52,6 +52,7 @@ def rebuild(repo_id, embeddings=False):
     symbols += extra
     edges += relationships
     chunks = repository_chunks(symbols, edges)
+    concepts = ontology.build(files, symbols, edges)
     unchanged = {
         s["id"]
         for s in symbols
@@ -61,6 +62,7 @@ def rebuild(repo_id, embeddings=False):
     # Whole replacement is transactional. Old model vectors cannot accidentally
     # remain associated with altered symbol contents.
     with db.connection() as c:
+        ontology.save(c, repo_id, repo["fingerprint"], concepts)
         c.execute("DELETE FROM edges WHERE repo_id=?", (repo_id,))
         c.execute("DELETE FROM symbols WHERE repo_id=?", (repo_id,))
         c.executemany(

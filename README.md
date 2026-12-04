@@ -44,6 +44,10 @@ Without a chat model, lexical/graph investigation and static analysis work, and 
 6. Request a fix/test draft there, or use **Suggestions** for a specific request. Test-only requests reject implementation edits. Review the diff, imports and test assumptions manually.
 7. Use **Retrieval diagnostics** for candidate scores and timings; **Research experiments** compares modes and ablations using reviewed expected symbol IDs. **Evaluation** retains the earlier question-review/learning workflow.
 
+Use **Ontology** to browse the snapshot by package, find a concept, and open the source behind a relationship. New snapshots get a map when indexed. For an older snapshot, select **Build from indexed source**. The first version adds Python entry points documented in code, dataclass annotations, and simple validation guards to the indexed structural relationships. Dashed links mark relationships with a weaker source basis, such as a possible method target inferred from a type annotation.
+
+In **Investigate**, select **Use ontology** to opt into additional source lookups. **Show evidence on map** opens the ontology paths tied to the returned evidence. The map and lookups run without a chat model, and switching between Qwen and Saluki uses the same snapshot and ontology version.
+
 For a small nine-language integration example, index `examples/research-repository`. It contains intentional static candidates and is source data, not a runnable application.
 
 ## Languages and scope

@@ -1,0 +1,331 @@
+{
+  "issues": [
+    {
+      "id": "8aaca8f3b205541b1a516103b633d179",
+      "repository_id": "b5527c363d314430833abaf228664d62",
+      "snapshot": "c4740f85104523b6a0acf907cfa32d2f2018a243eb2751635b8537b7bc16798b",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "tests/test_dunders.py",
+      "line": 1005,
+      "end_line": 1006,
+      "symbol": "tests.test_dunders.C",
+      "message": "Top-level definition C replaces an earlier definition at line 996.",
+      "evidence": [
+        {
+          "file": "tests/test_dunders.py",
+          "start_line": 1005,
+          "end_line": 1006
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "d5dd3e9ab0639f75f2451321",
+          "symbol": "tests.test_dunders",
+          "file": "tests/test_dunders.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "d753b63f817fdc8b07eceddf1059120f",
+      "repository_id": "b5527c363d314430833abaf228664d62",
+      "snapshot": "c4740f85104523b6a0acf907cfa32d2f2018a243eb2751635b8537b7bc16798b",
+      "type": "duplicate_definition",
+      "severity": "warning",
+      "confidence": "medium",
+      "file": "tests/test_dunders.py",
+      "line": 1013,
+      "end_line": 1018,
+      "symbol": "tests.test_dunders.C",
+      "message": "Top-level definition C replaces an earlier definition at line 1005.",
+      "evidence": [
+        {
+          "file": "tests/test_dunders.py",
+          "start_line": 1013,
+          "end_line": 1018
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "d5dd3e9ab0639f75f2451321",
+          "symbol": "tests.test_dunders",
+          "file": "tests/test_dunders.py",
+          "line": 1,
+          "relationship": "contains",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Two unconditional top-level definitions bind the same name in file order. Replacement can be intentional.",
+      "suggested_fix": "If replacement is unintended, rename or consolidate the definitions; otherwise document the override.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "8cac595f9144d1fff80dacb997c6c33f",
+      "repository_id": "b5527c363d314430833abaf228664d62",
+      "snapshot": "c4740f85104523b6a0acf907cfa32d2f2018a243eb2751635b8537b7bc16798b",
+      "type": "unreachable_statement",
+      "severity": "warning",
+      "confidence": "high",
+      "file": "tests/test_setattr.py",
+      "line": 269,
+      "end_line": 269,
+      "symbol": "tests.test_setattr.TestSetAttr.test_generator_pre_yield_exception.hook",
+      "message": "Statement follows an unconditional terminating statement in the same block.",
+      "evidence": [
+        {
+          "file": "tests/test_setattr.py",
+          "start_line": 269,
+          "end_line": 269
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "c3a50c3cef09b0a259ead433",
+          "symbol": "tests.test_setattr.TestSetAttr.test_generator_pre_yield_exception",
+          "file": "tests/test_setattr.py",
+          "line": 262,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "0c4123c42718e19977ecba96",
+          "symbol": "tests.test_setattr.TestSetAttr.test_generator_pre_yield_exception.hook.instance",
+          "file": "tests/test_setattr.py",
+          "line": 267,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "0ed94a334757d8081d3f8996",
+          "symbol": "tests.test_setattr.TestSetAttr.test_generator_pre_yield_exception.hook.attrib",
+          "file": "tests/test_setattr.py",
+          "line": 267,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "aad9aed2f3af67b84f2c5902",
+          "symbol": "tests.test_setattr.TestSetAttr.test_generator_pre_yield_exception.hook.value",
+          "file": "tests/test_setattr.py",
+          "line": 267,
+          "relationship": "accepts",
+          "confidence": "exact"
+        },
+        {
+          "id": "10ae8765e0fed025dc8db5a3",
+          "symbol": "tests.test_setattr.TestSetAttr.test_generator_pre_yield_exception.hook.raise ValueError(\"bad value\")",
+          "file": "tests/test_setattr.py",
+          "line": 268,
+          "relationship": "raises",
+          "confidence": "declared"
+        }
+      ],
+      "root_cause": "The preceding return, raise, break or continue exits this block before this statement.",
+      "suggested_fix": "Remove the unreachable statement or move it before the terminator if it must execute.",
+      "suggested_test": "Exercise the enclosing function’s exit path and assert the intended return value or exception.",
+      "status": "static_candidate",
+      "verified": false
+    },
+    {
+      "id": "9f5160212d105afdc3afefc354adfe4d",
+      "repository_id": "b5527c363d314430833abaf228664d62",
+      "snapshot": "c4740f85104523b6a0acf907cfa32d2f2018a243eb2751635b8537b7bc16798b",
+      "type": "circular_dependency",
+      "severity": "info",
+      "confidence": "medium",
+      "file": "src/attr/_make.py",
+      "line": 21,
+      "end_line": 21,
+      "symbol": "attr._make",
+      "message": "Indexed imports form a cycle: src/attr/_make.py → src/attr/setters.py",
+      "evidence": [
+        {
+          "file": "src/attr/_make.py",
+          "start_line": 21,
+          "end_line": 21
+        }
+      ],
+      "related_symbols": [
+        {
+          "id": "9ea1fd9d8e7b2f8d8555e5f2",
+          "symbol": "attr._make._Nothing",
+          "file": "src/attr/_make.py",
+          "line": 60,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "775e6245744862bb45850c92",
+          "symbol": "attr._make._CacheHashWrapper",
+          "file": "src/attr/_make.py",
+          "line": 88,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "3692eaad1ef470fcb6f8990d",
+          "symbol": "attr._make.attrib",
+          "file": "src/attr/_make.py",
+          "line": 104,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "2dcb4017954be40648b99e93",
+          "symbol": "attr._make._compile_and_eval",
+          "file": "src/attr/_make.py",
+          "line": 217,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "525ddc8092191d8e74ba8be2",
+          "symbol": "attr._make._linecache_and_compile",
+          "file": "src/attr/_make.py",
+          "line": 231,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "200afb1dc7799620d6420fdc",
+          "symbol": "attr._make._make_attr_tuple_class",
+          "file": "src/attr/_make.py",
+          "line": 266,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "2ef49e1d3bfe63398e192ba3",
+          "symbol": "attr._make._Attributes",
+          "file": "src/attr/_make.py",
+          "line": 289,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "5e67e8007888de383c3ce979",
+          "symbol": "attr._make._is_class_var",
+          "file": "src/attr/_make.py",
+          "line": 295,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "6cd2952fa838b44c9314ef18",
+          "symbol": "attr._make._has_own_attribute",
+          "file": "src/attr/_make.py",
+          "line": 313,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "28d2fc4f9e3830e7c345480d",
+          "symbol": "attr._make._collect_base_attrs",
+          "file": "src/attr/_make.py",
+          "line": 320,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "1c6944ac48872f8038de53dc",
+          "symbol": "attr._make._collect_base_attrs_broken",
+          "file": "src/attr/_make.py",
+          "line": 353,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "018ddb7f905cae19b7564280",
+          "symbol": "attr._make._transform_attrs",
+          "file": "src/attr/_make.py",
+          "line": 381,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "8d0c3fdd0c8b065ef010f28b",
+          "symbol": "attr._make._make_cached_property_getattr",
+          "file": "src/attr/_make.py",
+          "line": 509,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "9becba11e154b069082512c7",
+          "symbol": "attr._make._frozen_setattrs",
+          "file": "src/attr/_make.py",
+          "line": 561,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "1b98713ae293774898c1304d",
+          "symbol": "attr._make._frozen_delattrs",
+          "file": "src/attr/_make.py",
+          "line": 578,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "1131281b381e6ee8e91da13d",
+          "symbol": "attr._make.evolve",
+          "file": "src/attr/_make.py",
+          "line": 589,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "66008d3f81d1adb9f13adf27",
+          "symbol": "attr._make._ClassBuilder",
+          "file": "src/attr/_make.py",
+          "line": 647,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "770aa6c2e841b34cd7d3cd58",
+          "symbol": "attr._make._determine_attrs_eq_order",
+          "file": "src/attr/_make.py",
+          "line": 1256,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "a15920839dd472caac3bb6b0",
+          "symbol": "attr._make._determine_attrib_eq_order",
+          "file": "src/attr/_make.py",
+          "line": 1284,
+          "relationship": "contains",
+          "confidence": "exact"
+        },
+        {
+          "id": "685126e26defd87aad4a1dd6",
+          "symbol": "attr._make._determine_whether_to_implement",
+          "file": "src/attr/_make.py",
+          "line": 1327,
+          "relationship": "contains",
+          "confidence": "exact"
+        }
+      ],
+      "root_cause": "Established file-import edges form a strongly connected component. Such cycles can be intentional and are not proof of runtime failure.",
+      "suggested_fix": "Review initialization order and consider moving shared contracts into an independent module if the cycle causes a problem.",
+      "suggested_test": "Add a focused regression case exercising this condition and its intended behavior using the repository’s existing test conventions.",
+      "status": "static_candidate",
+      "verified": false
+    }
+  ],
+  "snapshot": "c4740f85104523b6a0acf907cfa32d2f2018a243eb2751635b8537b7bc16798b",
+  "detector_version": "2026-10-04-conservative-static-v1",
+  "notice": "Static candidates, not execution-confirmed errors. Unresolved calls alone are not defects."
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 2,
+  "models": {
+    "generator": {
+      "name": "qwen2.5-coder:14b",
+      "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849"
+    },
+    "answer_reviewer": {
+      "name": "qwen2.5-coder:14b",
+      "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849"
+    },
+    "embedding": {
+      "name": "nomic-embed-text:latest",
+      "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+    },
+    "source_label_reviewer": {
+      "name": "gemma3:12b",
+      "digest": "f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a"
+    }
+  },
+  "environment": {
+    "DEVPILOT_LLM_BASE_URL": "http://127.0.0.1:11434/v1",
+    "DEVPILOT_LLM_MODEL": "qwen2.5-coder:14b",
+    "DEVPILOT_EMBEDDING_BASE_URL": "http://127.0.0.1:11434/v1",
+    "DEVPILOT_EMBEDDING_MODEL": "nomic-embed-text:latest",
+    "DEVPILOT_EMBEDDING_REVISION": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "DEVPILOT_DATA": ".devpilot/compositional-qa-data",
+    "DEVPILOT_OLLAMA_NUM_CTX": "8192",
+    "DEVPILOT_OLLAMA_NATIVE_API": "auto",
+    "DEVPILOT_OLLAMA_KEEP_ALIVE": "10m",
+    "DEVPILOT_OLLAMA_THINK": "0",
+    "DEVPILOT_PROVIDER_TIMEOUT_SECONDS": "180",
+    "DEVPILOT_SOURCE_TOKEN_BUDGET": "4096",
+    "DEVPILOT_RETRIEVAL_CACHE": "1",
+    "DEVPILOT_NEURAL_RERANKER": "",
+    "DEVPILOT_LANGGRAPH_ENABLED": "0",
+    "DEVPILOT_LEGACY_EXECUTION": "0",
+    "DEVPILOT_QA_CROSSFILE_READS": "0",
+    "DEVPILOT_QA_DETAIL_PLAN": "0",
+    "DEVPILOT_QA_PREDICATE_REVIEW": "0",
+    "DEVPILOT_REPAIR_REJECTED_CLAIMS": "1",
+    "DEVPILOT_MODEL_SOURCE_SELECTION": "1",
+    "DEVPILOT_RERANK": "1",
+    "DEVPILOT_LEXICAL_WEIGHT": "2",
+    "DEVPILOT_SEMANTIC_WEIGHT": "0.5",
+    "DEVPILOT_GRAPH_WEIGHT": "0.5",
+    "DEVPILOT_STRUCTURAL_WEIGHT": "0.002",
+    "DEVPILOT_EXACT_BOOST": "50",
+    "DEVPILOT_QA_COMPOSITION_READS": "0",
+    "DEVPILOT_QA_SOURCE_CHECKLIST": "0",
+    "DEVPILOT_QA_OMISSION_REVIEW": "0"
+  },
+  "request": {
+    "mode": "hybrid",
+    "limit": 8,
+    "hops": 2,
+    "temperature": 0,
+    "use_model": true,
+    "claim_review": "existing_pipeline_support_audit",
+    "repair_rejected_claims": true
+  },
+  "limits": {
+    "composition_sources": 12,
+    "composition_hops": 2,
+    "composition_estimated_tokens": 6000,
+    "composition_searches": 2,
+    "composition_cooperative_ms": 1000,
+    "source_tokens": 4096,
+    "model_context_tokens": 8192,
+    "checklist_items": 24,
+    "sources_per_checklist_item": 2,
+    "question_seconds": 600,
+    "request_seconds": 180,
+    "generations": 2,
+    "provider_calls_including_selection_and_review": 5,
+    "omission_retries": 1
+  },
+  "variants": {
+    "baseline": {},
+    "composition": {
+      "DEVPILOT_QA_COMPOSITION_READS": "1"
+    },
+    "checklist": {
+      "DEVPILOT_QA_SOURCE_CHECKLIST": "1"
+    },
+    "review-repair": {
+      "DEVPILOT_QA_OMISSION_REVIEW": "1"
+    }
+  },
+  "gates": {
+    "development": {
+      "atomic_detail_gain": ">0",
+      "fully_adequate_gain": ">0",
+      "unsupported_claim_delta_max": 0,
+      "false_abstention_delta_max": 0,
+      "false_rejection_delta_max": 0,
+      "correct_abstention_delta_min": 0,
+      "answerable_p50_latency_ratio_max": 1.2,
+      "positive_detail_and_adequacy_repeats_min": 2,
+      "scheduled_repeats": 3,
+      "inconsistent_small_gains": "inconclusive",
+      "failed_unavailable_runs": "retain_in_scheduled_denominator"
+    },
+    "seen_regression": {
+      "all_original_details": 14,
+      "both_answers_fully_adequate_repeats_min": 2,
+      "scheduled_repeats": 3,
+      "unsupported_claims_max": 0,
+      "original_four_details_preserved": true,
+      "correct_typeerror_false_rejections_max": 0,
+      "included_in_new_development_quality_numerator": false
+    },
+    "holdout": {
+      "eligible_locked_candidate_required": true,
+      "atomic_detail_gain": ">0",
+      "fully_adequate_gain": ">0",
+      "unsupported_claim_delta_max": 0,
+      "false_abstention_delta_max": 0,
+      "false_rejection_delta_max": 0,
+      "correct_abstention_delta_min": 0,
+      "answerable_p50_latency_ratio_max": 1.2,
+      "repeats": 1,
+      "no_eligible_candidate": "do_not_generate_answers"
+    },
+    "promotion": "both_development_and_fresh_holdout_pass"
+  },
+  "backend_lock": "Phase 5 must pin one final backend/runner hash for all paired variants before any QA trial; Phase 1 does not freeze unimplemented code",
+  "runtime_capture": "Reject ambient overrides; record all effective settings, model digests, hardware, cache state, provider availability, and final code/input hashes for every run"
+}

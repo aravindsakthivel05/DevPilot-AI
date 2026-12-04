@@ -1,0 +1,14 @@
+{
+  "evaluation/qa-quality-2026-10-16/case-freeze.json": "ddeac18e2be5ce2bf7f1459fec60a2a321069992f7a2790d92d6dfb29ed80a8b",
+  "evaluation/qa-quality-2026-10-16/comparison-manifest.json": "6ebf3e1815e5d78e30edf9778c02edd1f158608e748a539f50ffc69f40f594a0",
+  "evaluation/qa-quality-2026-10-16/holdout/qa-cases.json": "ebb056774011b7c76d489b5424e75f7446072f1e3f203fec2992a1d98e820890",
+  "evaluation/qa-quality-2026-10-16/holdout/snapshots.json": "2aaeaec314e908ab1d8dff6fb88712b93d8292890127e20b7d275fac1e872b26",
+  "evaluation/qa-quality-2026-10-16/holdout/assessment-lock.json": "7189d55b912fcd541d376e1d65e075bda888ac3604de5e4704dde27a2e397922",
+  "evaluation/qa-quality-2026-10-16/holdout/decision.json": "5cb31918fb8a8bfb64cbbe73d033b4f3b2632c57ccefc155e22a7c59f6232c8b",
+  "evaluation/qa-quality-2026-10-16/holdout/baseline/results.json": "cc4705de1183dcf35c52f6bb345c34a3aa8c441a4a8c9aa23cbce53a07c25ee7",
+  "evaluation/qa-quality-2026-10-16/holdout/baseline/source-review.json": "cfd3011accbe9c8a6a73c9d12ffc028ed824afc8ef0aeb27716f254497e0fef4",
+  "evaluation/qa-quality-2026-10-16/holdout/baseline/summary.json": "8e92ea8e81f0664ba71f3c61c0f23f91d645a106e46a209637105d1819021df4",
+  "evaluation/qa-quality-2026-10-16/holdout/predicate-review/results.json": "dedc3eb7e5fe1d4210daa6004fc3c1e66b0a12fd6a4c47d88b296963c94529e2",
+  "evaluation/qa-quality-2026-10-16/holdout/predicate-review/source-review.json": "25187884f402e6585e74f43af524b3c28b3116aedf5b3544f7f02eac4778daa4",
+  "evaluation/qa-quality-2026-10-16/holdout/predicate-review/summary.json": "ce42d878e7f89cc444d026a9063b73cdca834cf1aa2575f3af1c900a333b003c"
+}

@@ -1,0 +1,120 @@
+{
+  "fixture": "illustrative source-derived diagnostic; not a scored model answer",
+  "detail_status": [
+    {
+      "requirement_id": "a1.core",
+      "aspect_id": 1,
+      "dimension": "core",
+      "requested_detail": "Which conditions raise RuntimeError versus NetworkXUnfeasible in topological_generations",
+      "alternatives": [
+        "Which conditions raise RuntimeError",
+        "NetworkXUnfeasible in topological_generations"
+      ],
+      "source_candidates": [
+        {
+          "source_id": 1,
+          "path": "networkx/algorithms/dag.py",
+          "qualified": "networkx.algorithms.dag.topological_generations",
+          "inspect_lines": []
+        }
+      ],
+      "status": "candidate_sources",
+      "semantic_support_proven": false,
+      "answer_status": "covered_model_reported",
+      "claim_indices": [
+        0
+      ]
+    },
+    {
+      "requirement_id": "a1.conditions",
+      "aspect_id": 1,
+      "dimension": "conditions",
+      "requested_detail": "State exact conditions and alternatives; include negation and enclosing guards.",
+      "alternatives": [
+        "Which conditions raise RuntimeError",
+        "NetworkXUnfeasible in topological_generations"
+      ],
+      "source_candidates": [
+        {
+          "source_id": 1,
+          "path": "networkx/algorithms/dag.py",
+          "qualified": "networkx.algorithms.dag.topological_generations",
+          "inspect_lines": [
+            {
+              "line": 291,
+              "text": "if node not in G:"
+            },
+            {
+              "line": 293,
+              "text": "if indegree_map:"
+            }
+          ]
+        }
+      ],
+      "status": "candidate_sources",
+      "semantic_support_proven": false,
+      "answer_status": "unresolved",
+      "claim_indices": []
+    },
+    {
+      "requirement_id": "a1.errors",
+      "aspect_id": 1,
+      "dimension": "errors",
+      "requested_detail": "For each requested error or cleanup path, state its precise trigger and chaining; an error message is not the trigger.",
+      "alternatives": [
+        "Which conditions raise RuntimeError",
+        "NetworkXUnfeasible in topological_generations"
+      ],
+      "source_candidates": [
+        {
+          "source_id": 1,
+          "path": "networkx/algorithms/dag.py",
+          "qualified": "networkx.algorithms.dag.topological_generations",
+          "inspect_lines": [
+            {
+              "line": 292,
+              "text": "raise RuntimeError('Graph changed during iteration')"
+            },
+            {
+              "line": 294,
+              "text": "raise NetworkXUnfeasible('Graph contains a cycle or graph changed')"
+            }
+          ]
+        }
+      ],
+      "status": "candidate_sources",
+      "semantic_support_proven": false,
+      "answer_status": "unresolved",
+      "claim_indices": []
+    }
+  ],
+  "generation_diagnostics": {
+    "attempts": [
+      {
+        "claim_audit": {
+          "factual_support_proven": false,
+          "deterministic_guard_rejections": [
+            1
+          ],
+          "decisions": [
+            {
+              "claim_index": 1,
+              "verdict": "uncertain",
+              "reason": "The stated NetworkXUnfeasible trigger omits the cited executable guard; an error message or general event is not the predicate."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "claims": [
+    {
+      "text": "The function yields generation lists.",
+      "status": "supported"
+    },
+    {
+      "text": "Some requested details were not established by the cited source; supported details remain available.",
+      "status": "insufficient_evidence"
+    }
+  ]
+}

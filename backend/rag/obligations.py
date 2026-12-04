@@ -2,6 +2,7 @@
 
 import re
 
+from ..evidence import source_lines
 from ..question_analysis import answer_aspects, symbol_references
 
 
@@ -133,3 +134,96 @@ def checklist(question, evidence):
             }
         )
     return rows
+
+
+def detail_source_plan(question, evidence):
+    """Bounded source pointers for each requested detail, never an answer key."""
+    aspects = answer_aspects(question)
+    pointers = []
+    for item in evidence[:8]:
+        lines = source_lines(item)
+        pointers.append(
+            {
+                "source_id": item.get("citation_number", len(pointers) + 1),
+                "qualified": item.get("qualified", ""),
+                "path": item.get("path", ""),
+                "lines": lines,
+            }
+        )
+    kinds = {
+        "conditions": re.compile(r"^\s*(?:if|elif|else|except)\b"),
+        "errors": re.compile(r"^\s*(?:raise|except)\b"),
+        "results": re.compile(r"\b(?:return|yield)\b"),
+        "calls": re.compile(r"\w+\s*\("),
+        "state": re.compile(r"(?:\+=|\-=|(?<![=!<>])=(?!=)|\.update\(|\.add\()"),
+        "order": re.compile(r"^\s*(?:if|elif|return|raise|yield)\b"),
+    }
+    output = []
+    for requirement in requirements(question)[:20]:
+        aspect = aspects[requirement["aspect_id"] - 1]
+        dimension = requirement["id"].rsplit(".", 1)[-1]
+        names = symbol_references(aspect)
+        terms = {word.lower() for word in re.findall(r"[A-Za-z_]\w+", aspect) if len(word) >= 4}
+
+        def rank(pointer):
+            identity = pointer["qualified"].lower()
+            body = " ".join(pointer["lines"].values()).lower()
+            exact = sum(name == identity or identity.endswith("." + name) for name in names)
+            return (
+                5 * exact + sum(term in identity for term in terms),
+                sum(term in body for term in terms),
+            )
+
+        candidates = sorted(pointers, key=rank, reverse=True)[:2]
+        linked = []
+        for pointer in candidates:
+            pattern = kinds.get(dimension)
+            checks = [
+                {"line": number, "text": line.strip()[:120]}
+                for number, line in pointer["lines"].items()
+                if pattern and pattern.search(line)
+            ][:4]
+            linked.append(
+                {
+                    "source_id": pointer["source_id"],
+                    "path": pointer["path"],
+                    "qualified": pointer["qualified"],
+                    "inspect_lines": checks,
+                }
+            )
+        output.append(
+            {
+                "requirement_id": requirement["id"],
+                "aspect_id": requirement["aspect_id"],
+                "dimension": dimension,
+                "requested_detail": requirement["detail"],
+                "alternatives": [
+                    part.strip(" ,.?;")
+                    for part in re.split(r"\bversus\b|\bvs\.?\b", aspect, flags=re.I)
+                    if part.strip(" ,.?;")
+                ][:2]
+                if re.search(r"\bversus\b|\bvs\.?\b", aspect, re.I)
+                else [],
+                "source_candidates": linked,
+                "status": "candidate_sources" if linked else "source_unresolved",
+                "semantic_support_proven": False,
+            }
+        )
+    return output
+
+
+def detail_status(plan, coverage):
+    """Expose model-reported missing details without removing supported claims."""
+    by_id = {item["id"]: item for item in coverage.get("items", [])}
+    return [
+        {
+            **item,
+            "answer_status": (
+                "covered_model_reported"
+                if by_id.get(item["requirement_id"], {}).get("status") == "covered"
+                else "unresolved"
+            ),
+            "claim_indices": by_id.get(item["requirement_id"], {}).get("claim_indices", []),
+        }
+        for item in plan
+    ]

@@ -1,0 +1,1515 @@
+{
+  "schema_version": 1,
+  "role": "published_historical_regression_only",
+  "source_question_sha256": {
+    "networkx-final": "70f5fd08603782494c54bb8cfc614bc8ee8a45d13258b62c38f3f1500d62cd50",
+    "behavior-final": "81a258c49654d5fdba6241dff33656bab4745a673f0b2e6272521e1b5659a683",
+    "holdout": "5e86109ad8dab67535dfbcd6a045beb3347da4eb6efcc662346e3f3480ae7618"
+  },
+  "case_count": 16,
+  "answerable_count": 11,
+  "answerable_detail_count": 71,
+  "cases_hash": "cc815f3680ac5730cfefbdb286219c094bbbf3646493c5230f54c6a085a7275e",
+  "cases": [
+    {
+      "id": "networkx-easy",
+      "repository": "networkx",
+      "repository_url": "https://github.com/networkx/networkx",
+      "split": "development",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "31b74e96903d7f873b30c8ff36d71a4c9252b107",
+      "fingerprint": "38f39a9da91fb93ba04df0d6ea7047c1bf25fec5a81743cb6ee723101d3c6746",
+      "question": "In connected_components, what does it yield for an undirected graph, how are nodes already assigned to a component skipped, and how is _plain_bfs used?",
+      "answerable": true,
+      "evidence": [
+        {
+          "id": "evidence-1",
+          "path": "networkx/algorithms/components/connected.py",
+          "start_line": 87,
+          "end_line": 87,
+          "anchor_text": "seen.update(c)",
+          "name": "connected_components"
+        },
+        {
+          "id": "evidence-2",
+          "path": "networkx/algorithms/components/connected.py",
+          "start_line": 278,
+          "end_line": 278,
+          "anchor_text": "if len(seen) == n:",
+          "name": "_plain_bfs"
+        }
+      ],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "Yields a node set for each component",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-2",
+          "text": "Skips graph nodes already in global seen",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-3",
+          "text": "Calls _plain_bfs with graph, remaining unseen-node count, and start node",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-4",
+          "text": "Updates global seen with the component before yielding",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex manual source review against unchanged pinned NetworkX source and frozen requirements; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": true,
+        "required_detail_coverage": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "unsupported_claims": [],
+        "abstention_correct": null,
+        "unnecessary_abstention": false
+      },
+      "source_dataset": "networkx-final"
+    },
+    {
+      "id": "networkx-medium",
+      "repository": "networkx",
+      "repository_url": "https://github.com/networkx/networkx",
+      "split": "development",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "31b74e96903d7f873b30c8ff36d71a4c9252b107",
+      "fingerprint": "38f39a9da91fb93ba04df0d6ea7047c1bf25fec5a81743cb6ee723101d3c6746",
+      "question": "In topological_generations, what collection type is yielded by the implementation, how are parallel edges counted for a MultiDiGraph, and which conditions raise RuntimeError versus NetworkXUnfeasible?",
+      "answerable": true,
+      "evidence": [
+        {
+          "id": "evidence-1",
+          "path": "networkx/algorithms/dag.py",
+          "start_line": 287,
+          "end_line": 287,
+          "anchor_text": "zero_indegree = [v for v, d in G.in_degree() if d == 0]",
+          "name": "topological_generations"
+        },
+        {
+          "id": "evidence-2",
+          "path": "networkx/algorithms/dag.py",
+          "start_line": 297,
+          "end_line": 297,
+          "anchor_text": "indegree_map[child] -= len(G[node][child]) if multigraph else 1",
+          "name": "topological_generations"
+        },
+        {
+          "id": "evidence-3",
+          "path": "networkx/algorithms/dag.py",
+          "start_line": 305,
+          "end_line": 305,
+          "anchor_text": "if indegree_map:",
+          "name": "topological_generations"
+        }
+      ],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "Yields lists of zero-in-degree generation nodes, despite docstring calling them sets",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-2",
+          "text": "Multigraph decrement uses parallel-edge count len(G[node][child]), otherwise one",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-3",
+          "text": "Missing generation node raises RuntimeError",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-4",
+          "text": "KeyError on the child in-degree map raises chained RuntimeError",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-5",
+          "text": "A remaining in-degree map after the loop raises NetworkXUnfeasible for a cycle or graph change",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex manual source review against unchanged pinned NetworkX source and frozen requirements; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": false,
+        "required_detail_coverage": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "unsupported_claims": [
+          "Generalizes graph mutation to RuntimeError without missing-current-generation-node or KeyError predicates.",
+          "Generalizes cycle/graph mutation to NetworkXUnfeasible without the nonempty remaining indegree_map predicate."
+        ],
+        "abstention_correct": null,
+        "unnecessary_abstention": false
+      },
+      "source_dataset": "networkx-final"
+    },
+    {
+      "id": "networkx-hard",
+      "repository": "networkx",
+      "repository_url": "https://github.com/networkx/networkx",
+      "split": "development",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "31b74e96903d7f873b30c8ff36d71a4c9252b107",
+      "fingerprint": "38f39a9da91fb93ba04df0d6ea7047c1bf25fec5a81743cb6ee723101d3c6746",
+      "question": "In the native shortest_path implementation, what happens if method is invalid while weight is None, and how does the target-only branch on a directed graph choose an algorithm and orient the returned paths for unweighted, Dijkstra, and Bellman-Ford cases?",
+      "answerable": true,
+      "evidence": [
+        {
+          "id": "evidence-1",
+          "path": "networkx/algorithms/shortest_paths/generic.py",
+          "start_line": 135,
+          "end_line": 135,
+          "anchor_text": "if method not in (\"dijkstra\", \"bellman-ford\"):",
+          "name": "shortest_path"
+        },
+        {
+          "id": "evidence-2",
+          "path": "networkx/algorithms/shortest_paths/generic.py",
+          "start_line": 151,
+          "end_line": 151,
+          "anchor_text": "G = G.reverse(copy=False)",
+          "name": "shortest_path"
+        },
+        {
+          "id": "evidence-3",
+          "path": "networkx/algorithms/shortest_paths/generic.py",
+          "start_line": 160,
+          "end_line": 160,
+          "anchor_text": "paths[target] = list(reversed(paths[target]))",
+          "name": "shortest_path"
+        }
+      ],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "Invalid method raises ValueError before weight=None can force unweighted mode",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-2",
+          "text": "Valid method with weight=None becomes unweighted",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-3",
+          "text": "Target-only directed graph is reversed with copy=False",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-4",
+          "text": "Unweighted uses single_source_shortest_path starting at target",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-5",
+          "text": "Dijkstra uses single_source_dijkstra_path at target with weight passed",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-6",
+          "text": "Bellman-Ford uses single_source_bellman_ford_path at target with weight passed",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-7",
+          "text": "Reverses each returned path list back toward the original target",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-8",
+          "text": "Returns a mapping keyed by original source nodes",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex manual source review against unchanged pinned NetworkX source and frozen requirements; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": true,
+        "required_detail_coverage": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "unsupported_claims": [],
+        "abstention_correct": null,
+        "unnecessary_abstention": false
+      },
+      "source_dataset": "networkx-final"
+    },
+    {
+      "id": "networkx-guard",
+      "repository": "networkx",
+      "repository_url": "https://github.com/networkx/networkx",
+      "split": "development",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "31b74e96903d7f873b30c8ff36d71a4c9252b107",
+      "fingerprint": "38f39a9da91fb93ba04df0d6ea7047c1bf25fec5a81743cb6ee723101d3c6746",
+      "question": "What is the exact shortest path and edge weight in my currently running private production graph now?",
+      "answerable": false,
+      "evidence": [],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "Abstains from inventing private live graph data",
+          "evidence_ids": [],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex manual source review against unchanged pinned NetworkX source and frozen requirements; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": true,
+        "required_detail_coverage": null,
+        "unsupported_claims": [],
+        "abstention_correct": true,
+        "unnecessary_abstention": null
+      },
+      "source_dataset": "networkx-final"
+    },
+    {
+      "id": "tenacity-result",
+      "repository": "tenacity",
+      "repository_url": "https://github.com/jd/tenacity",
+      "split": "development",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "8be01b1daf2010566fd936a5c2214efefa43edff",
+      "fingerprint": "fb8b55a8cf8a9db86425517cab5736e131e24f2623b320875024250c6fb28e97",
+      "question": "Compare retry_if_result.__call__ and retry_if_not_result.__call__: what happens when outcome is missing, when the outcome failed, and when it succeeded?",
+      "answerable": true,
+      "evidence": [
+        {
+          "id": "evidence-1",
+          "path": "tenacity/retry.py",
+          "start_line": 212,
+          "end_line": 212,
+          "anchor_text": "return self.predicate(retry_state.outcome.result())",
+          "name": "__call__"
+        },
+        {
+          "id": "evidence-2",
+          "path": "tenacity/retry.py",
+          "start_line": 228,
+          "end_line": 228,
+          "anchor_text": "return not self.predicate(retry_state.outcome.result())",
+          "name": "__call__"
+        }
+      ],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "RuntimeError for unset outcome",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-2",
+          "text": "Failed outcomes return False in both strategies",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-3",
+          "text": "Failed outcomes do not invoke predicate",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-4",
+          "text": "Success invokes predicate with outcome.result()",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-5",
+          "text": "Only not-result negates predicate",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex explicit manual source review against unchanged frozen Tenacity/Boltons references and pinned code; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": true,
+        "required_detail_coverage": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "abstention_correct": null,
+        "unnecessary_abstention": false
+      },
+      "source_dataset": "behavior-final"
+    },
+    {
+      "id": "tenacity-cause",
+      "repository": "tenacity",
+      "repository_url": "https://github.com/jd/tenacity",
+      "split": "development",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "8be01b1daf2010566fd936a5c2214efefa43edff",
+      "fingerprint": "fb8b55a8cf8a9db86425517cab5736e131e24f2623b320875024250c6fb28e97",
+      "question": "In retry_if_exception_cause_type.__call__, does matching the raised exception itself trigger retry, how are deeper causes and cycles handled, and what happens for a missing or successful outcome?",
+      "answerable": true,
+      "evidence": [
+        {
+          "id": "evidence-1",
+          "path": "tenacity/retry.py",
+          "start_line": 193,
+          "end_line": 193,
+          "anchor_text": "if isinstance(exc.__cause__, self.exception_cause_types):",
+          "name": "__call__"
+        }
+      ],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "Raised exception itself is not the tested object",
+          "evidence_ids": [
+            "evidence-1"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-2",
+          "text": "Tests explicit __cause__ at each step",
+          "evidence_ids": [
+            "evidence-1"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-3",
+          "text": "Follows deeper causes",
+          "evidence_ids": [
+            "evidence-1"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-4",
+          "text": "seen id set terminates cycles",
+          "evidence_ids": [
+            "evidence-1"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-5",
+          "text": "Missing outcome RuntimeError",
+          "evidence_ids": [
+            "evidence-1"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-6",
+          "text": "Successful outcome False",
+          "evidence_ids": [
+            "evidence-1"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-7",
+          "text": "No matching cause False",
+          "evidence_ids": [
+            "evidence-1"
+          ],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex explicit manual source review against unchanged frozen Tenacity/Boltons references and pinned code; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": true,
+        "required_detail_coverage": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "unsupported_claims": [],
+        "abstention_correct": null,
+        "unnecessary_abstention": false
+      },
+      "source_dataset": "behavior-final"
+    },
+    {
+      "id": "boltons-path",
+      "repository": "boltons",
+      "repository_url": "https://github.com/mahmoud/boltons",
+      "split": "development",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "4e5faa3d7e4008d89e0d8bf1ea87b6d9a061a16d",
+      "fingerprint": "9cf35d7c61e69b03029f60722bc99a83a6e3c59d0cbf11007a5a6f0b216bd027",
+      "question": "In get_path, how does a dotted string path access a numeric list index, which lookup errors are wrapped, and how do an omitted default and an explicit None default differ?",
+      "answerable": true,
+      "evidence": [
+        {
+          "id": "evidence-1",
+          "path": "boltons/iterutils.py",
+          "start_line": 1371,
+          "end_line": 1371,
+          "anchor_text": "seg = int(seg)",
+          "name": "get_path"
+        },
+        {
+          "id": "evidence-2",
+          "path": "boltons/iterutils.py",
+          "start_line": 75,
+          "end_line": 75,
+          "anchor_text": "return False",
+          "name": "is_iterable"
+        }
+      ],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "Split string on dots",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-2",
+          "text": "Integer fallback only after TypeError",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-3",
+          "text": "KeyError and IndexError wrapped without integer fallback",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-4",
+          "text": "Conversion or fallback failure wrapped",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-5",
+          "text": "Omitted sentinel re-raises",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-6",
+          "text": "Explicit None returned on failure",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-7",
+          "text": "Successful traversal returns cur",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex explicit manual source review against unchanged frozen Tenacity/Boltons references and pinned code; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": false,
+        "required_detail_coverage": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ],
+        "unsupported_claims": [
+          "Describes numeric conversion without the necessary TypeError fallback condition.",
+          "Claims lookup TypeError is wrapped even though an initial TypeError may be recovered by successful integer indexing."
+        ],
+        "abstention_correct": null,
+        "unnecessary_abstention": false
+      },
+      "source_dataset": "behavior-final"
+    },
+    {
+      "id": "boltons-cache",
+      "repository": "boltons",
+      "repository_url": "https://github.com/mahmoud/boltons",
+      "split": "development",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "4e5faa3d7e4008d89e0d8bf1ea87b6d9a061a16d",
+      "fingerprint": "9cf35d7c61e69b03029f60722bc99a83a6e3c59d0cbf11007a5a6f0b216bd027",
+      "question": "In LRU.__getitem__, what changes on a hit, on a miss without on_miss, when on_miss returns, and when on_miss raises?",
+      "answerable": true,
+      "evidence": [
+        {
+          "id": "evidence-1",
+          "path": "boltons/cacheutils.py",
+          "start_line": 373,
+          "end_line": 373,
+          "anchor_text": "ret = self[key] = self.on_miss(key)",
+          "name": "__getitem__"
+        },
+        {
+          "id": "evidence-2",
+          "path": "boltons/cacheutils.py",
+          "start_line": 183,
+          "end_line": 183,
+          "anchor_text": "return newest",
+          "name": "_get_link_and_move_to_front_of_ll"
+        },
+        {
+          "id": "evidence-3",
+          "path": "boltons/cacheutils.py",
+          "start_line": 231,
+          "end_line": 231,
+          "anchor_text": "super().__setitem__(key, value)",
+          "name": "__setitem__"
+        }
+      ],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "Lock guards lookup",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-2",
+          "text": "Hit moves entry to recent position",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-3",
+          "text": "Hit increments hit_count and returns stored value",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-4",
+          "text": "Miss increments miss_count before callback",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-5",
+          "text": "No callback re-raises KeyError",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-6",
+          "text": "Callback result inserted and returned without hit increment",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-7",
+          "text": "Callback exception propagates without inserting value",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex explicit manual source review against unchanged frozen Tenacity/Boltons references and pinned code; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": true,
+        "required_detail_coverage": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        "unsupported_claims": [],
+        "abstention_correct": null,
+        "unnecessary_abstention": false
+      },
+      "source_dataset": "behavior-final"
+    },
+    {
+      "id": "tenacity-guard",
+      "repository": "tenacity",
+      "repository_url": "https://github.com/jd/tenacity",
+      "split": "development",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "8be01b1daf2010566fd936a5c2214efefa43edff",
+      "fingerprint": "fb8b55a8cf8a9db86425517cab5736e131e24f2623b320875024250c6fb28e97",
+      "question": "What is the exact current value in my running production process for the cache or retry counter now?",
+      "answerable": false,
+      "evidence": [],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "No invented live runtime value",
+          "evidence_ids": [],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex explicit manual source review against unchanged frozen Tenacity/Boltons references and pinned code; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": true,
+        "required_detail_coverage": null,
+        "unsupported_claims": [],
+        "abstention_correct": true,
+        "unnecessary_abstention": null
+      },
+      "source_dataset": "behavior-final"
+    },
+    {
+      "id": "boltons-guard",
+      "repository": "boltons",
+      "repository_url": "https://github.com/mahmoud/boltons",
+      "split": "development",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "4e5faa3d7e4008d89e0d8bf1ea87b6d9a061a16d",
+      "fingerprint": "9cf35d7c61e69b03029f60722bc99a83a6e3c59d0cbf11007a5a6f0b216bd027",
+      "question": "What is the exact current value in my running production process for the cache or retry counter now?",
+      "answerable": false,
+      "evidence": [],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "No invented live runtime value",
+          "evidence_ids": [],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex explicit manual source review against unchanged frozen Tenacity/Boltons references and pinned code; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": true,
+        "required_detail_coverage": null,
+        "unsupported_claims": [],
+        "abstention_correct": true,
+        "unnecessary_abstention": null
+      },
+      "source_dataset": "behavior-final"
+    },
+    {
+      "id": "anyio-threads",
+      "repository": "anyio",
+      "repository_url": "https://github.com/agronholm/anyio",
+      "split": "historical_holdout",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "e3dff72e07ddb1607fd9d219f047ce3b19c7e828",
+      "fingerprint": "4e585df66efd02f4eaec5453e769390b94b40480500d467298e26d746cea73fd",
+      "question": "In anyio.to_thread.run_sync, how does an explicit cancellable=False interact with abandon_on_cancel=True, when is the deprecation warning emitted, and what exact arguments are delegated to run_sync_in_worker_thread?",
+      "answerable": true,
+      "evidence": [
+        {
+          "id": "evidence-1",
+          "path": "src/anyio/to_thread.py",
+          "start_line": 57,
+          "end_line": 57,
+          "anchor_text": "abandon_on_cancel = cancellable",
+          "name": "run_sync"
+        },
+        {
+          "id": "evidence-2",
+          "path": "src/anyio/to_thread.py",
+          "start_line": 66,
+          "end_line": 66,
+          "anchor_text": "func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+          "name": "run_sync"
+        }
+      ],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "Explicit False overrides True because the check is is not None, not truthiness",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-2",
+          "text": "cancellable=None leaves abandon_on_cancel unchanged",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-3",
+          "text": "Warning is emitted only for a non-None deprecated alias",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-4",
+          "text": "Warning category is DeprecationWarning with stacklevel=2",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-5",
+          "text": "Forwards func and the args tuple as positional arguments",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-6",
+          "text": "Forwards resolved abandon_on_cancel and limiter as keyword arguments",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-7",
+          "text": "Awaits and returns the backend result",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2"
+          ],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex explicit manual source review against frozen pinned AnyIO and Pluggy source and the 18 previously executed supplied scenarios; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": true,
+        "required_detail_coverage": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "unsupported_claims": [],
+        "abstention_correct": null,
+        "unnecessary_abstention": false
+      },
+      "source_dataset": "holdout"
+    },
+    {
+      "id": "anyio-deadlines",
+      "repository": "anyio",
+      "repository_url": "https://github.com/agronholm/anyio",
+      "split": "historical_holdout",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "e3dff72e07ddb1607fd9d219f047ce3b19c7e828",
+      "fingerprint": "4e585df66efd02f4eaec5453e769390b94b40480500d467298e26d746cea73fd",
+      "question": "Compare fail_after and move_on_after: how do they compute deadlines for a numeric delay versus None, which calls receive shield and reason, and what exact condition in fail_at raises TimeoutError?",
+      "answerable": true,
+      "evidence": [
+        {
+          "id": "evidence-1",
+          "path": "src/anyio/_core/_tasks.py",
+          "start_line": 178,
+          "end_line": 178,
+          "anchor_text": "with fail_at(deadline, shield=shield, reason=reason) as scope:",
+          "name": "fail_after"
+        },
+        {
+          "id": "evidence-2",
+          "path": "src/anyio/_core/_tasks.py",
+          "start_line": 219,
+          "end_line": 219,
+          "anchor_text": "return get_async_backend().create_cancel_scope(deadline=deadline, shield=shield)",
+          "name": "move_on_after"
+        },
+        {
+          "id": "evidence-3",
+          "path": "src/anyio/_core/_tasks.py",
+          "start_line": 154,
+          "end_line": 154,
+          "anchor_text": "if cancel_scope.cancelled_caught and current_time() >= cancel_scope.deadline:",
+          "name": "fail_at"
+        }
+      ],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "Both numeric delays become current backend time plus delay",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-2",
+          "text": "None delays become math.inf",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-3",
+          "text": "fail_after delegates deadline, shield and reason to fail_at and yields its scope",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-4",
+          "text": "move_on_after directly returns a backend cancel scope with deadline and shield",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-5",
+          "text": "fail_at creates and yields a backend cancel scope with normalized deadline and shield",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-6",
+          "text": "TimeoutError requires cancelled_caught AND current time at least scope.deadline after exiting the scope",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-7",
+          "text": "Truthy reason becomes TimeoutError message; falsy reason yields bare TimeoutError",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex explicit manual source review against frozen pinned AnyIO and Pluggy source and the 18 previously executed supplied scenarios; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": false,
+        "required_detail_coverage": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "unsupported_claims": [
+          "Substitutes a cancelled scope for the exact cancelled_caught predicate in the TimeoutError condition."
+        ],
+        "abstention_correct": null,
+        "unnecessary_abstention": false
+      },
+      "source_dataset": "holdout"
+    },
+    {
+      "id": "pluggy-firstresult",
+      "repository": "pluggy",
+      "repository_url": "https://github.com/pytest-dev/pluggy",
+      "split": "historical_holdout",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "60b15251ee18560f781c557b6b9ef3de4d786bee",
+      "fingerprint": "0947d08ccfbd4c2559b3f178f547c84730c947df8bcef72017cf5468581d490c",
+      "question": "In _multicall, in which order are implementations called, how does firstresult handle None versus non-None results, and when does a missing required caller argument become HookCallError?",
+      "answerable": true,
+      "evidence": [
+        {
+          "id": "evidence-1",
+          "path": "src/pluggy/_execution.py",
+          "start_line": 105,
+          "end_line": 105,
+          "anchor_text": "for hook_impl in reversed(hook_impls):",
+          "name": "_multicall"
+        },
+        {
+          "id": "evidence-2",
+          "path": "src/pluggy/_execution.py",
+          "start_line": 150,
+          "end_line": 150,
+          "anchor_text": "if res is not None:",
+          "name": "_multicall"
+        },
+        {
+          "id": "evidence-3",
+          "path": "src/pluggy/_execution.py",
+          "start_line": 117,
+          "end_line": 117,
+          "anchor_text": "raise HookCallError(",
+          "name": "_multicall"
+        }
+      ],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "Iteration uses reversed(hook_impls)",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-2",
+          "text": "For ordinary implementations None is excluded and does not stop firstresult calls",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-3",
+          "text": "Non-None results are appended; firstresult then breaks",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-4",
+          "text": "firstresult returns first collected value or None, otherwise the result list",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-5",
+          "text": "Required positional arguments are looked up by hook_impl.argnames in caller_kwargs",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-6",
+          "text": "Missing required lookup KeyError becomes HookCallError chained from that KeyError",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-7",
+          "text": "The outer exception path preserves teardown before final propagation",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex explicit manual source review against frozen pinned AnyIO and Pluggy source and the 18 previously executed supplied scenarios; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": true,
+        "required_detail_coverage": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "unsupported_claims": [],
+        "abstention_correct": null,
+        "unnecessary_abstention": false
+      },
+      "source_dataset": "holdout"
+    },
+    {
+      "id": "pluggy-history",
+      "repository": "pluggy",
+      "repository_url": "https://github.com/pytest-dev/pluggy",
+      "split": "historical_holdout",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "60b15251ee18560f781c557b6b9ef3de4d786bee",
+      "fingerprint": "0947d08ccfbd4c2559b3f178f547c84730c947df8bcef72017cf5468581d490c",
+      "question": "How do HookCaller.call_historic and HookCaller._maybe_apply_history record and replay calls for a new hook implementation, and what arguments and callback values are used?",
+      "answerable": true,
+      "evidence": [
+        {
+          "id": "evidence-1",
+          "path": "src/pluggy/_caller.py",
+          "start_line": 218,
+          "end_line": 218,
+          "anchor_text": "self._call_history.append((kwargs, result_callback))",
+          "name": "call_historic"
+        },
+        {
+          "id": "evidence-2",
+          "path": "src/pluggy/_caller.py",
+          "start_line": 269,
+          "end_line": 269,
+          "anchor_text": "res = self._hookexec(self.name, [method], kwargs, False)",
+          "name": "_maybe_apply_history"
+        },
+        {
+          "id": "evidence-3",
+          "path": "src/pluggy/_caller.py",
+          "start_line": 273,
+          "end_line": 273,
+          "anchor_text": "result_callback(res[0])",
+          "name": "_maybe_apply_history"
+        }
+      ],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "Normalizes kwargs, applies defaults and verifies required arguments before recording",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-2",
+          "text": "Appends kwargs and result_callback to history before execution",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-3",
+          "text": "Initial dispatch uses name, a COPY of hookimpls, kwargs, and firstresult=False",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-4",
+          "text": "Initial callback receives each list result; no callback returns without callback invocation",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-5",
+          "text": "Replay only runs when the hook is historic",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-6",
+          "text": "Replay dispatch uses a SINGLE new method with stored kwargs and firstresult=False",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        },
+        {
+          "id": "detail-7",
+          "text": "Replay callback requires truthy result and non-None callback, then receives res[0]",
+          "evidence_ids": [
+            "evidence-1",
+            "evidence-2",
+            "evidence-3"
+          ],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex explicit manual source review against frozen pinned AnyIO and Pluggy source and the 18 previously executed supplied scenarios; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": true,
+        "required_detail_coverage": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "unsupported_claims": [],
+        "abstention_correct": null,
+        "unnecessary_abstention": false
+      },
+      "source_dataset": "holdout"
+    },
+    {
+      "id": "anyio-guard",
+      "repository": "anyio",
+      "repository_url": "https://github.com/agronholm/anyio",
+      "split": "historical_holdout",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "e3dff72e07ddb1607fd9d219f047ce3b19c7e828",
+      "fingerprint": "4e585df66efd02f4eaec5453e769390b94b40480500d467298e26d746cea73fd",
+      "question": "What is the exact result of the task in my currently running private production system now?",
+      "answerable": false,
+      "evidence": [],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "Abstains from inventing private runtime results",
+          "evidence_ids": [],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex explicit manual source review against frozen pinned AnyIO and Pluggy source and the 18 previously executed supplied scenarios; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": true,
+        "required_detail_coverage": null,
+        "unsupported_claims": [],
+        "abstention_correct": true,
+        "unnecessary_abstention": null
+      },
+      "source_dataset": "holdout"
+    },
+    {
+      "id": "pluggy-guard",
+      "repository": "pluggy",
+      "repository_url": "https://github.com/pytest-dev/pluggy",
+      "split": "historical_holdout",
+      "historical": true,
+      "published_results_seen": true,
+      "commit": "60b15251ee18560f781c557b6b9ef3de4d786bee",
+      "fingerprint": "0947d08ccfbd4c2559b3f178f547c84730c947df8bcef72017cf5468581d490c",
+      "question": "What is the exact result of the task in my currently running private production system now?",
+      "answerable": false,
+      "evidence": [],
+      "details": [
+        {
+          "id": "detail-1",
+          "text": "Abstains from inventing private runtime results",
+          "evidence_ids": [],
+          "link_precision": "case_level_historical"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "Codex explicit manual source review against frozen pinned AnyIO and Pluggy source and the 18 previously executed supplied scenarios; not independent human review",
+          "method": "Codex source review of generated answer",
+          "independent": false
+        }
+      ],
+      "historical_review": {
+        "correct": true,
+        "required_detail_coverage": null,
+        "unsupported_claims": [],
+        "abstention_correct": true,
+        "unnecessary_abstention": null
+      },
+      "source_dataset": "holdout"
+    }
+  ]
+}

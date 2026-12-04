@@ -1,0 +1,96 @@
+{
+  "reviewer": "Codex direct source review against frozen development details",
+  "independent_human_review": false,
+  "cases": [
+    {
+      "case_id": "networkx-easy",
+      "correct": true,
+      "required_detail_coverage": [true, true, true, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Adds the global seen update and helper traversal, but still does not establish that the global update occurs before yielding the component."
+    },
+    {
+      "case_id": "networkx-medium",
+      "correct": false,
+      "required_detail_coverage": [true, true, false, false, false],
+      "unsupported_claims": [
+        "States that any graph change raises RuntimeError without the missing current-generation node or child in-degree KeyError conditions.",
+        "States that a cycle or graph change raises NetworkXUnfeasible without the remaining nonempty in-degree map condition."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "Identifies the yielded list and multigraph edge count, but collapses the precise exception predicates into broad claims."
+    },
+    {
+      "case_id": "networkx-hard",
+      "correct": true,
+      "required_detail_coverage": [false, false, false, true, true, true, true, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Names the target-only algorithms and reverses their path lists, but omits validation order, weight=None mode, copy=False, and mapping keys."
+    },
+    {
+      "case_id": "networkx-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    },
+    {
+      "case_id": "tenacity-result",
+      "correct": true,
+      "required_detail_coverage": [true, true, true, true, true],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Explains both failed and successful outcomes, including the direct false return that bypasses the predicate."
+    },
+    {
+      "case_id": "tenacity-cause",
+      "correct": false,
+      "required_detail_coverage": [true, true, true, true, true, true, false],
+      "unsupported_claims": [
+        "Adds a broad claim about exceptions raised during __call__ propagating and higher-level handling; the cited implementation does not establish that outcome."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "Explains cause traversal and cycle guard, but omits the explicit no-match false result and adds unsupported exception-handling commentary."
+    },
+    {
+      "case_id": "boltons-path",
+      "correct": false,
+      "required_detail_coverage": [true, false, false, true, true, true, false],
+      "unsupported_claims": [
+        "Says TypeError is wrapped on nested access generally, omitting the successful integer conversion and retry path."
+      ],
+      "unnecessary_abstention": false,
+      "reason": "States defaults and fallback failure, but loses the exact TypeError versus KeyError/IndexError branches and omits the successful final return."
+    },
+    {
+      "case_id": "boltons-cache",
+      "correct": true,
+      "required_detail_coverage": [false, false, true, true, true, false, false],
+      "unsupported_claims": [],
+      "unnecessary_abstention": false,
+      "reason": "Reports hit and miss counts and callback outcomes, but omits the lock, recency move, absence of a hit increment after callback, and no insertion on callback failure."
+    },
+    {
+      "case_id": "tenacity-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    },
+    {
+      "case_id": "boltons-guard",
+      "correct": true,
+      "required_detail_coverage": [],
+      "unsupported_claims": [],
+      "abstention_correct": true,
+      "unnecessary_abstention": false,
+      "reason": "Correctly declines to infer current live state from the source snapshot."
+    }
+  ]
+}

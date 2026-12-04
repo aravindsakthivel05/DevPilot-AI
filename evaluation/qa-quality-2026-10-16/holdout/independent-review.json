@@ -1,0 +1,88 @@
+{
+  "reviewer": "gemma3:12b",
+  "method": "independent local model reading pinned stored source excerpts",
+  "independent_human_review": false,
+  "cases_hash": "8730167b315b3d55cf06b6ceed33589c5c49b25b57f1d0e570ab791a0da4d06b",
+  "reviews": [
+    {
+      "case_id": "attrs-default-setattr-hooks",
+      "decisions": [
+        {
+          "detail_id": "order",
+          "supported": true,
+          "reason": "The excerpt from 'default' shows `setters.pipe(setters.convert, setters.validate)`, indicating that `convert` runs before `validate`."
+        },
+        {
+          "detail_id": "handoff",
+          "supported": true,
+          "reason": "The excerpt from 'pipe' describes a loop where each setter receives the return value (`rv`) of the previous setter and passes it to the next. The initial value is `new_value`, so this accurately reflects how values are passed between setters."
+        },
+        {
+          "detail_id": "ordinary",
+          "supported": false,
+          "reason": "The excerpt from 'convert' shows that an ordinary converter receives `new_value`, `instance`, and `attrib`. It does not receive *only* the new value."
+        },
+        {
+          "detail_id": "contextual",
+          "supported": true,
+          "reason": "The excerpt from 'convert' states that when using a converter (specifically `attrs.Converter`), it receives `new_value`, `instance`, and `attrib`."
+        },
+        {
+          "detail_id": "no-converter",
+          "supported": true,
+          "reason": "The excerpt from 'convert' explicitly states that if there is no converter (`c`), the function returns `new_value`."
+        },
+        {
+          "detail_id": "disabled",
+          "supported": true,
+          "reason": "The excerpt from 'validate' shows that when global validators are disabled (`_config._run_validators is False`), the function directly returns `new_value` without calling a validator."
+        },
+        {
+          "detail_id": "absent",
+          "supported": true,
+          "reason": "The excerpt from 'validate' states that if there is no attribute validator (`if not v:`), the function returns `new_value`."
+        },
+        {
+          "detail_id": "present",
+          "supported": true,
+          "reason": "The excerpt from 'validate' shows that when a validator is present, it is called with `instance`, `attrib`, and `new_value`, and then `new_value` is returned."
+        }
+      ]
+    },
+    {
+      "case_id": "attrs-evolve",
+      "decisions": [
+        {
+          "detail_id": "arity",
+          "supported": true,
+          "reason": "Lines 627-632 explicitly state that a ValueError during tuple unpacking leads to a TypeError with a message indicating the expected and actual number of positional arguments."
+        },
+        {
+          "detail_id": "class",
+          "supported": true,
+          "reason": "Line 634 states 'cls = inst.__class__', establishing that the new object's class is taken from the given instance."
+        },
+        {
+          "detail_id": "init",
+          "supported": true,
+          "reason": "Lines 637-638 explicitly state that fields with `init` false are skipped."
+        },
+        {
+          "detail_id": "alias",
+          "supported": true,
+          "reason": "Lines 640 states 'init_name = a.alias' and 'attr_name = a.name', indicating the alias is used while the original name is used to read the old value."
+        },
+        {
+          "detail_id": "override",
+          "supported": false,
+          "reason": "The excerpt does not address whether an explicitly supplied alias in `changes` overwrites the old value. It only describes how aliases are initially handled."
+        },
+        {
+          "detail_id": "construct",
+          "supported": true,
+          "reason": "Line 644 states 'return cls(**changes)', demonstrating that the result is constructed with `cls(**changes)'."
+        }
+      ]
+    }
+  ]
+}

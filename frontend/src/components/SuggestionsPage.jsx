@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { DraftView, useWork, Status } from './ResearchUI';
-export function SuggestionsPage({ repoId, openFile }) {
+export function SuggestionsPage({ repoId, openFile, reviewInVerification }) {
   const [request, setRequest] = useState(''),
     [result, setResult] = useState(null),
     [saved, setSaved] = useState([]),
@@ -47,7 +47,9 @@ export function SuggestionsPage({ repoId, openFile }) {
         </button>
       </div>
       <Status {...state} />
-      {result && <DraftView draft={result} openFile={openFile} />}
+      {result && (
+        <DraftView draft={result} openFile={openFile} reviewInVerification={reviewInVerification} />
+      )}
       <details>
         <summary>Saved drafts ({saved.length})</summary>
         {saved.map((r) => (
