@@ -1,36 +1,51 @@
-const labels = {
-  supported: 'Evidence cited',
-  partial: 'Some details have evidence; others are missing',
-  insufficient_evidence: 'Missing evidence',
-  outside_indexed_scope: 'Outside indexed scope',
-};
+import { aspectLabels, capitalize, plainDetails } from './answerText';
 
 export default function AnswerCoverage({ aspects = [] }) {
   if (!aspects.length) return null;
+  const incomplete = aspects.filter(
+    (aspect) => aspect.status !== 'supported' || aspect.coverage_status === 'partial',
+  ).length;
   return (
     <div className="aspect-coverage">
-      <b>Question coverage</b>
+      <div className="aspect-coverage-title">
+        <b>What the answer covers</b>
+        <span>
+          {aspects.length - incomplete} of {aspects.length} question part
+          {aspects.length === 1 ? '' : 's'} fully answered
+        </span>
+      </div>
       <ul>
-        {aspects.map((aspect) => (
-          <li key={aspect.aspect_id}>
-            <span>{labels[aspect.status] || aspect.status}</span> — {aspect.question}
-            {aspect.coverage_status === 'partial' && (
-              <small> — Requested details are missing</small>
-            )}
-            {aspect.coverage_status === 'unknown' && (
-              <small> — Completeness has not been established</small>
-            )}
-            {aspect.missing_details?.length > 0 && (
-              <ul>
-                {aspect.missing_details.map((detail) => (
-                  <li key={detail}>{detail}</li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
+        {aspects.map((aspect) => {
+          const missing = plainDetails(aspect.missing_details);
+          const complete = aspect.status === 'supported' && aspect.coverage_status !== 'partial';
+          return (
+            <li key={aspect.aspect_id} className={complete ? 'is-complete' : 'is-incomplete'}>
+              <span className="aspect-status">
+                {complete
+                  ? aspectLabels.supported
+                  : aspect.status === 'supported'
+                    ? aspectLabels.partial
+                    : aspectLabels[aspect.status] || aspect.status}
+              </span>
+              <span className="aspect-question">{capitalize(aspect.question)}</span>
+              {aspect.coverage_status === 'unknown' && complete && (
+                <small>Completeness was not checked.</small>
+              )}
+              {missing.length > 0 && (
+                <div className="aspect-missing">
+                  <small>Still missing:</small>
+                  <ul>
+                    {missing.map((detail) => (
+                      <li key={detail}>{detail}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ul>
-      <small>Citations identify evidence; factual correctness still requires review.</small>
+      <small>Citations show where each claim came from; the meaning still needs your review.</small>
     </div>
   );
 }

@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight, BookOpen, GitCompareArrows, GitFork, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, GitCompareArrows, GitFork, Loader2, X } from 'lucide-react';
+import { useElapsed } from './AnswerProgress';
+import { formatDuration, plainAnswer } from './answerText';
 
 export const comparisonModels = [
   { id: 'qwen2.5-coder:14b', label: 'Qwen 14B' },
@@ -92,43 +94,87 @@ export function EvidenceInspector({ result, number, onSelect, onClose, openFile,
   );
 }
 
-export function ModelComparison({ run, onUseAnswer, preferred, onPrefer }) {
+function detailsCovered(result) {
+  const aspects = result.aspect_statuses || [];
+  if (!aspects.length) return null;
+  const answered = aspects.filter((aspect) => aspect.status === 'supported').length;
+  return `${answered}/${aspects.length} question parts answered`;
+}
+
+export function ModelComparison({ run, onUseAnswer, preferred, onPrefer, onCancel, onClose }) {
+  const elapsed = useElapsed(run.running ? run.startedAt : null);
+  const position = comparisonModels.findIndex((model) => model.id === run.running) + 1;
   return (
     <section className="model-comparison" aria-label="Model comparison">
-      <h3>
-        <GitCompareArrows size={17} aria-hidden="true" /> Model comparison
-      </h3>
+      <div className="model-comparison-header">
+        <h3>
+          <GitCompareArrows size={17} aria-hidden="true" /> Model comparison
+        </h3>
+        {run.running ? (
+          <button type="button" className="button" onClick={onCancel}>
+            <X size={14} aria-hidden="true" /> Cancel
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="investigation-icon-button"
+            aria-label="Close model comparison"
+            onClick={onClose}
+          >
+            <X size={17} />
+          </button>
+        )}
+      </div>
       <p className="model-comparison-question">{run.question}</p>
       {run.running && (
-        <p role="status">
-          Running {comparisonModels.find((model) => model.id === run.running)?.label}…
+        <p role="status" className="model-comparison-status">
+          <Loader2 size={14} className="spin" aria-hidden="true" />
+          Model {position} of {comparisonModels.length}:{' '}
+          {comparisonModels.find((model) => model.id === run.running)?.label} ·{' '}
+          {formatDuration(elapsed)} elapsed. The models run one after the other, usually 2–5 minutes
+          each.
         </p>
       )}
       <div className="model-comparison-grid">
         {comparisonModels.map((model) => {
           const entry = run.entries[model.id];
           const result = entry?.result;
+          const running = run.running === model.id;
           return (
-            <article key={model.id} className={preferred === model.id ? 'is-preferred' : undefined}>
+            <article
+              key={model.id}
+              className={
+                [preferred === model.id && 'is-preferred', running && 'is-running']
+                  .filter(Boolean)
+                  .join(' ') || undefined
+              }
+            >
               <div className="model-comparison-title">
                 <h4>{model.label}</h4>
                 {result && <span>{(result.elapsed_ms / 1000).toFixed(1)}s</span>}
+                {running && <span>{formatDuration(elapsed)}</span>}
               </div>
               {entry?.error && <p className="warning">{entry.error}</p>}
+              {entry?.cancelled && <p className="muted-note">Cancelled.</p>}
               {!entry && (
-                <p>
-                  {run.running === model.id
-                    ? 'Generating and checking the answer…'
-                    : 'Waiting to start'}
+                <p className="muted-note">
+                  {running
+                    ? 'Finding sources, writing and checking the answer…'
+                    : run.running
+                      ? 'Waiting for the previous model to finish'
+                      : 'Not run'}
                 </p>
               )}
               {result && (
                 <>
                   <div className="model-comparison-meta">
-                    {answerStatus(result)} · {result.evidence.length} evidence locations
+                    {answerStatus(result)} · {result.evidence.length} sources
+                    {detailsCovered(result) && ` · ${detailsCovered(result)}`}
                   </div>
                   {result.warning && <p className="warning">{result.warning}</p>}
-                  <p className="model-comparison-answer">{result.answer}</p>
+                  <p className="model-comparison-answer">
+                    {plainAnswer(result.answer, result.aspect_statuses)}
+                  </p>
                   <div className="investigation-actions">
                     <button type="button" className="button" onClick={() => onUseAnswer(result)}>
                       Open answer

@@ -1,4 +1,4 @@
-import { api } from './api';
+import { api, isAbort } from './api';
 import {
   ErrorsPage,
   SuggestionsPage,
@@ -13,7 +13,7 @@ import CoveragePage from './components/CoveragePage';
 import ExplorerPage from './components/ExplorerPage';
 import InvestigatePage from './components/InvestigatePage';
 import OntologyPage from './components/OntologyPage';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import {
   ArrowUpRight,
@@ -77,6 +77,9 @@ export default function App() {
     [useModel, setUseModel] = useState(true),
     [deep, setDeep] = useState(false);
   const [useOntology, setUseOntology] = useState(false);
+  const [asking, setAsking] = useState(null);
+  const [askNotice, setAskNotice] = useState('');
+  const askController = useRef(null);
   const [showResearch, setShowResearch] = useState(false);
   const [ontologyEvidence, setOntologyEvidence] = useState(null);
   const [files, setFiles] = useState([]),
@@ -171,6 +174,7 @@ export default function App() {
     setCoverageOffset(0);
     setQuery('');
     setError('');
+    setAskNotice('');
   }, [selected]);
   useEffect(() => {
     if (!ready || tab !== 'Evaluation') return;
@@ -330,23 +334,40 @@ export default function App() {
     setQuestion(q);
     setBusy(true);
     setError('');
+    setAskNotice('');
     const current = selected;
+    const controller = new AbortController();
+    askController.current = controller;
+    setAsking({ startedAt: Date.now(), usesModel: useModel && Boolean(health?.model_configured) });
     try {
-      const r = await api(`/repositories/${current}/ask`, {
-        question: q,
-        mode,
-        use_model: useModel,
-        use_ontology: useOntology,
-        deep,
-      });
+      const r = await api(
+        `/repositories/${current}/ask`,
+        {
+          question: q,
+          mode,
+          use_model: useModel,
+          use_ontology: useOntology,
+          deep,
+        },
+        { signal: controller.signal },
+      );
       setResult(r);
       setLearningQueuedRun('');
       setHistory(await api(`/repositories/${current}/history`));
     } catch (e) {
-      setError(e.message);
+      if (isAbort(e))
+        setAskNotice(
+          'Stopped waiting for this answer. The local model may still finish it in the background; it will then appear under Recent investigations.',
+        );
+      else setError(e.message);
     } finally {
+      askController.current = null;
+      setAsking(null);
       setBusy(false);
     }
+  }
+  function cancelAsk() {
+    askController.current?.abort();
   }
   async function openFile(path, line) {
     try {
@@ -791,7 +812,10 @@ export default function App() {
               key={selected}
               {...{
                 ask,
+                askNotice,
+                asking,
                 busy,
+                cancelAsk,
                 deep,
                 health,
                 history,
