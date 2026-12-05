@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import time
+from threading import Event
 
 import pytest
 from conftest import wait_repo
@@ -289,6 +291,10 @@ def fake_provider(monkeypatch):
 
 def test_provider_embeddings_answer_and_usage(client, fake_provider):
     result = wait_repo(client, client.post("/api/demo", json={}).json()["id"])
+    deadline = time.monotonic() + 10
+    while result["stats"].get("embedding_status") == "building" and time.monotonic() < deadline:
+        time.sleep(0.025)
+        result = client.get(f"/api/repositories/{result['id']}").json()
     assert result["stats"]["embedding_status"] == "ready"
     r = client.post(
         f"/api/repositories/{result['id']}/ask",
@@ -301,6 +307,45 @@ def test_provider_embeddings_answer_and_usage(client, fake_provider):
     assert answer["usage"]["total_tokens"] == 42
     assert any(endpoint == "chat/completions" for endpoint, _ in fake_provider)
     assert answer["verification"] == "not_executed"
+
+
+def test_source_search_works_while_embeddings_are_in_progress(client, monkeypatch):
+    monkeypatch.setenv("DEVPILOT_EMBEDDING_MODEL", "fixture-embedding")
+    blocked = Event()
+    release = Event()
+
+    def embeddings(symbols, *, progress):
+        progress(3, 8)
+        blocked.set()
+        assert release.wait(10)
+        raise ValueError("Fixture embedding failure")
+
+    monkeypatch.setattr(providers, "index_embeddings", embeddings)
+    response = client.post("/api/demo", json={})
+    route = f"/api/repositories/{response.json()['id']}"
+    try:
+        assert blocked.wait(5)
+        repo = client.get(route).json()
+        assert repo["status"] == "ready" and repo["stats"]["files"] > 0
+        assert repo["stats"]["embedding_progress"] == {"completed": 3, "total": 8}
+        assert client.post(route + "/rebuild-index", json={}).status_code == 409
+        assert client.delete(route).status_code == 409
+        status = client.get(route + "/index-status").json()
+        assert not status["semantic_ready"]
+        answer = client.post(
+            route + "/ask", json={"question": "shipping_quote", "use_model": False}
+        )
+        assert answer.status_code == 200 and answer.json()["evidence"]
+    finally:
+        release.set()
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline:
+        repo = client.get(route).json()
+        if repo["stats"]["embedding_status"] != "building":
+            break
+        time.sleep(0.025)
+    assert repo["status"] == "ready" and repo["stats"]["embedding_status"] == "failed"
+    assert "embedding_progress" not in repo["stats"]
 
 
 def test_provider_failure_falls_back_to_evidence(client, repo, monkeypatch):

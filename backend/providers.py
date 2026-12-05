@@ -444,7 +444,7 @@ def embed(texts, purpose=None):
     return vectors
 
 
-def index_embeddings(symbols, cached_vectors=()):
+def index_embeddings(symbols, cached_vectors=(), progress=None):
     model = provider_settings()["embedding_model"]
     if not model:
         return "not_configured"
@@ -461,6 +461,9 @@ def index_embeddings(symbols, cached_vectors=()):
         raise ValueError("Cached embedding dimensions do not match.")
     dimension = next(iter(dimensions), None)
     pending = [s for s in symbols if s["id"] not in cached]
+    last_update = time.monotonic()
+    if progress:
+        progress(0, len(pending))
     # Publish only a complete successful index, never an apparently usable
     # subset left by a failed provider batch.
     for start in range(0, len(pending), 24):
@@ -474,6 +477,9 @@ def index_embeddings(symbols, cached_vectors=()):
                 raise ValueError("Embedding dimensions changed while indexing.")
             dimension = len(vectors[0])
         rows.extend((s["id"], model, json.dumps(v), signature) for s, v in zip(batch, vectors))
+        if progress and (time.monotonic() - last_update >= 2 or len(rows) == len(pending)):
+            progress(len(rows), len(pending))
+            last_update = time.monotonic()
     with db.connection() as c:
         c.executemany(
             "INSERT OR REPLACE INTO embeddings (symbol_id,model,vector,signature) VALUES (?,?,?,?)",

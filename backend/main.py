@@ -43,6 +43,12 @@ async def lifespan(app):
         c.execute(
             "UPDATE repositories SET status='failed',error='Indexing interrupted by server restart. Create a new snapshot.' WHERE status IN ('queued','indexing')"
         )
+        c.execute("""
+            UPDATE repositories SET progress='Ready for investigation',
+                stats=json_set(json_remove(stats, '$.embedding_progress'), '$.embedding_status', 'failed',
+                               '$.embedding_error', 'Semantic indexing interrupted by server restart.')
+            WHERE status='ready' AND json_extract(stats, '$.embedding_status')='building'
+        """)
         c.execute(
             "UPDATE executions SET status='failed',result=? WHERE status='running'",
             (json.dumps({"error": "Execution interrupted by server restart."}),),
@@ -205,7 +211,10 @@ def repositories():
 @app.delete("/api/repositories/{repo_id}")
 def delete_repository(repo_id: str):
     repo = require_repo(repo_id, False)
-    if repo["status"] in ("queued", "indexing"):
+    if (
+        repo["status"] in ("queued", "indexing")
+        or repo["stats"].get("embedding_status") == "building"
+    ):
         raise HTTPException(409, "Wait for indexing to finish before deleting this snapshot.")
     snapshot = SNAPSHOTS / repo_id
     if snapshot.is_symlink() or snapshot.parent.resolve() != SNAPSHOTS.resolve():
@@ -335,7 +344,8 @@ def rebuild_index(repo_id: str, body: RebuildInput):
 
     with db.connection() as connection:
         changed = connection.execute(
-            "UPDATE repositories SET status='indexing',progress='Rebuilding derived indexes',error=NULL WHERE id=? AND status='ready'",
+            "UPDATE repositories SET status='indexing',progress='Rebuilding derived indexes',error=NULL "
+            "WHERE id=? AND status='ready' AND COALESCE(json_extract(stats,'$.embedding_status'),'')!='building'",
             (repo_id,),
         ).rowcount
     if changed != 1:

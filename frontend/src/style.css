@@ -483,6 +483,29 @@ p {
   grid-template-columns: minmax(0, 1fr) 244px;
   gap: 27px;
 }
+.semantic-progress {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+}
+.semantic-progress div {
+  display: grid;
+  gap: 3px;
+}
+.semantic-progress span {
+  color: #a7b89a;
+  font-size: 12px;
+}
+.semantic-progress progress {
+  flex: 1 1 140px;
+  accent-color: var(--green);
+}
 .question-card {
   border: 1px solid #414d37;
   background: linear-gradient(135deg, #20271e, #191f1b);

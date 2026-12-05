@@ -225,7 +225,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [selected, ready]);
+  }, [selected, ready, repo?.stats.embedding_status]);
   useEffect(() => {
     if (!ready || !health?.langgraph_enabled || !health?.legacy_execution_enabled) return;
     let cancelled = false;
@@ -741,6 +741,23 @@ export default function App() {
               <Activity size={25} />
               <h3>{repo.progress}</h3>
               <p>{repo.error || 'Parsing source files and connecting the repository structure.'}</p>
+            </div>
+          )}
+          {ready && repo.stats.embedding_status === 'building' && (
+            <div className="semantic-progress" role="status">
+              <div>
+                <b>Building semantic search</b>
+                <span>Text and graph search are ready.</span>
+              </div>
+              <progress
+                aria-label="Semantic indexing progress"
+                max={repo.stats.embedding_progress?.total || 1}
+                value={repo.stats.embedding_progress?.completed || 0}
+              />
+              <span>
+                {repo.stats.embedding_progress?.completed?.toLocaleString()} /{' '}
+                {repo.stats.embedding_progress?.total?.toLocaleString()} embeddings
+              </span>
             </div>
           )}
           {!repo && tab !== 'Settings' && (

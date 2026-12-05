@@ -312,14 +312,29 @@ def ingest(repo_id, source):
                 "chunks_and_storage": round((stored_done - graph_done) * 1000, 3),
             },
         )
+        from .config import provider_settings
         from .providers import index_embeddings
 
-        db.update_repository(repo_id, progress="Preparing search index")
-        try:
-            stats["embedding_status"] = index_embeddings(symbols)
-        except Exception as e:
-            stats["embedding_status"] = "failed"
-            stats["embedding_error"] = str(e)[:300]
+        if provider_settings()["embedding_model"]:
+
+            def progress(done, total):
+                stats.update(
+                    embedding_status="building",
+                    embedding_progress={"completed": done, "total": total},
+                )
+                db.update_repository(
+                    repo_id,
+                    status="ready",
+                    progress="Building semantic search",
+                    stats=json.dumps(stats),
+                )
+
+            try:
+                stats["embedding_status"] = index_embeddings(symbols, progress=progress)
+            except Exception as e:
+                stats["embedding_status"] = "failed"
+                stats["embedding_error"] = str(e)[:300]
+            stats.pop("embedding_progress", None)
         stats["timings_ms"].update(
             embeddings=round((perf_counter() - stored_done) * 1000, 3),
             total_index=round((perf_counter() - started) * 1000, 3),
