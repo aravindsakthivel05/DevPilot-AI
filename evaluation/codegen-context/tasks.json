@@ -1,0 +1,50 @@
+[
+  {
+    "id": "parcel-destination",
+    "source": "../../examples/parcel_destination_bug",
+    "fingerprint": "ec5bb2d09c3454863d1f03aa8b702ef4f02aca1a1047bce05ee99a59c139b37b",
+    "prompt": "Fix shipping_quote so a positive-weight parcel with an unsupported destination raises ValueError with the message Unsupported destination. Preserve domestic and international quotes, the USD result and existing weight validation.",
+    "ranges": [
+      {
+        "path": "parcel_fixture/api.py",
+        "start": 4,
+        "end": 9
+      },
+      {
+        "path": "parcel_fixture/models.py",
+        "start": 9,
+        "end": 11
+      }
+    ],
+    "target": "tests",
+    "test_files": {
+      "tests/test_devpilot_destination.py": "../fixtures/parcel-destination/test_regression.py"
+    },
+    "reference_patch": "../fixtures/parcel-destination/fix.patch",
+    "expected_failure": "ValueError not raised"
+  },
+  {
+    "id": "discount-caps",
+    "source": "fixtures/discount-caps/source",
+    "fingerprint": "a3ab26e81bdfdb98b507934bb7b609fcdfd2f8ed9dfcf670f2bdc6129ba49ad0",
+    "prompt": "Fix invoice_total so it applies the requested discount up to the membership-specific maximum. Preserve the existing discount limits and rounding behavior.",
+    "ranges": [
+      {
+        "path": "pricing.py",
+        "start": 4,
+        "end": 8
+      },
+      {
+        "path": "rules.py",
+        "start": 1,
+        "end": 5
+      }
+    ],
+    "target": "tests",
+    "test_files": {
+      "tests/test_devpilot_discount.py": "fixtures/discount-caps/test_regression.py"
+    },
+    "reference_patch": "fixtures/discount-caps/reference.patch",
+    "expected_failure": "assert 40 == 46"
+  }
+]

@@ -27,3 +27,7 @@ The answer's `evidence_ledger` follows each stored source ID and pinned snapshot
 For example, the pinned NetworkX `connected_components` candidate in `evaluation/qa-quality-2026-10-16/crossfile-networkx/results.json` records `_plain_bfs` under `ambiguous_identifiers` with two candidate IDs and a separate `source_token_budget` omission. Its ledger shows the connected-components source in context with original line numbers, while an unrelated weakly-connected source has `excluded_reason: not_cited_in_accepted_claim`. These fields are observational diagnostics; neither the model's `supported` status nor the static call relation certifies the answer.
 
 The opt-in answer detail and conditional claim diagnostics are described in [Experimental answer quality diagnostics](qa-quality-diagnostics.md), with a source-derived response example and its verification test.
+
+## Generated patches
+
+The [context and patch benchmark](../evaluation/codegen-context/README.md) compares retrieval modes and source budgets on paired coding tasks. Each attempt records reviewed source-range recall before and after selection, provider token counts, and offline regression outcomes for the model-generated patch.
